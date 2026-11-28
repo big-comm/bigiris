@@ -528,8 +528,10 @@ fn viewer_edit_panel_tools() {
     wait_frame(&context, &state, (640, 480));
 
     // Remove background / Remove noise: without their packages the buttons
-    // are off and the panel says which package to install.
-    let (denoise, note) = state.borrow().edit_ui.ai_controls();
+    // are off and the panel offers to install them, or names the command
+    // where pamac's installer is absent.
+    let (denoise, note, install) = state.borrow().edit_ui.ai_controls();
+    let installer = crate::gui::installer_available();
     for (button, model, op) in [
         (&remove_bg, &bigimage_ai::background::MODEL, EditOp::RemoveBackground),
         (&denoise, &bigimage_ai::denoise::MODEL, EditOp::Denoise),
@@ -539,12 +541,17 @@ fn viewer_edit_panel_tools() {
             continue;
         }
         assert!(!button.is_sensitive(), "{} on without its weights", model.name);
-        let hint = if bigimage_ai::engines_compiled() {
-            format!("sudo pacman -S {}", model.package)
-        } else {
+        let hint = if !bigimage_ai::engines_compiled() {
             "--features ai".to_owned()
+        } else if installer {
+            model.name.to_owned()
+        } else {
+            format!("sudo pacman -S {}", model.package)
         };
         assert!(note.is_visible() && note.text().contains(&hint), "note: {}", note.text());
+        let offered = install.is_visible()
+            && install.tooltip_text().is_some_and(|tip| tip.contains(model.package));
+        assert_eq!(offered, installer && bigimage_ai::engines_compiled(), "install button");
         super::edit_panel::run_tool(&state, op);
         assert!(status.text().contains(&hint), "no guidance: {}", status.text());
         assert!(state.borrow().pending_ops.is_empty());
@@ -638,7 +645,7 @@ fn viewer_edit_panel_ai() {
     handle_key(&state, gdk::Key::e, gdk::ModifierType::empty());
     settle(&context, 300);
     let (remove_bg, upscale, factor, tool_box, status) = state.borrow().edit_ui.tool_controls();
-    let (denoise, note) = state.borrow().edit_ui.ai_controls();
+    let (denoise, note, _) = state.borrow().edit_ui.ai_controls();
     let ready = |model: &bigimage_ai::ModelInfo| {
         let ready = model.availability().is_ready();
         if !ready {

@@ -86,12 +86,18 @@ pub(in crate::gui) fn build_remove_bg_dialog(
     }
 
     // No engines in this build, or the weights package is missing: say
-    // which package to install before the user clicks.
-    if let Some(message) = &unavailable {
-        let banner = gtk::Label::builder().label(message).wrap(true).xalign(0.0).build();
-        banner.add_css_class("warning");
-        content.append(&banner);
-    }
+    // so before the user clicks and offer to install the package.
+    let banner = gtk::Label::builder()
+        .label(unavailable.as_deref().unwrap_or_default())
+        .wrap(true)
+        .xalign(0.0)
+        .hexpand(true)
+        .build();
+    banner.add_css_class("warning");
+    let banner_box = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+    banner_box.set_visible(unavailable.is_some());
+    banner_box.append(&banner);
+    content.append(&banner_box);
 
     let files_row = selection_row(&gettext("Images"), &files);
     let files_icon = gtk::Image::from_icon_name("image-x-generic-symbolic");
@@ -131,6 +137,30 @@ pub(in crate::gui) fn build_remove_bg_dialog(
     let status = status_label();
     let (cancel_btn, apply_btn, actions_box) = action_buttons(&gettext("Remove background"));
     apply_btn.set_sensitive(unavailable.is_none());
+    let install = install_button();
+    {
+        let banner_box = banner_box.downgrade();
+        let banner = banner.downgrade();
+        let apply_btn = apply_btn.downgrade();
+        connect_install(
+            &install,
+            || missing_packages(&[&bigimage_ai::background::MODEL]),
+            move |install| {
+                let (Some(banner_box), Some(banner), Some(apply_btn)) =
+                    (banner_box.upgrade(), banner.upgrade(), apply_btn.upgrade())
+                else {
+                    return;
+                };
+                let unavailable = model_unavailable(&bigimage_ai::background::MODEL);
+                banner.set_text(unavailable.as_deref().unwrap_or_default());
+                banner_box.set_visible(unavailable.is_some());
+                apply_btn.set_sensitive(unavailable.is_none());
+                show_install_button(install, &missing_packages(&[&bigimage_ai::background::MODEL]));
+            },
+        );
+    }
+    show_install_button(&install, &missing_packages(&[&bigimage_ai::background::MODEL]));
+    banner_box.append(&install);
     let footer = [progress_bar.upcast_ref(), status.upcast_ref(), actions_box.upcast_ref()];
     set_dialog_content(&window, &header, &form_column(&content, &footer));
 
@@ -471,8 +501,8 @@ mod availability_tests {
         window
     }
 
-    /// Without their weights the Prisma remove-bg and upscale dialogs name the
-    /// package and refuse to start the model.
+    /// Without their weights the Prisma remove-bg and upscale dialogs offer
+    /// the package (or name its command) and refuse to start the model.
     #[test]
     #[ignore = "requires a graphical display; run alone with GSETTINGS_BACKEND=memory"]
     #[expect(unsafe_code, reason = "points the weight overrides at a missing file")]
@@ -486,12 +516,21 @@ mod availability_tests {
         let (app, context, _dir, files) = setup();
         let window =
             show(&app, &context, &files, "prisma-ai-remove-bg-missing", build_remove_bg_dialog);
-        let hint = if bigimage_ai::engines_compiled() {
-            "sudo pacman -S birefnet-native"
-        } else {
+        let installer = crate::gui::installer_available();
+        let hint = if !bigimage_ai::engines_compiled() {
             "--features ai"
+        } else if installer {
+            "BiRefNet-lite"
+        } else {
+            "sudo pacman -S birefnet-native"
         };
         assert!(texts(&window).contains(hint), "no install hint: {}", texts(&window));
+        let offers = |window: &adw::ApplicationWindow, package: &str| {
+            let install = button(window, &gettext("Install"));
+            install.is_visible() && install.tooltip_text().is_some_and(|tip| tip.contains(package))
+        };
+        let installable = installer && bigimage_ai::engines_compiled();
+        assert_eq!(offers(&window, "birefnet-native"), installable, "remove-bg install button");
         let apply = button(&window, &gettext("Remove background"));
         assert!(!apply.is_sensitive(), "remove-bg can start without its model");
         window.destroy();
@@ -502,7 +541,8 @@ mod availability_tests {
             .find_map(|w| w.downcast::<adw::SwitchRow>().ok())
             .expect("engine row");
         assert!(!row.is_active() && !row.is_sensitive());
-        if bigimage_ai::engines_compiled() {
+        assert_eq!(offers(&window, "realesrgan-native"), installable, "upscale install button");
+        if bigimage_ai::engines_compiled() && !installer {
             assert!(row.subtitle().unwrap_or_default().contains("realesrgan-native"));
         }
         // Lanczos3 still runs.

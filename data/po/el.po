@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigiris 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigiris/issues\n"
-"POT-Creation-Date: 2026-11-26 20:24-0300\n"
+"POT-Creation-Date: 2026-11-28 00:35-0300\n"
 "PO-Revision-Date: 2026-10-14 01:35-0300\n"
 "Last-Translator: BigCommunity Team\n"
 "Language-Team: BigCommunity Team\n"
@@ -16,54 +16,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: crates/bigiris/src/codec.rs:255
+#: crates/bigiris/src/codec.rs:253
 msgid "the isolated codec answered with invalid data: {error}"
 msgstr "ο απομονωμένος codec απάντησε με μη έγκυρα δεδομένα: {error}"
 
-#: crates/bigiris/src/codec.rs:324
+#: crates/bigiris/src/codec.rs:322
 msgid "the BigIris executable was removed; restart BigIris"
 msgstr "το εκτελέσιμο του BigIris αφαιρέθηκε· επανεκκινήστε το BigIris"
 
-#: crates/bigiris/src/codec.rs:533 crates/bigiris/src/codec.rs:667
+#: crates/bigiris/src/codec.rs:531 crates/bigiris/src/codec.rs:665
 #: crates/bigiris/src/error_text.rs:36
 msgid "operation canceled"
 msgstr "η λειτουργία ακυρώθηκε"
 
-#: crates/bigiris/src/codec.rs:540
+#: crates/bigiris/src/codec.rs:538
 msgid "the codec exceeded its time limit"
 msgstr "ο codec ξεπέρασε το χρονικό όριο"
 
-#: crates/bigiris/src/codec.rs:619
+#: crates/bigiris/src/codec.rs:617
 msgid "exit code {code}"
 msgstr "κωδικός εξόδου {code}"
 
-#: crates/bigiris/src/codec.rs:623
+#: crates/bigiris/src/codec.rs:621
 msgid "signal {signal}"
 msgstr "σήμα {signal}"
 
-#: crates/bigiris/src/codec.rs:630
+#: crates/bigiris/src/codec.rs:628
 msgid "BigIris was updated; restart it"
 msgstr "το BigIris ενημερώθηκε· επανεκκινήστε το"
 
-#: crates/bigiris/src/codec.rs:675
+#: crates/bigiris/src/codec.rs:673
 msgid "not a regular file, or larger than 1 GiB"
 msgstr "η είσοδος δεν είναι κανονικό αρχείο ή υπερβαίνει το 1 GiB"
 
-#: crates/bigiris/src/codec.rs:779
+#: crates/bigiris/src/codec.rs:777
 msgid "sandbox unavailable: install bubblewrap and util-linux; {error}"
 msgstr ""
 "το sandbox δεν είναι διαθέσιμο: εγκαταστήστε τα bubblewrap και util-linux· "
 "{error}"
 
-#: crates/bigiris/src/codec.rs:791
+#: crates/bigiris/src/codec.rs:789
 msgid "BigIris was updated while it was open; restart it"
 msgstr "το BigIris ενημερώθηκε ενώ ήταν ανοιχτό· επανεκκινήστε το"
 
-#: crates/bigiris/src/codec.rs:801
+#: crates/bigiris/src/codec.rs:799
 msgid "the isolated codec rejected the image{hint}: {details}"
 msgstr "ο απομονωμένος codec απέρριψε την εικόνα{hint}: {details}"
 
-#: crates/bigiris/src/codec.rs:807
+#: crates/bigiris/src/codec.rs:805
 msgid "the isolated codec rejected the image ({status}){hint}"
 msgstr "ο απομονωμένος codec απέρριψε την εικόνα ({status}){hint}"
 
@@ -126,9 +126,9 @@ msgstr "η εικόνα είναι μεγαλύτερη από όσο μπορε
 msgid "unsupported image: {error}"
 msgstr "μη υποστηριζόμενη εικόνα: {error}"
 
-#: crates/bigiris/src/error_text.rs:97 crates/bigiris/src/gui.rs:2453
-#: crates/bigiris/src/gui/dialogs/batch.rs:296
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1764
+#: crates/bigiris/src/error_text.rs:97 crates/bigiris/src/gui.rs:2455
+#: crates/bigiris/src/gui/dialogs/batch.rs:285
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1794
 msgid "Canceled"
 msgstr "Ακυρώθηκε"
 
@@ -172,123 +172,127 @@ msgstr "δεν είναι αρχείο βαρών"
 msgid "could not read the {model} weights at {path}: {error}"
 msgstr "δεν ήταν δυνατή η ανάγνωση των βαρών του {model} στο {path}: {error}"
 
-#: crates/bigiris/src/gui.rs:740 crates/bigiris/src/gui.rs:748
+#: crates/bigiris/src/gui.rs:744 crates/bigiris/src/gui.rs:752
 msgid "BigIris"
 msgstr "BigIris"
 
-#: crates/bigiris/src/gui.rs:795 crates/bigiris/src/gui/previews.rs:314
+#: crates/bigiris/src/gui.rs:799 crates/bigiris/src/gui/previews.rs:318
 msgid "Could not open the image"
 msgstr "Δεν ήταν δυνατό το άνοιγμα της εικόνας"
 
-#: crates/bigiris/src/gui.rs:889 crates/bigiris/src/gui.rs:2741
-#: crates/bigiris/src/gui.rs:4060 crates/bigiris/src/gui/dialogs/animate.rs:158
+#: crates/bigiris/src/gui.rs:893 crates/bigiris/src/gui.rs:2746
+#: crates/bigiris/src/gui.rs:4065 crates/bigiris/src/gui/dialogs/animate.rs:151
 #: crates/bigiris/src/gui/dialogs/batch.rs:88
-#: crates/bigiris/src/gui/dialogs/batch.rs:224
-#: crates/bigiris/src/gui/dialogs/batch.rs:302
+#: crates/bigiris/src/gui/dialogs/batch.rs:213
+#: crates/bigiris/src/gui/dialogs/batch.rs:291
 #: crates/bigiris/src/gui/viewer/crop.rs:408
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:407
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:408
-#: crates/bigiris/src/gui/dialogs/mod.rs:253
-#: crates/bigiris/src/gui/dialogs/mod.rs:417
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:182
-#: crates/bigiris/src/gui/dialogs/resize.rs:358
-#: crates/bigiris/src/gui/previews.rs:239
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:419
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:420
+#: crates/bigiris/src/gui/dialogs/mod.rs:251
+#: crates/bigiris/src/gui/dialogs/mod.rs:415
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:208
+#: crates/bigiris/src/gui/dialogs/resize.rs:342
+#: crates/bigiris/src/gui/previews.rs:243
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: crates/bigiris/src/gui.rs:901
+#: crates/bigiris/src/gui.rs:905
 msgid "Recomputing the edit…"
 msgstr "Επανυπολογισμός της επεξεργασίας…"
 
-#: crates/bigiris/src/gui.rs:1050 crates/bigiris/src/gui.rs:3809
+#: crates/bigiris/src/gui.rs:1053 crates/bigiris/src/gui.rs:3814
 #: crates/bigiris/src/gui/viewer/crop.rs:640
 msgid "Wait for saving to finish"
 msgstr "Περιμένετε να ολοκληρωθεί η αποθήκευση"
 
-#: crates/bigiris/src/gui.rs:1064 crates/bigiris/src/gui.rs:2740
+#: crates/bigiris/src/gui.rs:1067 crates/bigiris/src/gui.rs:2745
 msgid "Save changes?"
 msgstr "Αποθήκευση των αλλαγών;"
 
-#: crates/bigiris/src/gui.rs:1065
+#: crates/bigiris/src/gui.rs:1068
 msgid "The image has unsaved changes."
 msgstr "Η εικόνα έχει μη αποθηκευμένες αλλαγές."
 
-#: crates/bigiris/src/gui.rs:1067
+#: crates/bigiris/src/gui.rs:1070
 msgid "Continue editing"
 msgstr "Συνέχεια επεξεργασίας"
 
-#: crates/bigiris/src/gui.rs:1068
+#: crates/bigiris/src/gui.rs:1071
 msgid "Discard"
 msgstr "Απόρριψη"
 
-#: crates/bigiris/src/gui.rs:1069 crates/bigiris/src/gui.rs:2742
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:419
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:421
+#: crates/bigiris/src/gui.rs:1072 crates/bigiris/src/gui.rs:2747
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:431
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:433
 msgid "Save"
 msgstr "Αποθήκευση"
 
-#: crates/bigiris/src/gui.rs:1149
+#: crates/bigiris/src/gui.rs:1152
 msgid "Previous image"
 msgstr "Προηγούμενη εικόνα"
 
-#: crates/bigiris/src/gui.rs:1150
+#: crates/bigiris/src/gui.rs:1153
 msgid "Next image"
 msgstr "Επόμενη εικόνα"
 
-#: crates/bigiris/src/gui.rs:1166
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:294
+#: crates/bigiris/src/gui.rs:1169
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:303
 msgid "Edit"
 msgstr "Επεξεργασία"
 
-#: crates/bigiris/src/gui.rs:1169
+#: crates/bigiris/src/gui.rs:1172
 msgid "Edit (E)"
 msgstr "Επεξεργασία (E)"
 
-#: crates/bigiris/src/gui.rs:1176
+#: crates/bigiris/src/gui.rs:1179
 msgid "Image properties (Ctrl+I)"
 msgstr "Ιδιότητες εικόνας (Ctrl+I)"
 
-#: crates/bigiris/src/gui.rs:1182
+#: crates/bigiris/src/gui.rs:1185
 msgid "Fullscreen (F11)"
 msgstr "Πλήρης οθόνη (F11)"
 
-#: crates/bigiris/src/gui.rs:1191
+#: crates/bigiris/src/gui.rs:1194
 msgid "Zoom out"
 msgstr "Σμίκρυνση"
 
-#: crates/bigiris/src/gui.rs:1195 crates/bigiris/src/gui.rs:4156
+#: crates/bigiris/src/gui.rs:1198 crates/bigiris/src/gui.rs:4161
 msgid "Fit to window"
 msgstr "Προσαρμογή στο παράθυρο"
 
-#: crates/bigiris/src/gui.rs:1196 crates/bigiris/src/gui.rs:4157
+#: crates/bigiris/src/gui.rs:1199 crates/bigiris/src/gui.rs:4162
 msgid "Actual size (100%)"
 msgstr "Πραγματικό μέγεθος (100%)"
 
-#: crates/bigiris/src/gui.rs:1205 crates/bigiris/src/gui.rs:4153
+#: crates/bigiris/src/gui.rs:1208 crates/bigiris/src/gui.rs:4158
 msgid "Zoom"
 msgstr "Ζουμ"
 
-#: crates/bigiris/src/gui.rs:1209
+#: crates/bigiris/src/gui.rs:1212
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
 
-#: crates/bigiris/src/gui.rs:2293
+#: crates/bigiris/src/gui.rs:2295
 msgid "Slideshow: paused"
 msgstr "Προβολή διαφανειών: σε παύση"
 
-#: crates/bigiris/src/gui.rs:2320
+#: crates/bigiris/src/gui.rs:2322
 msgid "Slideshow: every {interval} s"
 msgstr "Προβολή διαφανειών: κάθε {interval} s"
 
-#: crates/bigiris/src/gui.rs:2338
+#: crates/bigiris/src/gui.rs:2340
 msgid "Histogram on"
 msgstr "Ιστόγραμμα ενεργό"
 
-#: crates/bigiris/src/gui.rs:2340
+#: crates/bigiris/src/gui.rs:2342
 msgid "Histogram off"
 msgstr "Ιστόγραμμα ανενεργό"
 
-#: crates/bigiris/src/gui.rs:2728
+#: crates/bigiris/src/gui.rs:2564
+msgid "{model} is not installed."
+msgstr "Το {model} δεν είναι εγκατεστημένο."
+
+#: crates/bigiris/src/gui.rs:2733
 msgid ""
 "The file will be overwritten. JPEG is re-encoded every time it is saved; "
 "this may reduce quality."
@@ -296,11 +300,11 @@ msgstr ""
 "Το αρχείο θα αντικατασταθεί. Το JPEG επανακωδικοποιείται σε κάθε αποθήκευση· "
 "αυτό μπορεί να μειώσει την ποιότητα."
 
-#: crates/bigiris/src/gui.rs:2732
+#: crates/bigiris/src/gui.rs:2737
 msgid "The file will be overwritten."
 msgstr "Το αρχείο θα αντικατασταθεί."
 
-#: crates/bigiris/src/gui.rs:2738
+#: crates/bigiris/src/gui.rs:2743
 msgid ""
 "This format does not keep all of the photo's metadata (date, camera, color "
 "profile); anything it does not support will be removed or converted."
@@ -308,11 +312,11 @@ msgstr ""
 "Αυτή η μορφή δεν διατηρεί όλα τα μεταδεδομένα της φωτογραφίας (ημερομηνία, "
 "κάμερα, προφίλ χρώματος)· ό,τι δεν υποστηρίζει θα αφαιρεθεί ή θα μετατραπεί."
 
-#: crates/bigiris/src/gui.rs:2829
+#: crates/bigiris/src/gui.rs:2834
 msgid "Saved"
 msgstr "Αποθηκεύτηκε"
 
-#: crates/bigiris/src/gui.rs:2910
+#: crates/bigiris/src/gui.rs:2915
 msgid ""
 "This file is animated, has multiple pages or could not be checked. Rotating "
 "or flipping and saving would discard the other frames, so it was not changed."
@@ -321,7 +325,7 @@ msgstr ""
 "ελεγχθεί. Η περιστροφή ή ο κατοπτρισμός και η αποθήκευση θα απέρριπταν τα "
 "υπόλοιπα καρέ, οπότε δεν τροποποιήθηκε."
 
-#: crates/bigiris/src/gui.rs:2913
+#: crates/bigiris/src/gui.rs:2918
 msgid ""
 "BigIris cannot write this format. The changes cannot be saved to the file "
 "itself."
@@ -329,305 +333,305 @@ msgstr ""
 "Το BigIris δεν μπορεί να γράψει αυτή τη μορφή. Οι αλλαγές δεν μπορούν να "
 "αποθηκευτούν στο ίδιο το αρχείο."
 
-#: crates/bigiris/src/gui.rs:2915
+#: crates/bigiris/src/gui.rs:2920
 msgid "No permission to modify this file or its folder."
 msgstr "Δεν υπάρχει δικαίωμα τροποποίησης αυτού του αρχείου ή του φακέλου του."
 
-#: crates/bigiris/src/gui.rs:2917
+#: crates/bigiris/src/gui.rs:2922
 msgid "The file was not changed. Details: {detail}"
 msgstr "Το αρχείο δεν τροποποιήθηκε. Λεπτομέρειες: {detail}"
 
-#: crates/bigiris/src/gui.rs:2928
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1893
+#: crates/bigiris/src/gui.rs:2933
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1923
 msgid "Could not save"
 msgstr "Δεν ήταν δυνατή η αποθήκευση"
 
-#: crates/bigiris/src/gui.rs:2931
+#: crates/bigiris/src/gui.rs:2936
 msgid "Keep changes"
 msgstr "Διατήρηση αλλαγών"
 
-#: crates/bigiris/src/gui.rs:2932
+#: crates/bigiris/src/gui.rs:2937
 msgid "Discard changes"
 msgstr "Απόρριψη αλλαγών"
 
-#: crates/bigiris/src/gui.rs:3021
+#: crates/bigiris/src/gui.rs:3026
 msgid "the format does not store EXIF"
 msgstr "η μορφή δεν αποθηκεύει EXIF"
 
-#: crates/bigiris/src/gui.rs:3022
+#: crates/bigiris/src/gui.rs:3027
 msgid "EXIF too large for this format"
 msgstr "το EXIF είναι πολύ μεγάλο για αυτή τη μορφή"
 
-#: crates/bigiris/src/gui.rs:3023
+#: crates/bigiris/src/gui.rs:3028
 msgid "invalid EXIF"
 msgstr "μη έγκυρο EXIF"
 
-#: crates/bigiris/src/gui.rs:3025
+#: crates/bigiris/src/gui.rs:3030
 msgid "color profile converted to sRGB"
 msgstr "το προφίλ χρώματος μετατράπηκε σε sRGB"
 
-#: crates/bigiris/src/gui.rs:3027
+#: crates/bigiris/src/gui.rs:3032
 msgid "invalid color profile ignored"
 msgstr "αγνοήθηκε μη έγκυρο προφίλ χρώματος"
 
-#: crates/bigiris/src/gui.rs:3028
+#: crates/bigiris/src/gui.rs:3033
 msgid "unsupported metadata"
 msgstr "μη υποστηριζόμενα μεταδεδομένα"
 
-#: crates/bigiris/src/gui.rs:3038
+#: crates/bigiris/src/gui.rs:3043
 msgid "Saved. Some metadata could not be kept: {list}"
 msgstr ""
 "Αποθηκεύτηκε. Ορισμένα μεταδεδομένα δεν ήταν δυνατό να διατηρηθούν: {list}"
 
-#: crates/bigiris/src/gui.rs:3141
+#: crates/bigiris/src/gui.rs:3146
 msgid "This image's color profile is corrupted; colors may be inaccurate"
 msgstr ""
 "Το προφίλ χρωμάτων αυτής της εικόνας είναι κατεστραμμένο· τα χρώματα μπορεί "
 "να μην είναι ακριβή"
 
-#: crates/bigiris/src/gui.rs:3337
+#: crates/bigiris/src/gui.rs:3342
 msgid "Save or undo changes before navigating"
 msgstr "Αποθηκεύστε ή αναιρέστε τις αλλαγές πριν από την πλοήγηση"
 
-#: crates/bigiris/src/gui.rs:3428 crates/bigiris/src/gui.rs:4328
-#: crates/bigiris/src/gui.rs:5422 crates/bigiris/src/gui.rs:5556
+#: crates/bigiris/src/gui.rs:3433 crates/bigiris/src/gui.rs:4333
+#: crates/bigiris/src/gui.rs:5427 crates/bigiris/src/gui.rs:5561
 msgid "Open images…"
 msgstr "Άνοιγμα εικόνων…"
 
-#: crates/bigiris/src/gui.rs:3429 crates/bigiris/src/gui.rs:4197
+#: crates/bigiris/src/gui.rs:3434 crates/bigiris/src/gui.rs:4202
 msgid "Paste image files"
 msgstr "Επικόλληση αρχείων εικόνας"
 
-#: crates/bigiris/src/gui.rs:3431 crates/bigiris/src/gui.rs:4196
+#: crates/bigiris/src/gui.rs:3436 crates/bigiris/src/gui.rs:4201
 msgid "Copy image"
 msgstr "Αντιγραφή εικόνας"
 
-#: crates/bigiris/src/gui.rs:3432
+#: crates/bigiris/src/gui.rs:3437
 msgid "Print…"
 msgstr "Εκτύπωση…"
 
-#: crates/bigiris/src/gui.rs:3434 crates/bigiris/src/gui.rs:4340
-#: crates/bigiris/src/gui.rs:5422
+#: crates/bigiris/src/gui.rs:3439 crates/bigiris/src/gui.rs:4345
+#: crates/bigiris/src/gui.rs:5427
 msgid "Process a folder…"
 msgstr "Επεξεργασία φακέλου…"
 
-#: crates/bigiris/src/gui.rs:3440
+#: crates/bigiris/src/gui.rs:3445
 msgid "Edit image"
 msgstr "Επεξεργασία εικόνας"
 
-#: crates/bigiris/src/gui.rs:3441 crates/bigiris/src/gui.rs:4175
+#: crates/bigiris/src/gui.rs:3446 crates/bigiris/src/gui.rs:4180
 msgid "Undo"
 msgstr "Αναίρεση"
 
-#: crates/bigiris/src/gui.rs:3442 crates/bigiris/src/gui.rs:4176
+#: crates/bigiris/src/gui.rs:3447 crates/bigiris/src/gui.rs:4181
 msgid "Redo"
 msgstr "Επανάληψη"
 
-#: crates/bigiris/src/gui.rs:3445 crates/bigiris/src/gui.rs:4187
+#: crates/bigiris/src/gui.rs:3450 crates/bigiris/src/gui.rs:4192
 msgid "Save changes"
 msgstr "Αποθήκευση αλλαγών"
 
-#: crates/bigiris/src/gui.rs:3446 crates/bigiris/src/gui.rs:4200
+#: crates/bigiris/src/gui.rs:3451 crates/bigiris/src/gui.rs:4205
 msgid "Move to trash"
 msgstr "Μετακίνηση στα απορρίμματα"
 
-#: crates/bigiris/src/gui.rs:3450 crates/bigiris/src/gui.rs:4243
+#: crates/bigiris/src/gui.rs:3455 crates/bigiris/src/gui.rs:4248
 msgid "Keyboard shortcuts"
 msgstr "Συντομεύσεις πληκτρολογίου"
 
-#: crates/bigiris/src/gui.rs:3451
+#: crates/bigiris/src/gui.rs:3456
 msgid "About BigIris"
 msgstr "Σχετικά με το BigIris"
 
-#: crates/bigiris/src/gui.rs:3456
+#: crates/bigiris/src/gui.rs:3461
 msgid "Main menu"
 msgstr "Κύριο μενού"
 
-#: crates/bigiris/src/gui.rs:3811
+#: crates/bigiris/src/gui.rs:3816
 msgid "Save or undo your changes before using this tool"
 msgstr ""
 "Αποθηκεύστε ή αναιρέστε τις αλλαγές πριν χρησιμοποιήσετε αυτό το εργαλείο"
 
-#: crates/bigiris/src/gui.rs:3824 crates/bigiris/src/gui.rs:4195
+#: crates/bigiris/src/gui.rs:3829 crates/bigiris/src/gui.rs:4200
 msgid "Open images"
 msgstr "Άνοιγμα εικόνων"
 
-#: crates/bigiris/src/gui.rs:3858 crates/bigiris/src/gui/viewer/crop.rs:644
+#: crates/bigiris/src/gui.rs:3863 crates/bigiris/src/gui/viewer/crop.rs:644
 msgid "Wait for the image to finish loading"
 msgstr "Περιμένετε να ολοκληρωθεί η φόρτωση της εικόνας"
 
-#: crates/bigiris/src/gui.rs:3881 crates/bigiris/src/gui.rs:3923
+#: crates/bigiris/src/gui.rs:3886 crates/bigiris/src/gui.rs:3928
 msgid "Could not prepare the page"
 msgstr "Δεν ήταν δυνατή η προετοιμασία της σελίδας"
 
-#: crates/bigiris/src/gui.rs:3903
+#: crates/bigiris/src/gui.rs:3908
 msgid "Print preparation failed"
 msgstr "Η προετοιμασία της εκτύπωσης απέτυχε"
 
-#: crates/bigiris/src/gui.rs:3963
+#: crates/bigiris/src/gui.rs:3968
 msgid "Could not print"
 msgstr "Δεν ήταν δυνατή η εκτύπωση"
 
-#: crates/bigiris/src/gui.rs:3964 crates/bigiris/src/gui.rs:4086
-#: crates/bigiris/src/gui/dialogs/batch.rs:285
-#: crates/bigiris/src/gui/dialogs/batch.rs:302
-#: crates/bigiris/src/gui/dialogs/batch.rs:576
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:300
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1894
-#: crates/bigiris/src/gui/dialogs/mod.rs:364
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:301
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:347
-#: crates/bigiris/src/gui/previews.rs:303
-#: crates/bigiris/src/gui/previews.rs:361
+#: crates/bigiris/src/gui.rs:3969 crates/bigiris/src/gui.rs:4091
+#: crates/bigiris/src/gui/dialogs/batch.rs:274
+#: crates/bigiris/src/gui/dialogs/batch.rs:291
+#: crates/bigiris/src/gui/dialogs/batch.rs:565
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:309
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1924
+#: crates/bigiris/src/gui/dialogs/mod.rs:362
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:327
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:373
+#: crates/bigiris/src/gui/previews.rs:307
+#: crates/bigiris/src/gui/previews.rs:365
 #: crates/bigiris/src/gui/transfers.rs:91
 msgid "Close"
 msgstr "Κλείσιμο"
 
-#: crates/bigiris/src/gui.rs:4054
+#: crates/bigiris/src/gui.rs:4059
 msgid "Move to trash?"
 msgstr "Μετακίνηση στα απορρίμματα;"
 
-#: crates/bigiris/src/gui.rs:4057
+#: crates/bigiris/src/gui.rs:4062
 msgid "The file will be moved to the trash. You can restore it later."
 msgstr ""
 "Το αρχείο θα μετακινηθεί στα απορρίμματα του συστήματος. Μπορείτε να το "
 "επαναφέρετε αργότερα."
 
-#: crates/bigiris/src/gui.rs:4061
+#: crates/bigiris/src/gui.rs:4066
 msgid "Move"
 msgstr "Μετακίνηση"
 
-#: crates/bigiris/src/gui.rs:4083
+#: crates/bigiris/src/gui.rs:4088
 msgid "Could not move to trash"
 msgstr "Δεν ήταν δυνατή η μετακίνηση στα απορρίμματα"
 
-#: crates/bigiris/src/gui.rs:4145
+#: crates/bigiris/src/gui.rs:4150
 msgid "Navigation"
 msgstr "Πλοήγηση"
 
-#: crates/bigiris/src/gui.rs:4147
+#: crates/bigiris/src/gui.rs:4152
 msgid "Previous / next"
 msgstr "Προηγούμενη / επόμενη"
 
-#: crates/bigiris/src/gui.rs:4148
+#: crates/bigiris/src/gui.rs:4153
 msgid "First / last"
 msgstr "Πρώτη / τελευταία"
 
-#: crates/bigiris/src/gui.rs:4149
+#: crates/bigiris/src/gui.rs:4154
 msgid "Slideshow (auto-advance)"
 msgstr "Προβολή διαφανειών (αυτόματη προώθηση)"
 
-#: crates/bigiris/src/gui.rs:4155
+#: crates/bigiris/src/gui.rs:4160
 msgid "Zoom in / out"
 msgstr "Μεγέθυνση / σμίκρυνση"
 
-#: crates/bigiris/src/gui.rs:4158
+#: crates/bigiris/src/gui.rs:4163
 msgid "Continuous zoom"
 msgstr "Συνεχές ζουμ"
 
-#: crates/bigiris/src/gui.rs:4162
+#: crates/bigiris/src/gui.rs:4167
 msgid "Window"
 msgstr "Παράθυρο"
 
-#: crates/bigiris/src/gui.rs:4164
+#: crates/bigiris/src/gui.rs:4169
 msgid "Fullscreen"
 msgstr "Πλήρης οθόνη"
 
-#: crates/bigiris/src/gui.rs:4165
+#: crates/bigiris/src/gui.rs:4170
 msgid "Theater mode"
 msgstr "Λειτουργία θεάτρου"
 
-#: crates/bigiris/src/gui.rs:4166
+#: crates/bigiris/src/gui.rs:4171
 msgid "Thumbnail strip"
 msgstr "Λωρίδα μικρογραφιών"
 
-#: crates/bigiris/src/gui.rs:4167
+#: crates/bigiris/src/gui.rs:4172
 msgid "RGB histogram"
 msgstr "Ιστόγραμμα RGB"
 
-#: crates/bigiris/src/gui.rs:4168
+#: crates/bigiris/src/gui.rs:4173
 msgid "Keep controls visible"
 msgstr "Μόνιμη εμφάνιση γραμμών"
 
-#: crates/bigiris/src/gui.rs:4169
+#: crates/bigiris/src/gui.rs:4174
 msgid "Leave fullscreen or close"
 msgstr "Έξοδος από πλήρη οθόνη ή κλείσιμο"
 
-#: crates/bigiris/src/gui.rs:4173
+#: crates/bigiris/src/gui.rs:4178
 msgid "Editing"
 msgstr "Επεξεργασία"
 
-#: crates/bigiris/src/gui.rs:4177
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:314
+#: crates/bigiris/src/gui.rs:4182
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:323
 msgid "Rotate right"
 msgstr "Περιστροφή δεξιά"
 
-#: crates/bigiris/src/gui.rs:4178
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:313
+#: crates/bigiris/src/gui.rs:4183
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:322
 msgid "Rotate left"
 msgstr "Περιστροφή αριστερά"
 
-#: crates/bigiris/src/gui.rs:4179
+#: crates/bigiris/src/gui.rs:4184
 msgid "Crop…"
 msgstr "Περικοπή…"
 
-#: crates/bigiris/src/gui.rs:4180
+#: crates/bigiris/src/gui.rs:4185
 msgid "Crop: move the selection"
 msgstr "Περικοπή: μετακίνηση της επιλογής"
 
-#: crates/bigiris/src/gui.rs:4183
+#: crates/bigiris/src/gui.rs:4188
 msgid "Crop: resize the selection"
 msgstr "Περικοπή: αλλαγή μεγέθους της επιλογής"
 
-#: crates/bigiris/src/gui.rs:4185
+#: crates/bigiris/src/gui.rs:4190
 msgid "Remove background (AI)…"
 msgstr "Αφαίρεση φόντου (ΤΝ)…"
 
-#: crates/bigiris/src/gui.rs:4186
+#: crates/bigiris/src/gui.rs:4191
 #: crates/bigimage-integrations/src/action.rs:515
 msgid "Upscale…"
 msgstr "Αύξηση ανάλυσης…"
 
-#: crates/bigiris/src/gui.rs:4188
+#: crates/bigiris/src/gui.rs:4193
 msgid "Editing panel"
 msgstr "Πλαίσιο επεξεργασίας"
 
-#: crates/bigiris/src/gui.rs:4189
+#: crates/bigiris/src/gui.rs:4194
 msgid "View original (hold)"
 msgstr "Προβολή πρωτοτύπου (κρατήστε πατημένο)"
 
-#: crates/bigiris/src/gui.rs:4193
+#: crates/bigiris/src/gui.rs:4198
 #: crates/bigiris/src/gui/dialogs/properties.rs:115
 msgid "File"
 msgstr "Αρχείο"
 
-#: crates/bigiris/src/gui.rs:4198
+#: crates/bigiris/src/gui.rs:4203
 msgid "Print"
 msgstr "Εκτύπωση"
 
-#: crates/bigiris/src/gui.rs:4199
+#: crates/bigiris/src/gui.rs:4204
 #: crates/bigiris/src/gui/dialogs/properties.rs:34
 #: crates/bigiris/src/gui/dialogs/properties.rs:79
 msgid "Properties"
 msgstr "Ιδιότητες"
 
-#: crates/bigiris/src/gui.rs:4204
+#: crates/bigiris/src/gui.rs:4209
 msgid "Help"
 msgstr "Βοήθεια"
 
-#: crates/bigiris/src/gui.rs:4205
+#: crates/bigiris/src/gui.rs:4210
 msgid "This dialog"
 msgstr "Αυτό το παράθυρο διαλόγου"
 
-#: crates/bigiris/src/gui.rs:4205
+#: crates/bigiris/src/gui.rs:4210
 msgid "About"
 msgstr "Περί"
 
-#: crates/bigiris/src/gui.rs:4215
+#: crates/bigiris/src/gui.rs:4220
 msgid "Mouse wheel"
 msgstr "Τροχός του ποντικιού"
 
-#: crates/bigiris/src/gui.rs:4282
+#: crates/bigiris/src/gui.rs:4287
 msgid ""
 "Image viewer and converter for Linux. Fast, keyboard accessible and "
 "integrated with your file manager."
@@ -635,28 +639,28 @@ msgstr ""
 "Πρόγραμμα προβολής και μετατροπής εικόνων για Linux. Γρήγορο, προσβάσιμο από "
 "το πληκτρολόγιο και ενσωματωμένο στη διαχείριση αρχείων."
 
-#: crates/bigiris/src/gui.rs:4315
+#: crates/bigiris/src/gui.rs:4320
 msgid "Open your images"
 msgstr "Ανοίξτε τις εικόνες σας"
 
-#: crates/bigiris/src/gui.rs:4319
+#: crates/bigiris/src/gui.rs:4324
 msgid "Drop images here or paste files with Ctrl+V."
 msgstr "Σύρετε εικόνες εδώ ή επικολλήστε αρχεία με Ctrl+V."
 
-#: crates/bigiris/src/gui.rs:4362
+#: crates/bigiris/src/gui.rs:4367
 msgid "Select a folder with images"
 msgstr "Επιλογή φακέλου με εικόνες"
 
-#: crates/bigiris/src/gui.rs:4382
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:96
+#: crates/bigiris/src/gui.rs:4387
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:102
 msgid "Images"
 msgstr "Εικόνες"
 
-#: crates/bigiris/src/gui.rs:4404
+#: crates/bigiris/src/gui.rs:4409
 msgid "Select images"
 msgstr "Επιλογή εικόνων"
 
-#: crates/bigiris/src/gui.rs:4426
+#: crates/bigiris/src/gui.rs:4431
 msgid "{current} of {total}"
 msgstr "{current} από {total}"
 
@@ -699,13 +703,13 @@ msgid "Already at that size or ratio, left as they were: {count}"
 msgstr "Ήδη στο ίδιο μέγεθος ή λόγο διαστάσεων, παρέμειναν ως είχαν: {count}"
 
 #: crates/bigiris/src/gui/batch_runner.rs:223
-#: crates/bigiris/src/gui/dialogs/animate.rs:288
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1704
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:299
+#: crates/bigiris/src/gui/dialogs/animate.rs:281
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1734
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:325
 msgid "Processing ended unexpectedly. Please try again."
 msgstr "Η επεξεργασία τερματίστηκε απροσδόκητα. Δοκιμάστε ξανά."
 
-#: crates/bigiris/src/gui/batch_runner.rs:344 crates/bigiris/src/main.rs:1799
+#: crates/bigiris/src/gui/batch_runner.rs:344 crates/bigiris/src/main.rs:1804
 msgid "a worker ended unexpectedly"
 msgstr "ένα νήμα επεξεργασίας τερματίστηκε απροσδόκητα"
 
@@ -713,7 +717,7 @@ msgstr "ένα νήμα επεξεργασίας τερματίστηκε απρ
 msgid "unexpected worker failure"
 msgstr "απροσδόκητη αποτυχία νήματος επεξεργασίας"
 
-#: crates/bigiris/src/gui/batch_runner.rs:451 crates/bigiris/src/main.rs:1287
+#: crates/bigiris/src/gui/batch_runner.rs:451 crates/bigiris/src/main.rs:1288
 msgid "replaced the output of another input: {path}"
 msgstr "αντικατέστησε την έξοδο άλλης εισόδου: {path}"
 
@@ -727,7 +731,7 @@ msgid "Adjust colors"
 msgstr "Προσαρμογή χρωμάτων"
 
 #: crates/bigiris/src/gui/dialogs/adjust.rs:37
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:345
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:354
 msgid "Brightness"
 msgstr "Φωτεινότητα"
 
@@ -736,7 +740,7 @@ msgid "-100 dark · 0 neutral · +100 light"
 msgstr "-100 σκούρο · 0 ουδέτερο · +100 φωτεινό"
 
 #: crates/bigiris/src/gui/dialogs/adjust.rs:42
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:346
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:355
 msgid "Contrast"
 msgstr "Αντίθεση"
 
@@ -745,7 +749,7 @@ msgid "-100 flat · 0 neutral · +100 strong"
 msgstr "-100 επίπεδη · 0 ουδέτερη · +100 έντονη"
 
 #: crates/bigiris/src/gui/dialogs/adjust.rs:47
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:347
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:356
 msgid "Saturation"
 msgstr "Κορεσμός"
 
@@ -754,7 +758,7 @@ msgid "-100 gray · 0 neutral · +100 vivid"
 msgstr "-100 γκρι · 0 ουδέτερο · +100 ζωντανό"
 
 #: crates/bigiris/src/gui/dialogs/adjust.rs:52
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:348
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:357
 msgid "Gamma"
 msgstr "Γάμμα"
 
@@ -765,14 +769,14 @@ msgstr ""
 "σκουραίνει"
 
 #: crates/bigiris/src/gui/dialogs/adjust.rs:63
-#: crates/bigiris/src/gui/dialogs/batch.rs:392
+#: crates/bigiris/src/gui/dialogs/batch.rs:381
 #: crates/bigiris/src/gui/dialogs/convert.rs:39
 #: crates/bigiris/src/gui/dialogs/crop.rs:368
 #: crates/bigiris/src/gui/dialogs/extent.rs:90
 #: crates/bigiris/src/gui/dialogs/flip.rs:36
 #: crates/bigiris/src/gui/dialogs/resize.rs:124
 #: crates/bigiris/src/gui/dialogs/rotate.rs:41
-#: crates/bigiris/src/gui/dialogs/upscale.rs:75
+#: crates/bigiris/src/gui/dialogs/upscale.rs:103
 msgid "Selected files"
 msgstr "Επιλεγμένα αρχεία"
 
@@ -785,24 +789,24 @@ msgid "Color"
 msgstr "Χρώμα"
 
 #: crates/bigiris/src/gui/dialogs/adjust.rs:76
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:110
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:116
 msgid "Output"
 msgstr "Έξοδος"
 
 #: crates/bigiris/src/gui/dialogs/adjust.rs:82
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:377
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:386
 msgid "Apply"
 msgstr "Εφαρμογή"
 
-#: crates/bigiris/src/gui/dialogs/adjust.rs:147
+#: crates/bigiris/src/gui/dialogs/adjust.rs:138
 msgid "Every value is neutral: nothing would change."
 msgstr "Όλες οι τιμές είναι ουδέτερες: τίποτα δεν θα άλλαζε."
 
-#: crates/bigiris/src/gui/dialogs/adjust.rs:154
+#: crates/bigiris/src/gui/dialogs/adjust.rs:145
 msgid "Adjusting…"
 msgstr "Προσαρμογή…"
 
-#: crates/bigiris/src/gui/dialogs/adjust.rs:165
+#: crates/bigiris/src/gui/dialogs/adjust.rs:156
 msgid "Adjusting"
 msgstr "Προσαρμογή"
 
@@ -862,7 +866,7 @@ msgstr "Ταχύτητα κωδικοποιητή"
 msgid "higher = faster, slightly lower palette quality · default 10"
 msgstr "μεγαλύτερη = ταχύτερη, ελαφρώς χειρότερη παλέτα · προεπιλογή 10"
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:78 crates/bigiris/src/main.rs:685
+#: crates/bigiris/src/gui/dialogs/animate.rs:78 crates/bigiris/src/main.rs:686
 msgid "Output file (.gif)"
 msgstr "Αρχείο εξόδου (.gif)"
 
@@ -874,42 +878,42 @@ msgstr "Καρέ"
 msgid "Create GIF"
 msgstr "Δημιουργία GIF"
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:155
+#: crates/bigiris/src/gui/dialogs/animate.rs:148
 msgid "Replace existing file?"
 msgstr "Αντικατάσταση υπάρχοντος αρχείου;"
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:159
-#: crates/bigiris/src/gui/dialogs/mod.rs:254
+#: crates/bigiris/src/gui/dialogs/animate.rs:152
+#: crates/bigiris/src/gui/dialogs/mod.rs:252
 msgid "Replace"
 msgstr "Αντικατάσταση"
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:179
+#: crates/bigiris/src/gui/dialogs/animate.rs:172
 msgid "Specify the output file."
 msgstr "Καθορίστε το αρχείο εξόδου."
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:189
+#: crates/bigiris/src/gui/dialogs/animate.rs:182
 msgid "The output file cannot be a folder."
 msgstr "Το αρχείο εξόδου δεν μπορεί να είναι φάκελος."
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:193
+#: crates/bigiris/src/gui/dialogs/animate.rs:186
 msgid "The output file cannot be one of the frames."
 msgstr "Το αρχείο εξόδου δεν μπορεί να είναι ένα από τα καρέ."
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:226
+#: crates/bigiris/src/gui/dialogs/animate.rs:219
 msgid "Building GIF…"
 msgstr "Δημιουργία GIF…"
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:268
+#: crates/bigiris/src/gui/dialogs/animate.rs:261
 msgid "Done: {file}"
 msgstr "Ολοκληρώθηκε: {file}"
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:277
+#: crates/bigiris/src/gui/dialogs/animate.rs:270
 msgid ""
 "The file {file} appeared in the meantime and was kept; nothing was written."
 msgstr ""
 "Το αρχείο {file} εμφανίστηκε στο μεταξύ και διατηρήθηκε· δεν γράφτηκε τίποτα."
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:283
+#: crates/bigiris/src/gui/dialogs/animate.rs:276
 msgid "Failed"
 msgstr "Αποτυχία"
 
@@ -926,7 +930,7 @@ msgid "Files"
 msgstr "Αρχεία"
 
 #: crates/bigiris/src/gui/dialogs/batch.rs:41
-#: crates/bigiris/src/gui/dialogs/batch.rs:401
+#: crates/bigiris/src/gui/dialogs/batch.rs:390
 msgid "Add files"
 msgstr "Προσθήκη αρχείων"
 
@@ -949,34 +953,34 @@ msgid "Ready"
 msgstr "Έτοιμο"
 
 #: crates/bigiris/src/gui/dialogs/batch.rs:78
-#: crates/bigiris/src/gui/dialogs/batch.rs:534
+#: crates/bigiris/src/gui/dialogs/batch.rs:523
 msgid "Ready. Click Process to start."
 msgstr "Αναμονή. Πατήστε Επεξεργασία για να ξεκινήσει."
 
 #: crates/bigiris/src/gui/dialogs/batch.rs:85
-#: crates/bigiris/src/gui/dialogs/batch.rs:535
+#: crates/bigiris/src/gui/dialogs/batch.rs:524
 msgid "Process"
 msgstr "Επεξεργασία"
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:196
+#: crates/bigiris/src/gui/dialogs/batch.rs:185
 msgid "Add at least one image to process."
 msgstr "Προσθέστε τουλάχιστον μία εικόνα για επεξεργασία."
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:226
+#: crates/bigiris/src/gui/dialogs/batch.rs:215
 msgid "Starting…"
 msgstr "Έναρξη…"
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:227
-#: crates/bigiris/src/gui/dialogs/batch.rs:556
+#: crates/bigiris/src/gui/dialogs/batch.rs:216
+#: crates/bigiris/src/gui/dialogs/batch.rs:545
 msgid "Processing…"
 msgstr "Επεξεργασία σε εξέλιξη…"
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:298
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:318
+#: crates/bigiris/src/gui/dialogs/batch.rs:287
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:344
 msgid "Done"
 msgstr "Ολοκληρώθηκε"
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:343
+#: crates/bigiris/src/gui/dialogs/batch.rs:332
 msgid ""
 "Canceled after {done}/{total} in {timing}. Written: {ok}, skipped: {skip}, "
 "failed: {fail}."
@@ -984,27 +988,27 @@ msgstr ""
 "Ακυρώθηκε μετά από {done}/{total} σε {timing}. Γράφτηκαν: {ok}, "
 "παραλείφθηκαν: {skip}, απέτυχαν: {fail}."
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:346
+#: crates/bigiris/src/gui/dialogs/batch.rs:335
 msgid "Finished in {timing}. Written: {ok}, skipped: {skip}, failed: {fail}."
 msgstr ""
 "Ολοκληρώθηκε σε {timing}. Γράφτηκαν: {ok}, παραλείφθηκαν: {skip}, απέτυχαν: "
 "{fail}."
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:364
+#: crates/bigiris/src/gui/dialogs/batch.rs:353
 msgid "Skipped as outputs of earlier runs: {files}"
 msgstr "Παραλείφθηκαν ως έξοδοι προηγούμενων εκτελέσεων: {files}"
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:424
+#: crates/bigiris/src/gui/dialogs/batch.rs:413
 msgid "Add image folder"
 msgstr "Προσθήκη φακέλου με εικόνες"
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:532
+#: crates/bigiris/src/gui/dialogs/batch.rs:521
 #: crates/bigiris/src/gui/dialogs/mod.rs:179
 #: crates/bigiris/src/gui/dialogs/mod.rs:194
 msgid "Target format"
 msgstr "Μορφή προορισμού"
 
-#: crates/bigiris/src/gui/dialogs/batch.rs:542
+#: crates/bigiris/src/gui/dialogs/batch.rs:531
 #: crates/bigiris/src/gui/dialogs/mod.rs:212
 msgid "If the output file exists"
 msgstr "Εάν το αρχείο εξόδου υπάρχει"
@@ -1025,7 +1029,7 @@ msgstr "Πριν: {before}  ·  Μετά: {after}"
 msgid "Drag the divider to compare · Esc to close"
 msgstr "Σύρετε το διαχωριστικό για σύγκριση · Esc για κλείσιμο"
 
-#: crates/bigiris/src/gui/dialogs/compare.rs:126
+#: crates/bigiris/src/gui/dialogs/compare.rs:125
 msgid "Could not open this image"
 msgstr "Δεν ήταν δυνατό το άνοιγμα αυτής της εικόνας"
 
@@ -1035,8 +1039,8 @@ msgstr "Μετατροπή εικόνων — Prisma"
 
 #: crates/bigiris/src/gui/dialogs/convert.rs:32
 #: crates/bigiris/src/gui/dialogs/convert.rs:58
-#: crates/bigiris/src/gui/dialogs/convert.rs:181
-#: crates/bigiris/src/gui/previews.rs:349
+#: crates/bigiris/src/gui/dialogs/convert.rs:175
+#: crates/bigiris/src/gui/previews.rs:353
 #: crates/bigimage-integrations/src/action.rs:78
 msgid "Convert"
 msgstr "Μετατροπή"
@@ -1058,11 +1062,11 @@ msgstr ""
 "δημόσια — η διαδικασία μας αφαιρεί αυτόματα τα EXIF κατά την "
 "επανακωδικοποίηση."
 
-#: crates/bigiris/src/gui/dialogs/convert.rs:141
+#: crates/bigiris/src/gui/dialogs/convert.rs:135
 msgid "Converting…"
 msgstr "Μετατροπή…"
 
-#: crates/bigiris/src/gui/dialogs/convert.rs:148
+#: crates/bigiris/src/gui/dialogs/convert.rs:142
 msgid "Converting"
 msgstr "Μετατροπή"
 
@@ -1082,19 +1086,19 @@ msgstr "Περικοπή — Prisma"
 #: crates/bigiris/src/gui/dialogs/crop.rs:355
 #: crates/bigiris/src/gui/dialogs/crop.rs:415
 #: crates/bigiris/src/gui/viewer/crop.rs:409
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:328
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:337
 msgid "Crop"
 msgstr "Περικοπή"
 
 #: crates/bigiris/src/gui/dialogs/crop.rs:372
 #: crates/bigiris/src/gui/dialogs/extent.rs:94
-#: crates/bigiris/src/gui/dialogs/upscale.rs:79
+#: crates/bigiris/src/gui/dialogs/upscale.rs:107
 msgid "Original size"
 msgstr "Αρχικό μέγεθος"
 
 #: crates/bigiris/src/gui/dialogs/crop.rs:373
 #: crates/bigiris/src/gui/dialogs/extent.rs:95
-#: crates/bigiris/src/gui/dialogs/upscale.rs:83
+#: crates/bigiris/src/gui/dialogs/upscale.rs:111
 msgid "First file"
 msgstr "Πρώτο αρχείο"
 
@@ -1107,12 +1111,12 @@ msgid "Y (px)"
 msgstr "Y (px)"
 
 #: crates/bigiris/src/gui/dialogs/crop.rs:387
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:357
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:366
 msgid "Width (px)"
 msgstr "Πλάτος (px)"
 
 #: crates/bigiris/src/gui/dialogs/crop.rs:391
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:358
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:367
 msgid "Height (px)"
 msgstr "Ύψος (px)"
 
@@ -1120,11 +1124,11 @@ msgstr "Ύψος (px)"
 msgid "Centered 50%"
 msgstr "Κέντρο 50%"
 
-#: crates/bigiris/src/gui/dialogs/crop.rs:468
+#: crates/bigiris/src/gui/dialogs/crop.rs:459
 msgid "Cropping…"
 msgstr "Περικοπή…"
 
-#: crates/bigiris/src/gui/dialogs/crop.rs:479
+#: crates/bigiris/src/gui/dialogs/crop.rs:470
 msgid "Cropping"
 msgstr "Περικοπή"
 
@@ -1169,189 +1173,195 @@ msgstr "Ισορροπημένη"
 msgid "Smallest file"
 msgstr "Μικρότερο αρχείο"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:217
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:218
 msgid "Reset {setting}"
 msgstr "Επαναφορά {setting}"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:264
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:269
+msgid "Upscale uses Lanczos3. Real-ESRGAN (AI) is not installed."
+msgstr ""
+"Η αύξηση ανάλυσης χρησιμοποιεί Lanczos3. Το Real-ESRGAN (ΤΝ) δεν είναι "
+"εγκατεστημένο."
+
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:272
 msgid "Upscale uses Lanczos3. For AI (Real-ESRGAN): sudo pacman -S {package}"
 msgstr ""
 "Η αύξηση ανάλυσης χρησιμοποιεί Lanczos3. Για ΤΝ (Real-ESRGAN): sudo pacman "
 "-S {package}"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:277
-#: crates/bigiris/src/gui/dialogs/upscale.rs:241
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:286
+#: crates/bigiris/src/gui/dialogs/upscale.rs:262
 msgid "Runs on: {device}"
 msgstr "Εκτελείται σε: {device}"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:299
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:308
 msgid "Close (Esc)"
 msgstr "Κλείσιμο (Esc)"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:306
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:315
 msgid "View original"
 msgstr "Προβολή πρωτοτύπου"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:307
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:316
 msgid "Shows the image without the edits (hold \\)"
 msgstr "Εμφανίζει την εικόνα χωρίς τις επεξεργασίες (κρατήστε πατημένο το \\)"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:309
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:318
 msgid "Transform"
 msgstr "Μετασχηματισμός"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:315
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:324
 msgid "Flip horizontal"
 msgstr "Κατοπτρισμός οριζόντια"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:316
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:325
 msgid "Flip vertical"
 msgstr "Κατοπτρισμός κάθετα"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:321
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:330
 msgid "Straighten"
 msgstr "Ίσιωμα"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:324
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:333
 msgid "Rotates the photo and crops the empty edges to level the horizon"
 msgstr ""
 "Περιστρέφει τη φωτογραφία και περικόπτει τα κενά άκρα για να ευθυγραμμίσει "
 "τον ορίζοντα"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:329
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:338
 msgid "Crop in place (Ctrl+R)"
 msgstr "Περικοπή στην ίδια την εικόνα (Ctrl+R)"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:334
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:343
 msgid "Adjustments"
 msgstr "Προσαρμογές"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:338
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:347
 msgid "Applies on top of earlier edits"
 msgstr "Εφαρμόζεται πάνω από τις προηγούμενες επεξεργασίες"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:353
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:362
 msgid "Reset adjustments"
 msgstr "Επαναφορά προσαρμογών"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:356
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:365
 #: crates/bigiris/src/gui/dialogs/properties.rs:155
 #: crates/bigiris/src/gui/dialogs/properties.rs:164
 msgid "Size"
 msgstr "Μέγεθος"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:362
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:365
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:371
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:374
 msgid "Keep aspect ratio"
 msgstr "Διατήρηση αναλογίας"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:374
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:375
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:383
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:384
 #: crates/bigiris/src/gui/dialogs/resize.rs:47
 msgid "Scale (%)"
 msgstr "Κλίμακα (%)"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:386
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:395
 msgid "Tools"
 msgstr "Εργαλεία"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:387
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:396
 msgid "Remove background (AI)"
 msgstr "Αφαίρεση φόντου (ΤΝ)"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:389
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:398
 msgid "Remove noise (AI)"
 msgstr "Αφαίρεση θορύβου (ΤΝ)"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:393
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:399
-#: crates/bigiris/src/gui/dialogs/upscale.rs:90
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:402
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:408
+#: crates/bigiris/src/gui/dialogs/upscale.rs:118
 msgid "Factor"
 msgstr "Συντελεστής"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:394
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:513
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:403
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:549
 #: crates/bigiris/src/gui/dialogs/upscale.rs:40
-#: crates/bigiris/src/gui/dialogs/upscale.rs:134
+#: crates/bigiris/src/gui/dialogs/upscale.rs:163
 msgid "Upscale"
 msgstr "Αύξηση ανάλυσης"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:422
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:434
 msgid "Save changes (Ctrl+S)"
 msgstr "Αποθήκευση αλλαγών (Ctrl+S)"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:426
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:438
 msgid "Save as…"
 msgstr "Αποθήκευση ως…"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:435
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:437
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:447
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:449
 msgid "Quality for Save as"
 msgstr "Ποιότητα (Αποθήκευση ως)"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1076
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1105
 msgid "Cuts out the main subject with BiRefNet-lite, on your computer"
 msgstr ""
 "Απομονώνει το κύριο αντικείμενο με το BiRefNet-lite, στον υπολογιστή σας"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1082
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1111
 msgid "Cleans up noise and compression artifacts with SCUNet, on your computer"
 msgstr ""
 "Καθαρίζει θόρυβο και τεχνουργήματα συμπίεσης με το SCUNet, στον υπολογιστή "
 "σας"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1087
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1116
 msgid "Real-ESRGAN (AI), on your computer"
 msgstr "Real-ESRGAN (ΤΝ), στον υπολογιστή σας"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1089
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1118
 msgid "Lanczos3 (no AI)"
 msgstr "Lanczos3 (χωρίς ΤΝ)"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1586
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1616
 msgid "{width}×{height} exceeds the processing limit"
 msgstr "Το {width}×{height} υπερβαίνει το όριο επεξεργασίας"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1630
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:187
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1660
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:213
 msgid "Preparing…"
 msgstr "Προετοιμασία…"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1730
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:362
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1760
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:388
 msgid "Loading the model…"
 msgstr "Φόρτωση του μοντέλου…"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1740
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1770
 msgid "Removing background…"
 msgstr "Αφαίρεση φόντου…"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1741
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1771
 msgid "Removing noise…"
 msgstr "Αφαίρεση θορύβου…"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1742
-#: crates/bigiris/src/gui/dialogs/upscale.rs:183
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1772
+#: crates/bigiris/src/gui/dialogs/upscale.rs:204
 msgid "Upscaling…"
 msgstr "Αύξηση ανάλυσης…"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1781
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1811
 msgid "{name}-edited"
 msgstr "{name}-επεξεργασμένο"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1783
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1813
 msgid "Save as"
 msgstr "Αποθήκευση ως"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1814
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1844
 msgid "To change the file itself, use Save."
 msgstr "Για να αλλάξετε το ίδιο το αρχείο, χρησιμοποιήστε Αποθήκευση."
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1850
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1880
 msgid "Copy saved: {name}"
 msgstr "Το αντίγραφο αποθηκεύτηκε: {name}"
 
-#: crates/bigiris/src/gui/viewer/edit_panel.rs:1889
+#: crates/bigiris/src/gui/viewer/edit_panel.rs:1919
 msgid ""
 "BigIris cannot write this format. Use, for example, .png, .jpg or .webp."
 msgstr ""
@@ -1457,7 +1467,7 @@ msgid "Image position"
 msgstr "Θέση εικόνας"
 
 #: crates/bigiris/src/gui/dialogs/extent.rs:142
-#: crates/bigiris/src/gui/dialogs/upscale.rs:96
+#: crates/bigiris/src/gui/dialogs/upscale.rs:124
 msgid "Predicted destination"
 msgstr "Αναμενόμενο αποτέλεσμα"
 
@@ -1469,15 +1479,15 @@ msgstr "Αυτή η μορφή δεν υποστηρίζει διαφάνεια:
 msgid "Extend"
 msgstr "Επέκταση"
 
-#: crates/bigiris/src/gui/dialogs/extent.rs:242
+#: crates/bigiris/src/gui/dialogs/extent.rs:239
 msgid "—"
 msgstr "—"
 
-#: crates/bigiris/src/gui/dialogs/extent.rs:330
+#: crates/bigiris/src/gui/dialogs/extent.rs:321
 msgid "Extending…"
 msgstr "Επέκταση…"
 
-#: crates/bigiris/src/gui/dialogs/extent.rs:350
+#: crates/bigiris/src/gui/dialogs/extent.rs:341
 msgid "Extending"
 msgstr "Επέκταση"
 
@@ -1503,11 +1513,11 @@ msgstr "Κάθετα (επάνω ↔ κάτω)"
 msgid "Axis"
 msgstr "Άξονας"
 
-#: crates/bigiris/src/gui/dialogs/flip.rs:67
+#: crates/bigiris/src/gui/dialogs/flip.rs:61
 msgid "Flipping…"
 msgstr "Κατοπτρισμός…"
 
-#: crates/bigiris/src/gui/dialogs/flip.rs:78
+#: crates/bigiris/src/gui/dialogs/flip.rs:72
 msgid "Flipping"
 msgstr "Κατοπτρισμός"
 
@@ -1624,34 +1634,34 @@ msgstr "Αρίθμηση (_1, _2, …)"
 msgid "Keep the original format"
 msgstr "Διατήρηση αρχικής μορφής"
 
-#: crates/bigiris/src/gui/dialogs/mod.rs:247
+#: crates/bigiris/src/gui/dialogs/mod.rs:245
 msgid "Replace the original files?"
 msgstr "Αντικατάσταση των αρχικών αρχείων;"
 
-#: crates/bigiris/src/gui/dialogs/mod.rs:249
+#: crates/bigiris/src/gui/dialogs/mod.rs:247
 msgid "Originals that will be overwritten: {count}. This cannot be undone."
 msgstr ""
 "Αρχικά αρχεία που θα αντικατασταθούν: {count}. Η ενέργεια δεν μπορεί να "
 "αναιρεθεί."
 
-#: crates/bigiris/src/gui/dialogs/mod.rs:449
+#: crates/bigiris/src/gui/dialogs/mod.rs:447
 msgid "{first} and {count} more"
 msgstr "{first} και {count} ακόμη"
 
-#: crates/bigiris/src/gui/dialogs/mod.rs:463
+#: crates/bigiris/src/gui/dialogs/mod.rs:461
 msgid "Output folder"
 msgstr "Φάκελος εξόδου"
 
-#: crates/bigiris/src/gui/dialogs/mod.rs:464
-#: crates/bigiris/src/gui/dialogs/mod.rs:493
+#: crates/bigiris/src/gui/dialogs/mod.rs:462
+#: crates/bigiris/src/gui/dialogs/mod.rs:491
 msgid "Same folder as the source file"
 msgstr "Ίδιος φάκελος με το αρχείο προέλευσης"
 
-#: crates/bigiris/src/gui/dialogs/mod.rs:472
+#: crates/bigiris/src/gui/dialogs/mod.rs:470
 msgid "Use the source file folder"
 msgstr "Χρήση του φακέλου του αρχείου προέλευσης"
 
-#: crates/bigiris/src/gui/dialogs/mod.rs:509
+#: crates/bigiris/src/gui/dialogs/mod.rs:507
 msgid "Choose output folder"
 msgstr "Επιλογή φακέλου εξόδου"
 
@@ -1846,9 +1856,9 @@ msgid "Remove background — Prisma"
 msgstr "Αφαίρεση φόντου — Prisma"
 
 #: crates/bigiris/src/gui/dialogs/remove_bg.rs:69
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:132
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:499
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:527
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:138
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:534
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:563
 msgid "Remove background"
 msgstr "Αφαίρεση φόντου"
 
@@ -1857,7 +1867,7 @@ msgid "Prisma · BiRefNet-lite"
 msgstr "Prisma · BiRefNet-lite"
 
 #: crates/bigiris/src/gui/dialogs/remove_bg.rs:82
-#: crates/bigiris/src/gui/previews.rs:273
+#: crates/bigiris/src/gui/previews.rs:277
 msgid "No image selected"
 msgstr "Δεν έχει επιλεγεί εικόνα"
 
@@ -1865,22 +1875,22 @@ msgstr "Δεν έχει επιλεγεί εικόνα"
 msgid "Select one or more files when opening the dialog."
 msgstr "Δώστε ένα ή περισσότερα αρχεία κατά το άνοιγμα του διαλόγου."
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:102
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:108
 msgid "Model"
 msgstr "Μοντέλο"
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:112
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:118
 msgid ""
 "“source”_nobg.png · PNG with alpha, never overwrites (_1, _2… if it already "
 "exists)"
 msgstr ""
 "«πηγή»_nobg.png · PNG με άλφα, χωρίς αντικατάσταση (_1, _2… αν υπάρχει ήδη)"
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:119
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:125
 msgid "Remove background with local AI"
 msgstr "Αφαίρεση φόντου με τοπική ΤΝ"
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:120
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:126
 msgid ""
 "The model runs entirely on your computer. No image leaves your disk — no "
 "upload, no account, no external API."
@@ -1888,34 +1898,40 @@ msgstr ""
 "Το μοντέλο εκτελείται εξ ολοκλήρου στον υπολογιστή σας. Καμία εικόνα δεν "
 "φεύγει από τον δίσκο — χωρίς αποστολή, χωρίς λογαριασμό, χωρίς εξωτερικό API."
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:225
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:251
 msgid "Failed to load the model: {error}"
 msgstr "Αποτυχία φόρτωσης του μοντέλου: {error}"
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:317
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:341
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:343
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:367
 msgid "Saved images"
 msgstr "Αποθηκευμένες εικόνες"
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:342
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:368
 msgid "Failures"
 msgstr "Αποτυχίες"
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:344
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:370
 msgid "With errors"
 msgstr "Με σφάλματα"
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:368
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:394
 msgid "Processing {current}/{total} — {file}"
 msgstr "Επεξεργασία {current}/{total} — {file}"
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:383
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:409
 msgid "BiRefNet-lite (MIT) · runs offline on {device}"
 msgstr "BiRefNet-lite (MIT) · λειτουργεί εκτός σύνδεσης σε {device}"
 
-#: crates/bigiris/src/gui/dialogs/remove_bg.rs:386
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:412
 msgid "BiRefNet-lite (MIT) · runs offline on your computer"
 msgstr "BiRefNet-lite (MIT) · λειτουργεί εκτός σύνδεσης στον υπολογιστή σας"
+
+#: crates/bigiris/src/gui/dialogs/remove_bg.rs:529
+#: crates/bigiris/src/gui/package_install.rs:28
+#: crates/bigiris/src/gui/package_install.rs:58
+msgid "Install"
+msgstr "Εγκατάσταση"
 
 #: crates/bigiris/src/gui/dialogs/resize.rs:8
 msgid "Lanczos3 (default)"
@@ -1943,7 +1959,7 @@ msgstr "Αλλαγή μεγέθους εικόνων — Prisma"
 
 #: crates/bigiris/src/gui/dialogs/resize.rs:41
 #: crates/bigiris/src/gui/dialogs/resize.rs:139
-#: crates/bigiris/src/gui/dialogs/resize.rs:337
+#: crates/bigiris/src/gui/dialogs/resize.rs:321
 #: crates/bigimage-integrations/src/action.rs:82
 msgid "Resize"
 msgstr "Αλλαγή μεγέθους"
@@ -2005,11 +2021,11 @@ msgstr "Λειτουργία αλλαγής μεγέθους"
 msgid "Options"
 msgstr "Επιλογές"
 
-#: crates/bigiris/src/gui/dialogs/resize.rs:252
+#: crates/bigiris/src/gui/dialogs/resize.rs:236
 msgid "Resizing…"
 msgstr "Αλλαγή μεγέθους…"
 
-#: crates/bigiris/src/gui/dialogs/resize.rs:263
+#: crates/bigiris/src/gui/dialogs/resize.rs:247
 msgid "Resizing"
 msgstr "Αλλαγή μεγέθους"
 
@@ -2040,11 +2056,11 @@ msgstr "270° (αριστερόστροφα)"
 msgid "Rotation"
 msgstr "Περιστροφή"
 
-#: crates/bigiris/src/gui/dialogs/rotate.rs:74
+#: crates/bigiris/src/gui/dialogs/rotate.rs:68
 msgid "Rotating…"
 msgstr "Περιστροφή…"
 
-#: crates/bigiris/src/gui/dialogs/rotate.rs:85
+#: crates/bigiris/src/gui/dialogs/rotate.rs:79
 msgid "Rotating"
 msgstr "Περιστροφή"
 
@@ -2056,32 +2072,44 @@ msgstr "Αύξηση ανάλυσης — Prisma"
 msgid "Use AI (Real-ESRGAN)"
 msgstr "Χρήση ΤΝ (Real-ESRGAN)"
 
-#: crates/bigiris/src/gui/dialogs/upscale.rs:105
+#: crates/bigiris/src/gui/dialogs/upscale.rs:95
+msgid "AI model package"
+msgstr "Πακέτο μοντέλου ΤΝ"
+
+#: crates/bigiris/src/gui/dialogs/upscale.rs:133
 msgid "× {factor} (size unavailable)"
 msgstr "× {factor} (μη διαθέσιμο μέγεθος)"
 
-#: crates/bigiris/src/gui/dialogs/upscale.rs:227
+#: crates/bigiris/src/gui/dialogs/upscale.rs:248
 msgid "Upscaling"
 msgstr "Αύξηση ανάλυσης"
 
-#: crates/bigiris/src/gui/dialogs/upscale.rs:242
+#: crates/bigiris/src/gui/dialogs/upscale.rs:263
 msgid "Sharper details than Lanczos3; runs on your computer"
 msgstr ""
 "Πιο καθαρές λεπτομέρειες από το Lanczos3, λειτουργεί στον υπολογιστή σας"
 
-#: crates/bigiris/src/gui/previews.rs:33
+#: crates/bigiris/src/gui/package_install.rs:52
+msgid "Installing…"
+msgstr "Εγκατάσταση…"
+
+#: crates/bigiris/src/gui/package_install.rs:73
+msgid "Install {packages} with the package manager"
+msgstr "Εγκατάσταση του {packages} με τη διαχείριση πακέτων"
+
+#: crates/bigiris/src/gui/previews.rs:34
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
-#: crates/bigiris/src/gui/previews.rs:39
+#: crates/bigiris/src/gui/previews.rs:40
 msgid "Original: {width}×{height} px"
 msgstr "Πρωτότυπο: {width}×{height} px"
 
-#: crates/bigiris/src/gui/previews.rs:238
+#: crates/bigiris/src/gui/previews.rs:242
 msgid "Preparing preview…"
 msgstr "Προετοιμασία προεπισκόπησης…"
 
-#: crates/bigiris/src/gui/previews.rs:286
+#: crates/bigiris/src/gui/previews.rs:290
 msgid "Preparation was interrupted"
 msgstr "Η προετοιμασία διακόπηκε"
 
@@ -2109,11 +2137,11 @@ msgstr "Αντιγράψτε αρχεία εικόνας στη διαχείρι
 msgid "Could not open the files"
 msgstr "Δεν ήταν δυνατό το άνοιγμα των αρχείων"
 
-#: crates/bigiris/src/main.rs:52
+#: crates/bigiris/src/main.rs:53
 msgid "Fast image viewer and converter for Linux"
 msgstr "Γρήγορο πρόγραμμα προβολής και μετατροπής εικόνων για Linux"
 
-#: crates/bigiris/src/main.rs:54
+#: crates/bigiris/src/main.rs:55
 msgid ""
 "Exit codes:\n"
 "  0  success (includes files skipped because they already exist)\n"
@@ -2127,19 +2155,19 @@ msgstr ""
 "  2  μερική αποτυχία: ένα ή περισσότερα αρχεία δεν ήταν δυνατό να υποβληθούν "
 "σε επεξεργασία"
 
-#: crates/bigiris/src/main.rs:60
+#: crates/bigiris/src/main.rs:61
 msgid "Open only one specific modal dialog (used by service menus)"
 msgstr ""
 "Άνοιγμα μόνο ενός συγκεκριμένου αποκλειστικού διαλόγου (χρησιμοποιείται από "
 "τα service menus)"
 
-#: crates/bigiris/src/main.rs:64
+#: crates/bigiris/src/main.rs:65
 msgid "Run a smoke test and exit (used in CI and after installation)"
 msgstr ""
 "Εκτέλεση smoke-test και έξοδος (χρησιμοποιείται σε CI και μετά την "
 "εγκατάσταση)"
 
-#: crates/bigiris/src/main.rs:70
+#: crates/bigiris/src/main.rs:71
 msgid ""
 "Report failures in a desktop notification (used by context menus, which do "
 "not show the terminal)"
@@ -2147,23 +2175,23 @@ msgstr ""
 "Αναφορά αποτυχιών με ειδοποίηση επιφάνειας εργασίας (χρησιμοποιείται από τα "
 "μενού περιβάλλοντος, που δεν εμφανίζουν το τερματικό)"
 
-#: crates/bigiris/src/main.rs:76
+#: crates/bigiris/src/main.rs:77
 msgid "Files to open in the viewer (when there is no subcommand)"
 msgstr "Αρχεία για άνοιγμα στο πρόγραμμα προβολής (χωρίς υποεντολή)"
 
-#: crates/bigiris/src/main.rs:106
+#: crates/bigiris/src/main.rs:107
 msgid "Does not overwrite the existing file (default)"
 msgstr "Δεν αντικαθιστά το υπάρχον αρχείο (προεπιλογή)"
 
-#: crates/bigiris/src/main.rs:108
+#: crates/bigiris/src/main.rs:109
 msgid "Overwrites the existing file"
 msgstr "Αντικαθιστά το υπάρχον αρχείο"
 
-#: crates/bigiris/src/main.rs:110
+#: crates/bigiris/src/main.rs:111
 msgid "Generates an incremented name (foo_1.png, foo_2.png, ...)"
 msgstr "Δημιουργεί αριθμημένο όνομα (foo_1.png, foo_2.png, ...)"
 
-#: crates/bigiris/src/main.rs:153
+#: crates/bigiris/src/main.rs:154
 msgid ""
 "Maximum edge length in pixels (keeps the aspect ratio; no-op if the image is "
 "already smaller)"
@@ -2171,83 +2199,83 @@ msgstr ""
 "Μέγιστη πλευρά σε pixel (διατηρεί την αναλογία· καμία αλλαγή αν η εικόνα "
 "είναι ήδη μικρότερη)"
 
-#: crates/bigiris/src/main.rs:159
+#: crates/bigiris/src/main.rs:160
 msgid "Percentage scale (e.g. 50 for half; 200 for double)"
 msgstr "Κλίμακα σε ποσοστό (π.χ. 50 για το μισό· 200 για το διπλάσιο)"
 
-#: crates/bigiris/src/main.rs:162
+#: crates/bigiris/src/main.rs:163
 msgid "Exact WxH size (ignores the aspect ratio)"
 msgstr "Ακριβείς διαστάσεις WxH (αγνοεί την αναλογία)"
 
-#: crates/bigiris/src/main.rs:167
+#: crates/bigiris/src/main.rs:168
 msgid "Fits inside the WxH box, keeping the aspect ratio"
 msgstr "Προσαρμογή μέσα στο πλαίσιο WxH με διατήρηση της αναλογίας"
 
-#: crates/bigiris/src/main.rs:197
+#: crates/bigiris/src/main.rs:198
 msgid "expected the WxH format (e.g. 1920x1080), got: {value}"
 msgstr "αναμενόταν μορφή WxH (π.χ. 1920x1080), δόθηκε: {value}"
 
-#: crates/bigiris/src/main.rs:202 crates/bigiris/src/main.rs:271
+#: crates/bigiris/src/main.rs:203 crates/bigiris/src/main.rs:272
 msgid "invalid width: {error}"
 msgstr "μη έγκυρο πλάτος: {error}"
 
-#: crates/bigiris/src/main.rs:204 crates/bigiris/src/main.rs:273
+#: crates/bigiris/src/main.rs:205 crates/bigiris/src/main.rs:274
 msgid "invalid height: {error}"
 msgstr "μη έγκυρο ύψος: {error}"
 
-#: crates/bigiris/src/main.rs:263
+#: crates/bigiris/src/main.rs:264
 msgid "expected WxH+X+Y, got: {value}"
 msgstr "αναμενόταν WxH+X+Y, δόθηκε: {value}"
 
-#: crates/bigiris/src/main.rs:266
+#: crates/bigiris/src/main.rs:267
 msgid "missing the Y offset in {value}"
 msgstr "λείπει η μετατόπιση Y στο {value}"
 
-#: crates/bigiris/src/main.rs:269
+#: crates/bigiris/src/main.rs:270
 msgid "missing width/height in {value}"
 msgstr "λείπει το πλάτος/ύψος στο {value}"
 
-#: crates/bigiris/src/main.rs:274
+#: crates/bigiris/src/main.rs:275
 msgid "invalid X offset: {error}"
 msgstr "μη έγκυρη μετατόπιση X: {error}"
 
-#: crates/bigiris/src/main.rs:275
+#: crates/bigiris/src/main.rs:276
 msgid "invalid Y offset: {error}"
 msgstr "μη έγκυρη μετατόπιση Y: {error}"
 
-#: crates/bigiris/src/main.rs:286
+#: crates/bigiris/src/main.rs:287
 msgid "width and height must be at least 1, got: {value}"
 msgstr "το πλάτος και το ύψος πρέπει να είναι τουλάχιστον 1, δόθηκε: {value}"
 
-#: crates/bigiris/src/main.rs:295
+#: crates/bigiris/src/main.rs:296
 msgid "not a number: {error}"
 msgstr "δεν είναι αριθμός: {error}"
 
-#: crates/bigiris/src/main.rs:299
+#: crates/bigiris/src/main.rs:300
 msgid "{value} is outside {range}"
 msgstr "το {value} είναι εκτός του {range}"
 
-#: crates/bigiris/src/main.rs:332
+#: crates/bigiris/src/main.rs:333
 msgid "expected W:H (e.g. 1:1, 9:16), got: {value}"
 msgstr "αναμενόταν W:H (π.χ. 1:1, 9:16), δόθηκε: {value}"
 
-#: crates/bigiris/src/main.rs:335
+#: crates/bigiris/src/main.rs:336
 msgid "invalid W ratio: {error}"
 msgstr "μη έγκυρος λόγος W: {error}"
 
-#: crates/bigiris/src/main.rs:337
+#: crates/bigiris/src/main.rs:338
 msgid "invalid H ratio: {error}"
 msgstr "μη έγκυρος λόγος H: {error}"
 
-#: crates/bigiris/src/main.rs:340
+#: crates/bigiris/src/main.rs:341
 msgid "a ratio with a zero component makes no sense: {value}"
 msgstr "λόγος με μηδενικό όρο δεν έχει νόημα: {value}"
 
-#: crates/bigiris/src/main.rs:383
+#: crates/bigiris/src/main.rs:384
 msgid "Exact canvas size in pixels (WxH)"
 msgstr "Ακριβές μέγεθος του καμβά σε pixel (WxH)"
 
-#: crates/bigiris/src/main.rs:388
+#: crates/bigiris/src/main.rs:389
 msgid ""
 "Target ratio (W:H). The canvas is extended as little as needed to fit the "
 "image in that ratio"
@@ -2255,7 +2283,7 @@ msgstr ""
 "Λόγος-στόχος (W:H). Ο καμβάς επεκτείνεται όσο ελάχιστα χρειάζεται ώστε να "
 "χωρά η εικόνα σε αυτή την αναλογία"
 
-#: crates/bigiris/src/main.rs:411
+#: crates/bigiris/src/main.rs:412
 msgid ""
 "Visual quality to aim for: maximum, balanced or smallest (also max, small). "
 "Each format looks for the smallest file that keeps this quality (SSIMULACRA2 "
@@ -2265,7 +2293,7 @@ msgstr ""
 "small). Κάθε μορφή αναζητά το μικρότερο αρχείο που διατηρεί αυτή την "
 "ποιότητα (SSIMULACRA2 85 / 80 / 70)"
 
-#: crates/bigiris/src/main.rs:417
+#: crates/bigiris/src/main.rs:418
 msgid ""
 "Fixed quality 1..100 for JPEG/WebP/AVIF, without searching (ignores --"
 "target). In WebP, 100 writes losslessly"
@@ -2273,20 +2301,20 @@ msgstr ""
 "Σταθερή ποιότητα 1..100 για JPEG/WebP/AVIF, χωρίς αναζήτηση (αγνοεί το --"
 "target). Σε WebP, το 100 γράφει χωρίς απώλειες"
 
-#: crates/bigiris/src/main.rs:420
+#: crates/bigiris/src/main.rs:421
 msgid "Accepted for compatibility: JPEG is always progressive"
 msgstr "Γίνεται δεκτό για συμβατότητα: το JPEG είναι πάντα προοδευτικό"
 
-#: crates/bigiris/src/main.rs:422
+#: crates/bigiris/src/main.rs:423
 msgid "Slower compression and smaller files, with no extra loss: PNG and AVIF"
 msgstr ""
 "Πιο αργή συμπίεση με μικρότερα αρχεία, χωρίς επιπλέον απώλειες: PNG και AVIF"
 
-#: crates/bigiris/src/main.rs:435
+#: crates/bigiris/src/main.rs:436
 msgid "Convert files (headless)"
 msgstr "Μετατροπή αρχείων (headless)"
 
-#: crates/bigiris/src/main.rs:439
+#: crates/bigiris/src/main.rs:440
 msgid ""
 "Target format: png, jpg, webp, avif, tiff, bmp, gif, ico, pnm/ppm/pgm/pbm, "
 "tga, qoi, hdr, exr"
@@ -2294,12 +2322,12 @@ msgstr ""
 "Μορφή προορισμού: png, jpg, webp, avif, tiff, bmp, gif, ico, pnm/ppm/pgm/"
 "pbm, tga, qoi, hdr, exr"
 
-#: crates/bigiris/src/main.rs:448 crates/bigiris/src/main.rs:466
-#: crates/bigiris/src/main.rs:491 crates/bigiris/src/main.rs:518
+#: crates/bigiris/src/main.rs:449 crates/bigiris/src/main.rs:467
+#: crates/bigiris/src/main.rs:492 crates/bigiris/src/main.rs:519
 msgid "What to do when the output file already exists"
 msgstr "Πολιτική όταν το αρχείο εξόδου υπάρχει ήδη"
 
-#: crates/bigiris/src/main.rs:454
+#: crates/bigiris/src/main.rs:455
 msgid ""
 "Write each output over its own input; an input whose output would be another "
 "file is refused"
@@ -2307,11 +2335,11 @@ msgstr ""
 "Εγγραφή κάθε εξόδου πάνω στη δική της είσοδο· απορρίπτεται κάθε είσοδος της "
 "οποίας η έξοδος θα ήταν άλλο αρχείο"
 
-#: crates/bigiris/src/main.rs:457 crates/bigiris/src/main.rs:469
+#: crates/bigiris/src/main.rs:458 crates/bigiris/src/main.rs:470
 msgid "Input files"
 msgstr "Αρχεία εισόδου"
 
-#: crates/bigiris/src/main.rs:460
+#: crates/bigiris/src/main.rs:461
 msgid ""
 "Remove the metadata (EXIF, IPTC, XMP, comments) of each file by re-encoding "
 "it in its own format (headless)"
@@ -2319,7 +2347,7 @@ msgstr ""
 "Αφαίρεση των μεταδεδομένων (EXIF, IPTC, XMP, σχόλια) κάθε αρχείου με "
 "επανακωδικοποίησή του στη δική του μορφή (headless)"
 
-#: crates/bigiris/src/main.rs:472
+#: crates/bigiris/src/main.rs:473
 msgid ""
 "Resize files (headless). Exactly one mode among --max-edge / --percent / --"
 "exact / --fit is required"
@@ -2327,16 +2355,16 @@ msgstr ""
 "Αλλαγή μεγέθους αρχείων (headless). Απαιτείται ακριβώς μία λειτουργία από --"
 "max-edge / --percent / --exact / --fit"
 
-#: crates/bigiris/src/main.rs:480
+#: crates/bigiris/src/main.rs:481
 msgid "Interpolation kernel (default: lanczos3)"
 msgstr "Πυρήνας παρεμβολής (προεπιλογή: lanczos3)"
 
-#: crates/bigiris/src/main.rs:483 crates/bigiris/src/main.rs:512
+#: crates/bigiris/src/main.rs:484 crates/bigiris/src/main.rs:513
 msgid "Target format (optional; keeps the original format if omitted)"
 msgstr ""
 "Μορφή προορισμού (προαιρετική· διατηρεί την αρχική μορφή αν παραλειφθεί)"
 
-#: crates/bigiris/src/main.rs:497
+#: crates/bigiris/src/main.rs:498
 msgid ""
 "Rotate files (headless). Right-angle rotations through a re-encode pipeline; "
 "`--auto` reads the EXIF Orientation tag and applies the right rotation"
@@ -2345,28 +2373,28 @@ msgstr ""
 "επανακωδικοποίησης· το `--auto` διαβάζει την ετικέτα EXIF Orientation και "
 "εφαρμόζει τη σωστή περιστροφή"
 
-#: crates/bigiris/src/main.rs:503
+#: crates/bigiris/src/main.rs:504
 msgid "Rotation in degrees: 90 | 180 | 270"
 msgstr "Μοίρες (ορθές γωνίες): 90 | 180 | 270"
 
-#: crates/bigiris/src/main.rs:509
+#: crates/bigiris/src/main.rs:510
 msgid "Auto-orient from EXIF (Orientation tag)"
 msgstr "Αυτόματος προσανατολισμός μέσω EXIF (ετικέτα Orientation)"
 
-#: crates/bigiris/src/main.rs:524
+#: crates/bigiris/src/main.rs:525
 msgid "Mirror files horizontally or vertically (headless)"
 msgstr "Κατοπτρισμός αρχείων οριζόντια ή κάθετα (headless)"
 
-#: crates/bigiris/src/main.rs:526
+#: crates/bigiris/src/main.rs:527
 msgid "Axis: horizontal | vertical"
 msgstr "Άξονας: horizontal | vertical"
 
-#: crates/bigiris/src/main.rs:528 crates/bigiris/src/main.rs:542
-#: crates/bigiris/src/main.rs:566 crates/bigiris/src/main.rs:606
+#: crates/bigiris/src/main.rs:529 crates/bigiris/src/main.rs:543
+#: crates/bigiris/src/main.rs:567 crates/bigiris/src/main.rs:607
 msgid "Target format (optional)"
 msgstr "Μορφή προορισμού (προαιρετική)"
 
-#: crates/bigiris/src/main.rs:535
+#: crates/bigiris/src/main.rs:536
 msgid ""
 "Crop a rectangle from images (headless). Use --rect WxH+X+Y, ImageMagick "
 "style"
@@ -2374,11 +2402,11 @@ msgstr ""
 "Περικοπή ορθογωνίου από τις εικόνες (headless). Χρησιμοποιήστε --rect "
 "WxH+X+Y όπως στο ImageMagick"
 
-#: crates/bigiris/src/main.rs:539
+#: crates/bigiris/src/main.rs:540
 msgid "Crop geometry in the WxH+X+Y format (e.g. 800x600+100+50)"
 msgstr "Γεωμετρία περικοπής σε μορφή WxH+X+Y (π.χ. 800x600+100+50)"
 
-#: crates/bigiris/src/main.rs:549
+#: crates/bigiris/src/main.rs:550
 msgid ""
 "Extend the canvas around the image (letterbox). Exactly one mode among --"
 "size and --aspect is required. The canvas is filled with --bg and the "
@@ -2388,35 +2416,35 @@ msgstr ""
 "λειτουργία από --size και --aspect. Ο καμβάς γεμίζει με το --bg και η αρχική "
 "εικόνα τοποθετείται με το --gravity"
 
-#: crates/bigiris/src/main.rs:556
+#: crates/bigiris/src/main.rs:557
 msgid "Background color in hexadecimal (#RRGGBB or #RRGGBBAA)"
 msgstr "Χρώμα φόντου σε δεκαεξαδική μορφή (#RRGGBB ή #RRGGBBAA)"
 
-#: crates/bigiris/src/main.rs:563
+#: crates/bigiris/src/main.rs:564
 msgid "Position of the original image on the extended canvas"
 msgstr "Θέση της αρχικής εικόνας στον επεκταμένο καμβά"
 
-#: crates/bigiris/src/main.rs:573
+#: crates/bigiris/src/main.rs:574
 msgid "Adjust color/tone (brightness, contrast, saturation, gamma)"
 msgstr "Προσαρμογή χρώματος/τόνου (φωτεινότητα, αντίθεση, κορεσμός, γάμμα)"
 
-#: crates/bigiris/src/main.rs:580
+#: crates/bigiris/src/main.rs:581
 msgid "Brightness -100..100 (0 = no change)"
 msgstr "Φωτεινότητα -100..100 (0 = καμία αλλαγή)"
 
-#: crates/bigiris/src/main.rs:588
+#: crates/bigiris/src/main.rs:589
 msgid "Contrast -100..100 (0 = no change)"
 msgstr "Αντίθεση -100..100 (0 = καμία αλλαγή)"
 
-#: crates/bigiris/src/main.rs:596
+#: crates/bigiris/src/main.rs:597
 msgid "Saturation -100..100 (-100 = gray, 0 = no change)"
 msgstr "Κορεσμός -100..100 (-100 = γκρι, 0 = καμία αλλαγή)"
 
-#: crates/bigiris/src/main.rs:603
+#: crates/bigiris/src/main.rs:604
 msgid "Gamma 0.1..10.0 (< 1 brightens midtones, > 1 darkens)"
 msgstr "Γάμμα 0.1..10.0 (< 1 φωτίζει τους μεσαίους τόνους, > 1 σκουραίνει)"
 
-#: crates/bigiris/src/main.rs:613
+#: crates/bigiris/src/main.rs:614
 msgid ""
 "Remove the background with local AI (BiRefNet-lite, birefnet-native "
 "package). Writes `<name>_nobg.png` (PNG with alpha) next to each image"
@@ -2424,15 +2452,15 @@ msgstr ""
 "Αφαίρεση φόντου με τοπική ΤΝ (BiRefNet-lite, πακέτο birefnet-native). Γράφει "
 "`<όνομα>_nobg.png` (PNG με άλφα) δίπλα σε κάθε εικόνα"
 
-#: crates/bigiris/src/main.rs:619
+#: crates/bigiris/src/main.rs:620
 msgid "Segmentation model"
 msgstr "Μοντέλο τμηματοποίησης"
 
-#: crates/bigiris/src/main.rs:626
+#: crates/bigiris/src/main.rs:627
 msgid "What to do when `<name>_nobg.png` already exists"
 msgstr "Πολιτική όταν το `<όνομα>_nobg.png` υπάρχει ήδη"
 
-#: crates/bigiris/src/main.rs:632
+#: crates/bigiris/src/main.rs:633
 msgid ""
 "Increase resolution by 2, 3 or 4. With the realesrgan-native package it uses "
 "AI (Real-ESRGAN); without it, Lanczos3. Writes `<name>_<pct>pct.<ext>`"
@@ -2440,11 +2468,11 @@ msgstr ""
 "Αύξηση ανάλυσης κατά 2, 3 ή 4. Με το πακέτο realesrgan-native χρησιμοποιεί "
 "ΤΝ (Real-ESRGAN)· χωρίς αυτό, Lanczos3. Γράφει `<όνομα>_<pct>pct.<ext>`"
 
-#: crates/bigiris/src/main.rs:634
+#: crates/bigiris/src/main.rs:635
 msgid "Integer factor (2, 3 or 4)"
 msgstr "Ακέραιος συντελεστής (2, 3 ή 4)"
 
-#: crates/bigiris/src/main.rs:640
+#: crates/bigiris/src/main.rs:641
 msgid ""
 "Engine: auto (Real-ESRGAN if installed, otherwise Lanczos3), realesrgan "
 "(fails if missing) or lanczos"
@@ -2452,12 +2480,12 @@ msgstr ""
 "Μηχανή: auto (Real-ESRGAN αν είναι εγκατεστημένο, αλλιώς Lanczos3), "
 "realesrgan (αποτυγχάνει αν λείπει) ή lanczos"
 
-#: crates/bigiris/src/main.rs:647 crates/bigiris/src/main.rs:659
-#: crates/bigiris/src/main.rs:677 crates/bigiris/src/main.rs:710
+#: crates/bigiris/src/main.rs:648 crates/bigiris/src/main.rs:660
+#: crates/bigiris/src/main.rs:678 crates/bigiris/src/main.rs:711
 msgid "Overwrite policy for the output file"
 msgstr "Πολιτική αντικατάστασης του αρχείου εξόδου"
 
-#: crates/bigiris/src/main.rs:653
+#: crates/bigiris/src/main.rs:654
 msgid ""
 "Remove noise and compression artifacts with local AI (SCUNet, scunet-native "
 "package). Writes `<name>_denoised.<ext>`"
@@ -2465,7 +2493,7 @@ msgstr ""
 "Αφαίρεση θορύβου και τεχνουργημάτων συμπίεσης με τοπική ΤΝ (SCUNet, πακέτο "
 "scunet-native). Γράφει `<όνομα>_denoised.<ext>`"
 
-#: crates/bigiris/src/main.rs:665
+#: crates/bigiris/src/main.rs:666
 msgid ""
 "Erase objects: fills the area marked in the mask with local AI (LaMa, lama-"
 "native package). Writes `<name>_inpaint.<ext>`"
@@ -2473,7 +2501,7 @@ msgstr ""
 "Διαγραφή αντικειμένων: γεμίζει την περιοχή που σημειώνεται στη μάσκα με "
 "τοπική ΤΝ (LaMa, πακέτο lama-native). Γράφει `<όνομα>_inpaint.<ext>`"
 
-#: crates/bigiris/src/main.rs:670
+#: crates/bigiris/src/main.rs:671
 msgid ""
 "Mask the same size as the image: white = fill, black = keep (transparent "
 "areas are kept)"
@@ -2481,49 +2509,49 @@ msgstr ""
 "Μάσκα ίδιου μεγέθους με την εικόνα: λευκό = γέμισμα, μαύρο = διατήρηση (οι "
 "διάφανες περιοχές διατηρούνται)"
 
-#: crates/bigiris/src/main.rs:683
+#: crates/bigiris/src/main.rs:684
 msgid "Create an animated GIF from a sequence of images (headless)"
 msgstr "Δημιουργία κινούμενου GIF από ακολουθία εικόνων (headless)"
 
-#: crates/bigiris/src/main.rs:690
+#: crates/bigiris/src/main.rs:691
 msgid "Delay between frames in milliseconds (100 ≈ 10 fps)"
 msgstr "Καθυστέρηση μεταξύ καρέ σε χιλιοστά του δευτερολέπτου (100 ≈ 10 fps)"
 
-#: crates/bigiris/src/main.rs:696
+#: crates/bigiris/src/main.rs:697
 msgid "Number of repetitions: 0 = infinite (default), 1+ = fixed"
 msgstr "Αριθμός επαναλήψεων: 0 = άπειρες (προεπιλογή), 1+ = σταθερός"
 
-#: crates/bigiris/src/main.rs:703
+#: crates/bigiris/src/main.rs:704
 msgid "Encoder speed 1..30 (higher = faster, worse palette)"
 msgstr "Ταχύτητα κωδικοποιητή 1..30 (μεγαλύτερη = ταχύτερα, χειρότερη παλέτα)"
 
-#: crates/bigiris/src/main.rs:713
+#: crates/bigiris/src/main.rs:714
 msgid "Frames in order (at least 1)"
 msgstr "Καρέ με τη σειρά (τουλάχιστον 1)"
 
-#: crates/bigiris/src/main.rs:716
+#: crates/bigiris/src/main.rs:717
 msgid "Process files or folders in parallel from a TOML profile"
 msgstr "Παράλληλη επεξεργασία αρχείων ή φακέλων βάσει προφίλ TOML"
 
-#: crates/bigiris/src/main.rs:718
+#: crates/bigiris/src/main.rs:719
 msgid "Profile file (.toml)"
 msgstr "Αρχείο προφίλ .toml"
 
-#: crates/bigiris/src/main.rs:723
+#: crates/bigiris/src/main.rs:724
 msgid "Install file manager integrations"
 msgstr "Εγκατάσταση ενσωματώσεων με διαχειριστές αρχείων"
 
-#: crates/bigiris/src/main.rs:725
+#: crates/bigiris/src/main.rs:726
 msgid "Install in ~/.local/share (default)"
 msgstr "Εγκατάσταση στο ~/.local/share (προεπιλογή)"
 
-#: crates/bigiris/src/main.rs:730
+#: crates/bigiris/src/main.rs:731
 msgid "Stage the system-wide integrations under --destdir (packaging only)"
 msgstr ""
 "Προετοιμασία των ενσωματώσεων για όλο το σύστημα κάτω από το --destdir (μόνο "
 "για τη δημιουργία πακέτων)"
 
-#: crates/bigiris/src/main.rs:738
+#: crates/bigiris/src/main.rs:739
 msgid ""
 "DESTDIR prefix for packaging (e.g. $pkgdir in the PKGBUILD). Only makes "
 "sense together with --system"
@@ -2531,11 +2559,11 @@ msgstr ""
 "Πρόθεμα DESTDIR για πακετάρισμα (π.χ. $pkgdir στο PKGBUILD). Έχει νόημα μόνο "
 "σε συνδυασμό με --system"
 
-#: crates/bigiris/src/main.rs:742
+#: crates/bigiris/src/main.rs:743
 msgid "Remove previously installed integrations"
 msgstr "Αφαίρεση ενσωματώσεων που εγκαταστάθηκαν προηγουμένως"
 
-#: crates/bigiris/src/main.rs:744
+#: crates/bigiris/src/main.rs:745
 msgid ""
 "Convert documents (ODT, DOCX, TXT, MD, RTF, XLSX, PPTX, etc.) to PDF with "
 "headless LibreOffice. The output is written next to the source file"
@@ -2543,19 +2571,19 @@ msgstr ""
 "Μετατροπή εγγράφων (ODT, DOCX, TXT, MD, RTF, XLSX, PPTX κ.λπ.) σε PDF μέσω "
 "LibreOffice headless. Η έξοδος γράφεται δίπλα στο αρχείο προέλευσης"
 
-#: crates/bigiris/src/main.rs:750
+#: crates/bigiris/src/main.rs:751
 msgid "What to do when `<name>.pdf` already exists"
 msgstr "Πολιτική όταν το `<όνομα>.pdf` υπάρχει ήδη"
 
-#: crates/bigiris/src/main.rs:757
+#: crates/bigiris/src/main.rs:758
 msgid "Maximum time per document, in seconds"
 msgstr "Μέγιστος χρόνος ανά έγγραφο, σε δευτερόλεπτα"
 
-#: crates/bigiris/src/main.rs:770
+#: crates/bigiris/src/main.rs:771
 msgid "BiRefNet-lite (the only model available)"
 msgstr "BiRefNet-lite (το μόνο διαθέσιμο μοντέλο)"
 
-#: crates/bigiris/src/main.rs:778
+#: crates/bigiris/src/main.rs:779
 msgid ""
 "Real-ESRGAN when the realesrgan-native package is installed, otherwise "
 "Lanczos3"
@@ -2563,135 +2591,135 @@ msgstr ""
 "Real-ESRGAN όταν το πακέτο realesrgan-native είναι εγκατεστημένο, αλλιώς "
 "Lanczos3"
 
-#: crates/bigiris/src/main.rs:783
+#: crates/bigiris/src/main.rs:784
 msgid "Real-ESRGAN AI (requires realesrgan-native)"
 msgstr "ΤΝ Real-ESRGAN (απαιτεί realesrgan-native)"
 
-#: crates/bigiris/src/main.rs:786
+#: crates/bigiris/src/main.rs:787
 msgid "Lanczos3 resampling (no AI)"
 msgstr "Επαναδειγματοληψία Lanczos3 (χωρίς ΤΝ)"
 
-#: crates/bigiris/src/main.rs:921
+#: crates/bigiris/src/main.rs:922
 msgid "BigIris: the operation failed"
 msgstr "BigIris: η λειτουργία απέτυχε"
 
-#: crates/bigiris/src/main.rs:934
+#: crates/bigiris/src/main.rs:935
 msgid "Some files were not processed; see the details in the terminal."
 msgstr ""
 "Ορισμένα αρχεία δεν υποβλήθηκαν σε επεξεργασία· δείτε τις λεπτομέρειες στο "
 "τερματικό."
 
-#: crates/bigiris/src/main.rs:1035
+#: crates/bigiris/src/main.rs:1036
 msgid "invalid quality target: {value}; use maximum, balanced or smallest"
 msgstr ""
 "μη έγκυρος στόχος ποιότητας: {value}· χρησιμοποιήστε maximum, balanced ή "
 "smallest"
 
-#: crates/bigiris/src/main.rs:1059
+#: crates/bigiris/src/main.rs:1060
 msgid "not converted in place: {path} is a symbolic link"
 msgstr "δεν μετατράπηκε επιτόπου: το {path} είναι συμβολικός σύνδεσμος"
 
-#: crates/bigiris/src/main.rs:1070
+#: crates/bigiris/src/main.rs:1071
 msgid "not converted in place: the output would be {path}"
 msgstr "δεν μετατράπηκε επιτόπου: η έξοδος θα ήταν το {path}"
 
-#: crates/bigiris/src/main.rs:1126
+#: crates/bigiris/src/main.rs:1127
 msgid "the original was already smaller; copied without recompression"
 msgstr "το αρχικό ήταν ήδη μικρότερο· αντιγράφηκε χωρίς επανασυμπίεση"
 
-#: crates/bigiris/src/main.rs:1165
+#: crates/bigiris/src/main.rs:1166
 msgid "rotate: use --degrees 90|180|270 or --auto"
 msgstr "rotate: χρησιμοποιήστε --degrees 90|180|270 ή --auto"
 
-#: crates/bigiris/src/main.rs:1214
+#: crates/bigiris/src/main.rs:1215
 msgid "invalid --bg: {value}; use #RRGGBB or #RRGGBBAA"
 msgstr "μη έγκυρο --bg: {value}· χρησιμοποιήστε #RRGGBB ή #RRGGBBAA"
 
-#: crates/bigiris/src/main.rs:1250
+#: crates/bigiris/src/main.rs:1251
 msgid "invalid target format: {error}"
 msgstr "μη έγκυρη μορφή προορισμού: {error}"
 
-#: crates/bigiris/src/main.rs:1325
+#: crates/bigiris/src/main.rs:1326
 msgid "the color profile is corrupted; colors were treated as sRGB"
 msgstr ""
 "το προφίλ χρωμάτων είναι κατεστραμμένο· τα χρώματα αντιμετωπίστηκαν ως sRGB"
 
-#: crates/bigiris/src/main.rs:1332
+#: crates/bigiris/src/main.rs:1333
 msgid "nothing would change"
 msgstr "τίποτα δεν θα άλλαζε"
 
-#: crates/bigiris/src/main.rs:1341
+#: crates/bigiris/src/main.rs:1342
 msgid "already exists: {path}"
 msgstr "υπάρχει ήδη: {path}"
 
-#: crates/bigiris/src/main.rs:1347
+#: crates/bigiris/src/main.rs:1348
 msgid "{operation}: {written} written, {skipped} skipped, {failed} failed"
 msgstr ""
 "{operation}: γράφτηκαν: {written}, παραλείφθηκαν: {skipped}, απέτυχαν: "
 "{failed}"
 
-#: crates/bigiris/src/main.rs:1441
+#: crates/bigiris/src/main.rs:1442
 msgid ""
 "{model} is not installed ({path} does not exist). Install it with: {command}"
 msgstr ""
 "το {model} δεν είναι εγκατεστημένο (το {path} δεν υπάρχει). Εγκαταστήστε με: "
 "{command}"
 
-#: crates/bigiris/src/main.rs:1478
+#: crates/bigiris/src/main.rs:1479
 msgid "invalid factor: {factor}. Use 2, 3 or 4."
 msgstr "μη έγκυρος συντελεστής: {factor}. Χρησιμοποιήστε 2, 3 ή 4."
 
-#: crates/bigiris/src/main.rs:1494
+#: crates/bigiris/src/main.rs:1495
 msgid "Real-ESRGAN unavailable; using Lanczos3. To use AI: {command}"
 msgstr ""
 "το Real-ESRGAN δεν είναι διαθέσιμο· χρησιμοποιείται Lanczos3. Για χρήση ΤΝ: "
 "{command}"
 
-#: crates/bigiris/src/main.rs:1556
+#: crates/bigiris/src/main.rs:1561
 msgid "mask {path}: {error}"
 msgstr "μάσκα {path}: {error}"
 
-#: crates/bigiris/src/main.rs:1568
+#: crates/bigiris/src/main.rs:1573
 msgid "marks no area (paint the areas to erase white)"
 msgstr "δεν σημειώνει καμία περιοχή (βάψτε λευκό ό,τι πρέπει να διαγραφεί)"
 
-#: crates/bigiris/src/main.rs:1603
+#: crates/bigiris/src/main.rs:1608
 msgid "{count} frame(s)"
 msgstr "καρέ: {count}"
 
-#: crates/bigiris/src/main.rs:1642 crates/bigiris/src/output_plan.rs:373
+#: crates/bigiris/src/main.rs:1647 crates/bigiris/src/output_plan.rs:384
 msgid "could not read {path}: {error}"
 msgstr "δεν ήταν δυνατή η ανάγνωση του {path}: {error}"
 
-#: crates/bigiris/src/main.rs:1653
+#: crates/bigiris/src/main.rs:1658
 msgid "invalid TOML profile: {error}"
 msgstr "μη έγκυρο προφίλ TOML: {error}"
 
-#: crates/bigiris/src/main.rs:1656
+#: crates/bigiris/src/main.rs:1661
 msgid "quality must be between 1 and 100"
 msgstr "το quality πρέπει να είναι μεταξύ 1 και 100"
 
-#: crates/bigiris/src/main.rs:1660
+#: crates/bigiris/src/main.rs:1665
 msgid "invalid profile format: {error}"
 msgstr "μη έγκυρη μορφή προφίλ: {error}"
 
-#: crates/bigiris/src/main.rs:1672
+#: crates/bigiris/src/main.rs:1677
 msgid "invalid overwrite: {value}; use skip, replace or increment"
 msgstr "μη έγκυρο overwrite: {value}· χρησιμοποιήστε skip, replace ή increment"
 
-#: crates/bigiris/src/main.rs:1682
+#: crates/bigiris/src/main.rs:1687
 msgid "no images found for the batch"
 msgstr "δεν βρέθηκε καμία εικόνα για τη μαζική επεξεργασία"
 
-#: crates/bigiris/src/main.rs:1698
+#: crates/bigiris/src/main.rs:1703
 msgid "could not create {path}: {error}"
 msgstr "δεν ήταν δυνατή η δημιουργία του {path}: {error}"
 
-#: crates/bigiris/src/main.rs:1755
+#: crates/bigiris/src/main.rs:1760
 msgid "the output of {path} in this batch"
 msgstr "η έξοδος του {path} σε αυτή τη μαζική επεξεργασία"
 
-#: crates/bigiris/src/main.rs:1821
+#: crates/bigiris/src/main.rs:1826
 msgid ""
 "LibreOffice (`soffice`) not found in PATH. Install `libreoffice-fresh` "
 "(recommended) or `libreoffice-still` (e.g. `sudo pacman -S libreoffice-"
@@ -2701,99 +2729,99 @@ msgstr ""
 "`libreoffice-fresh` (συνιστάται) ή το `libreoffice-still` (π.χ. `sudo pacman "
 "-S libreoffice-fresh`)."
 
-#: crates/bigiris/src/main.rs:1883
+#: crates/bigiris/src/main.rs:1888
 msgid "not a regular file"
 msgstr "δεν είναι κανονικό αρχείο"
 
-#: crates/bigiris/src/main.rs:1886
+#: crates/bigiris/src/main.rs:1891
 msgid "invalid file name"
 msgstr "μη έγκυρο όνομα αρχείου"
 
-#: crates/bigiris/src/main.rs:1897
+#: crates/bigiris/src/main.rs:1902
 msgid "could not write in the document's folder: {error}"
 msgstr "δεν ήταν δυνατή η εγγραφή στον φάκελο του εγγράφου: {error}"
 
-#: crates/bigiris/src/main.rs:1901
+#: crates/bigiris/src/main.rs:1906
 msgid "could not create a temporary folder: {error}"
 msgstr "δεν ήταν δυνατή η δημιουργία προσωρινού φακέλου: {error}"
 
-#: crates/bigiris/src/main.rs:1905
+#: crates/bigiris/src/main.rs:1910
 msgid "could not run soffice: {error}"
 msgstr "αποτυχία κλήσης του soffice: {error}"
 
-#: crates/bigiris/src/main.rs:1929
+#: crates/bigiris/src/main.rs:1934
 msgid "soffice exceeded the {seconds} s limit"
 msgstr "το soffice ξεπέρασε το όριο των {seconds} s"
 
-#: crates/bigiris/src/main.rs:1942
+#: crates/bigiris/src/main.rs:1947
 msgid "soffice did not produce the PDF ({status})"
 msgstr "το soffice δεν δημιούργησε το PDF ({status})"
 
-#: crates/bigiris/src/main.rs:1989
+#: crates/bigiris/src/main.rs:1994
 msgid "installation failed: {error}"
 msgstr "η εγκατάσταση απέτυχε: {error}"
 
-#: crates/bigiris/src/main.rs:1995
+#: crates/bigiris/src/main.rs:2000
 msgid "installed"
 msgstr "εγκαταστάθηκε"
 
-#: crates/bigiris/src/main.rs:1996
+#: crates/bigiris/src/main.rs:2001
 msgid "installed in total: {files} file(s) in {managers} file manager(s)"
 msgstr "εγκαταστάθηκαν συνολικά: αρχεία: {files}, διαχειριστές: {managers}"
 
-#: crates/bigiris/src/main.rs:2012
+#: crates/bigiris/src/main.rs:2013
 msgid "removal failed: {error}"
 msgstr "η αφαίρεση απέτυχε: {error}"
 
-#: crates/bigiris/src/main.rs:2015
+#: crates/bigiris/src/main.rs:2016
 msgid "removed"
 msgstr "αφαιρέθηκε"
 
-#: crates/bigiris/src/main.rs:2016
+#: crates/bigiris/src/main.rs:2017
 msgid "removed in total: {files} file(s) in {managers} file manager(s)"
 msgstr "αφαιρέθηκαν συνολικά: αρχεία: {files}, διαχειριστές: {managers}"
 
-#: crates/bigiris/src/main.rs:2030
+#: crates/bigiris/src/main.rs:2027
 msgid "FAILED"
 msgstr "ΑΠΟΤΥΧΙΑ"
 
-#: crates/bigiris/src/main.rs:2035
+#: crates/bigiris/src/main.rs:2032
 msgid "provided by the package"
 msgstr "παρέχεται από το πακέτο"
 
-#: crates/bigiris/src/main.rs:2037
+#: crates/bigiris/src/main.rs:2034
 msgid "unchanged"
 msgstr "χωρίς αλλαγές"
 
-#: crates/bigiris/src/main.rs:2037
+#: crates/bigiris/src/main.rs:2034
 msgid "skipped"
 msgstr "παραλείφθηκε"
 
-#: crates/bigiris/src/main.rs:2041
+#: crates/bigiris/src/main.rs:2038
 msgid "detected"
 msgstr "εντοπίστηκε"
 
-#: crates/bigiris/src/main.rs:2041
+#: crates/bigiris/src/main.rs:2038
 msgid "not in PATH"
 msgstr "δεν βρέθηκε στο PATH"
 
-#: crates/bigiris/src/main.rs:2043
+#: crates/bigiris/src/main.rs:2040
 msgid "{count} file(s)"
 msgstr "αρχεία: {count}"
 
-#: crates/bigiris/src/main.rs:2054
+#: crates/bigiris/src/main.rs:2051
 msgid "kept, not written by BigIris: {path}"
 msgstr "διατηρήθηκε, δεν γράφτηκε από το BigIris: {path}"
 
-#: crates/bigiris/src/main.rs:2061
+#: crates/bigiris/src/main.rs:2058
 msgid "removed, the package provides it: {path}"
 msgstr "αφαιρέθηκε, το παρέχει το πακέτο: {path}"
 
-#: crates/bigiris/src/main.rs:2065
+#: crates/bigiris/src/main.rs:2062
 msgid "FAILED: {error}"
 msgstr "ΑΠΟΤΥΧΙΑ: {error}"
 
-#: crates/bigiris/src/main.rs:2087
+#: crates/bigiris/src/main.rs:2084
 msgid ""
 "warning: this build lacks the `gui` feature. Dialog '{dialog}' ignored "
 "(rebuild with --features gui)."
@@ -2801,7 +2829,7 @@ msgstr ""
 "προειδοποίηση: η τρέχουσα έκδοση δεν έχει το feature `gui`. Ο διάλογος "
 "'{dialog}' αγνοήθηκε (μεταγλωττίστε ξανά με --features gui)."
 
-#: crates/bigiris/src/main.rs:2096
+#: crates/bigiris/src/main.rs:2093
 msgid ""
 "warning: this build lacks the `gui` feature. Viewer unavailable (rebuild "
 "with --features gui)."
@@ -2809,7 +2837,7 @@ msgstr ""
 "προειδοποίηση: η τρέχουσα έκδοση δεν έχει το feature `gui`. Το πρόγραμμα "
 "προβολής δεν είναι διαθέσιμο (μεταγλωττίστε ξανά με --features gui)."
 
-#: crates/bigiris/src/main.rs:2103
+#: crates/bigiris/src/main.rs:2100
 msgid ""
 "warning: this build lacks the `gui` feature. Viewer unavailable; files "
 "received:"
@@ -2817,20 +2845,20 @@ msgstr ""
 "προειδοποίηση: η τρέχουσα έκδοση δεν έχει το feature `gui`. Το πρόγραμμα "
 "προβολής δεν είναι διαθέσιμο· αρχεία που ελήφθησαν:"
 
-#: crates/bigiris/src/output_plan.rs:190
+#: crates/bigiris/src/output_plan.rs:201
 msgid "these outputs would replace other inputs of the same run:"
 msgstr "αυτές οι έξοδοι θα αντικαθιστούσαν άλλες εισόδους της ίδιας εκτέλεσης:"
 
-#: crates/bigiris/src/output_plan.rs:198
+#: crates/bigiris/src/output_plan.rs:209
 msgid "Process them separately or use the skip or increment policy."
 msgstr ""
 "Επεξεργαστείτε τες χωριστά ή χρησιμοποιήστε την πολιτική skip ή increment."
 
-#: crates/bigiris/src/output_plan.rs:248
+#: crates/bigiris/src/output_plan.rs:259
 msgid "several inputs would write the same output file:"
 msgstr "πολλές είσοδοι θα έγραφαν το ίδιο αρχείο εξόδου:"
 
-#: crates/bigiris/src/output_plan.rs:256
+#: crates/bigiris/src/output_plan.rs:267
 msgid "Rename the inputs, process them separately or use the increment policy."
 msgstr ""
 "Μετονομάστε τις εισόδους, επεξεργαστείτε τες χωριστά ή χρησιμοποιήστε την "
@@ -3008,15 +3036,15 @@ msgstr "Αφαίρεση φόντου (BiRefNet)"
 msgid "Convert to PDF (LibreOffice)"
 msgstr "Μετατροπή σε PDF (LibreOffice)"
 
-#: data/nautilus/bigiris-menu.py:117
+#: data/nautilus/bigiris-menu.py:136
 msgid "BigIris actions"
 msgstr "Ενέργειες BigIris"
 
-#: data/nautilus/bigiris-menu.py:142
+#: data/nautilus/bigiris-menu.py:163
 msgid "BigIris: Process this folder…"
 msgstr "BigIris: Επεξεργασία αυτού του φακέλου…"
 
-#: data/nautilus/bigiris-menu.py:143
+#: data/nautilus/bigiris-menu.py:164
 msgid "Convert folder images with Prisma"
 msgstr "Μετατροπή εικόνων του φακέλου με το Prisma"
 

@@ -21,6 +21,7 @@ crates/bigiris/src/gui/dialogs/remove_bg.rs
 crates/bigiris/src/gui/dialogs/resize.rs
 crates/bigiris/src/gui/dialogs/rotate.rs
 crates/bigiris/src/gui/dialogs/upscale.rs
+crates/bigiris/src/gui/package_install.rs
 crates/bigiris/src/gui/previews.rs
 crates/bigiris/src/gui/transfers.rs
 crates/bigiris/src/main.rs

@@ -27,10 +27,14 @@ use crate::error_text::{
     weights_unreadable_message,
 };
 
+mod package_install;
 mod previews;
 mod transfers;
 mod viewer;
 mod zoom;
+use package_install::{
+    connect_install, install_button, installer_available, missing_packages, show_install_button,
+};
 use previews::{
     PreviewDebounce, build_preview_column, dynamic_image_to_texture, prepare_dialog,
     refresh_preview,
@@ -2556,6 +2560,9 @@ pub(in crate::gui) fn model_unavailable(model: &bigimage_ai::ModelInfo) -> Optio
     match model.availability() {
         bigimage_ai::Availability::Ready => None,
         bigimage_ai::Availability::NotBuilt => Some(no_ai_build_message()),
+        bigimage_ai::Availability::Missing { .. } if installer_available() => {
+            Some(fill(&gettext("{model} is not installed."), &[("model", model.name)]))
+        }
         bigimage_ai::Availability::Missing { .. } => {
             Some(missing_model_message(model.name, model.package))
         }

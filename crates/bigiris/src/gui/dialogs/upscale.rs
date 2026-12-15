@@ -71,6 +71,35 @@ fn fill_upscale_dialog(
         window.connect_unrealize(move |_| loaded.close());
     }
 
+    // Installing the package turns Real-ESRGAN on in this dialog.
+    let install = install_button();
+    {
+        let engine_row = engine_row.downgrade();
+        let loaded = loaded.clone();
+        connect_install(
+            &install,
+            || missing_packages(&[&bigimage_ai::upscale::MODEL]),
+            move |install| {
+                let Some(engine_row) = engine_row.upgrade() else { return };
+                let unavailable = model_unavailable(&bigimage_ai::upscale::MODEL);
+                engine_row.set_subtitle(&unavailable.clone().unwrap_or_else(engine_subtitle));
+                engine_row.set_sensitive(unavailable.is_none());
+                engine_row.set_active(unavailable.is_none());
+                follow_device(&engine_row, &loaded);
+                show_install_button(install, &missing_packages(&[&bigimage_ai::upscale::MODEL]));
+            },
+        );
+    }
+    let install_row = adw::ActionRow::builder()
+        .use_markup(false)
+        .title(gettext("AI model package"))
+        .subtitle(bigimage_ai::upscale::MODEL.package)
+        .activatable_widget(&install)
+        .build();
+    install_row.add_suffix(&install);
+    install.bind_property("visible", &install_row, "visible").sync_create().build();
+    show_install_button(&install, &missing_packages(&[&bigimage_ai::upscale::MODEL]));
+
     let files_row = selection_row(&gettext("Selected files"), &files);
 
     let natural_row = adw::ActionRow::builder()
@@ -119,6 +148,7 @@ fn fill_upscale_dialog(
 
     let group = adw::PreferencesGroup::new();
     group.add(&engine_row);
+    group.add(&install_row);
     group.add(&files_row);
     group.add(&natural_row);
     group.add(&factor_row);

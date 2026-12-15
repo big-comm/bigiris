@@ -87,6 +87,7 @@ pub(in crate::gui) struct EditPanelUi {
     factor: gtk::DropDown,
     /// Which AI tools need a package (or a build) to run.
     ai_note: gtk::Label,
+    ai_install: gtk::Button,
     tool_box: gtk::Box,
     tool_progress: gtk::ProgressBar,
     tool_cancel: gtk::Button,
@@ -250,6 +251,10 @@ fn degrees_label(tenths: i32) -> String {
     if tenths > 0 { format!("+{degrees:.1}°") } else { format!("{degrees:.1}°") }
 }
 
+/// Models of the panel's AI tools.
+const AI_MODELS: [&bigimage_ai::ModelInfo; 3] =
+    [&bigimage_ai::background::MODEL, &bigimage_ai::denoise::MODEL, &bigimage_ai::upscale::MODEL];
+
 /// What the AI tools need before they can all run, or `None`.
 fn ai_note_text() -> Option<String> {
     if !bigimage_ai::engines_compiled() {
@@ -260,10 +265,14 @@ fn ai_note_text() -> Option<String> {
         .filter_map(model_unavailable)
         .collect();
     if !bigimage_ai::upscale::availability().is_ready() {
-        notes.push(fill(
-            &gettext("Upscale uses Lanczos3. For AI (Real-ESRGAN): sudo pacman -S {package}"),
-            &[("package", bigimage_ai::upscale::MODEL.package)],
-        ));
+        notes.push(if installer_available() {
+            gettext("Upscale uses Lanczos3. Real-ESRGAN (AI) is not installed.")
+        } else {
+            fill(
+                &gettext("Upscale uses Lanczos3. For AI (Real-ESRGAN): sudo pacman -S {package}"),
+                &[("package", bigimage_ai::upscale::MODEL.package)],
+            )
+        });
     }
     (!notes.is_empty()).then(|| notes.join("\n"))
 }
@@ -402,6 +411,9 @@ pub(in crate::gui) fn build() -> EditPanelUi {
     ai_note.add_css_class("dim-label");
     ai_note.add_css_class("caption");
     tools.append(&ai_note);
+    let ai_install = install_button();
+    ai_install.set_halign(gtk::Align::Start);
+    tools.append(&ai_install);
     let tool_progress = gtk::ProgressBar::builder().show_text(true).hexpand(true).build();
     let tool_cancel = gtk::Button::from_icon_name("process-stop-symbolic");
     tool_cancel.set_tooltip_text(Some(&gettext("Cancel")));
@@ -492,6 +504,7 @@ pub(in crate::gui) fn build() -> EditPanelUi {
         upscale,
         factor,
         ai_note,
+        ai_install,
         tool_box,
         tool_progress,
         tool_cancel,
@@ -594,6 +607,7 @@ struct Handles {
     denoise: gtk::Button,
     upscale: gtk::Button,
     ai_note: gtk::Label,
+    ai_install: gtk::Button,
     tool_cancel: gtk::Button,
     grid: gtk::DrawingArea,
     tool_box: gtk::Box,
@@ -626,6 +640,7 @@ fn handles(s: &ViewerState) -> Handles {
         denoise: ui.denoise.clone(),
         upscale: ui.upscale.clone(),
         ai_note: ui.ai_note.clone(),
+        ai_install: ui.ai_install.clone(),
         tool_cancel: ui.tool_cancel.clone(),
         grid: ui.grid.clone(),
         tool_box: ui.tool_box.clone(),
@@ -828,6 +843,18 @@ pub(in crate::gui) fn connect(state: &Rc<RefCell<ViewerState>>, window: &adw::Ap
                 syncing.set(false);
             }
         });
+    }
+    {
+        let weak = Rc::downgrade(state);
+        connect_install(
+            &ui.ai_install,
+            || missing_packages(&AI_MODELS),
+            move |_| {
+                let Some(state) = weak.upgrade() else { return };
+                state.borrow_mut().edit.ai = None;
+                sync_sensitivity(&state);
+            },
+        );
     }
     let buttons: [(gtk::Button, Run); 6] = [
         (ui.resize_apply.clone(), apply_resize),
@@ -1052,6 +1079,8 @@ struct AiTools {
     denoise: Option<String>,
     upscale_ready: bool,
     note: Option<String>,
+    /// Packages the Install button offers.
+    missing: Vec<&'static str>,
 }
 
 impl AiTools {
@@ -1061,13 +1090,14 @@ impl AiTools {
             denoise: model_unavailable(&bigimage_ai::denoise::MODEL),
             upscale_ready: bigimage_ai::upscale::availability().is_ready(),
             note: ai_note_text(),
+            missing: missing_packages(&AI_MODELS),
         }
     }
 }
 
 /// Sensitivity, tooltips and the install note of the AI tools.
 fn sync_ai_tools(ui: &Handles, usable: bool, ai: AiTools) {
-    let AiTools { remove_bg, denoise, upscale_ready, note } = ai;
+    let AiTools { remove_bg, denoise, upscale_ready, note, missing } = ai;
     ui.remove_bg.set_sensitive(usable && remove_bg.is_none());
     ui.denoise.set_sensitive(usable && denoise.is_none());
     ui.remove_bg.set_tooltip_text(Some(&remove_bg.unwrap_or_else(|| {
@@ -1090,6 +1120,7 @@ fn sync_ai_tools(ui: &Handles, usable: bool, ai: AiTools) {
     ui.upscale.set_tooltip_text(Some(&upscale));
     ui.ai_note.set_visible(note.is_some());
     ui.ai_note.set_text(note.as_deref().unwrap_or(""));
+    show_install_button(&ui.ai_install, &missing);
 }
 
 /// Bring the controls in line with the current file and edits: after
@@ -2006,8 +2037,8 @@ impl EditPanelUi {
         )
     }
 
-    pub(in crate::gui) fn ai_controls(&self) -> (gtk::Button, gtk::Label) {
-        (self.denoise.clone(), self.ai_note.clone())
+    pub(in crate::gui) fn ai_controls(&self) -> (gtk::Button, gtk::Label, gtk::Button) {
+        (self.denoise.clone(), self.ai_note.clone(), self.ai_install.clone())
     }
 
     pub(in crate::gui) fn original_button(&self) -> gtk::ToggleButton {

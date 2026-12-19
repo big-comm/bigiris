@@ -484,7 +484,7 @@ fn viewer_edit_panel_tools() {
     }
     assert!(!action_enabled(&window, "rotate-cw"), "edits live during a tool run");
     // Real-ESRGAN when its weights are there, else Lanczos3; recorded.
-    let ai = bigimage_ai::upscale::availability().is_ready();
+    let ai = image_ai::upscale::availability().is_ready();
     wait(&context, "upscaled", &|| {
         state.borrow().pending_ops == [EditOp::Upscale { factor: 2, ai }]
     });
@@ -533,15 +533,15 @@ fn viewer_edit_panel_tools() {
     let (denoise, note, install) = state.borrow().edit_ui.ai_controls();
     let installer = crate::gui::installer_available();
     for (button, model, op) in [
-        (&remove_bg, &bigimage_ai::background::MODEL, EditOp::RemoveBackground),
-        (&denoise, &bigimage_ai::denoise::MODEL, EditOp::Denoise),
+        (&remove_bg, &image_ai::background::MODEL, EditOp::RemoveBackground),
+        (&denoise, &image_ai::denoise::MODEL, EditOp::Denoise),
     ] {
         if model.availability().is_ready() {
             assert!(button.is_sensitive(), "{} off with its weights", model.name);
             continue;
         }
         assert!(!button.is_sensitive(), "{} on without its weights", model.name);
-        let hint = if !bigimage_ai::engines_compiled() {
+        let hint = if !image_ai::engines_compiled() {
             "--features ai".to_owned()
         } else if installer {
             model.name.to_owned()
@@ -551,7 +551,7 @@ fn viewer_edit_panel_tools() {
         assert!(note.is_visible() && note.text().contains(&hint), "note: {}", note.text());
         let offered = install.is_visible()
             && install.tooltip_text().is_some_and(|tip| tip.contains(model.package));
-        assert_eq!(offered, installer && bigimage_ai::engines_compiled(), "install button");
+        assert_eq!(offered, installer && image_ai::engines_compiled(), "install button");
         super::edit_panel::run_tool(&state, op);
         assert!(status.text().contains(&hint), "no guidance: {}", status.text());
         assert!(state.borrow().pending_ops.is_empty());
@@ -646,7 +646,7 @@ fn viewer_edit_panel_ai() {
     settle(&context, 300);
     let (remove_bg, upscale, factor, tool_box, status) = state.borrow().edit_ui.tool_controls();
     let (denoise, note, _) = state.borrow().edit_ui.ai_controls();
-    let ready = |model: &bigimage_ai::ModelInfo| {
+    let ready = |model: &image_ai::ModelInfo| {
         let ready = model.availability().is_ready();
         if !ready {
             eprintln!("skipping {}: weights absent (set {})", model.name, model.env);
@@ -673,7 +673,7 @@ fn viewer_edit_panel_ai() {
         };
 
     let mut natural = (640, 480);
-    if ready(&bigimage_ai::background::MODEL) {
+    if ready(&image_ai::background::MODEL) {
         run(&remove_bg, EditOp::RemoveBackground, natural, &mut expected);
         runs += 1;
         assert_eq!(heavy_runs(), runs);
@@ -684,7 +684,7 @@ fn viewer_edit_panel_ai() {
         assert!(tooltip.contains("CPU") || tooltip.contains("GPU"), "tooltip: {tooltip}");
         crate::gui::lifecycle_tests::capture_window(&window, "panel-ai-1-remove-bg");
     }
-    if ready(&bigimage_ai::upscale::MODEL) {
+    if ready(&image_ai::upscale::MODEL) {
         factor.set_selected(0);
         natural = (1280, 960);
         run(&upscale, EditOp::Upscale { factor: 2, ai: true }, natural, &mut expected);
@@ -692,7 +692,7 @@ fn viewer_edit_panel_ai() {
         assert_eq!(heavy_runs(), runs);
         crate::gui::lifecycle_tests::capture_window(&window, "panel-ai-2-upscale");
     }
-    if ready(&bigimage_ai::denoise::MODEL) {
+    if ready(&image_ai::denoise::MODEL) {
         run(&denoise, EditOp::Denoise, natural, &mut expected);
         runs += 1;
         assert_eq!(heavy_runs(), runs);
@@ -741,7 +741,7 @@ fn viewer_edit_panel_ai() {
             assert!(saved.to_rgba8().pixels().any(|p| p[3] < 128), "save lost the cut-out");
         }
         // Cancelling a running tool drops its result.
-        if bigimage_ai::upscale::availability().is_ready() {
+        if image_ai::upscale::availability().is_ready() {
             let before = state.borrow().pending_ops.clone();
             factor.set_selected(2);
             upscale.emit_clicked();
@@ -753,7 +753,7 @@ fn viewer_edit_panel_ai() {
         // Closing the panel gives the models back.
         handle_key(&state, gdk::Key::e, gdk::ModifierType::empty());
         let unloaded = || {
-            use bigimage_ai::{background, denoise, inpaint, upscale};
+            use image_ai::{background, denoise, inpaint, upscale};
             [background::device(), upscale::device(), denoise::device(), inpaint::device()]
                 .iter()
                 .all(Option::is_none)

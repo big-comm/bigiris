@@ -45,19 +45,28 @@ def is_license_file(path):
     return name.startswith(LICENSE_PREFIXES) and not name.lower().endswith(ARCHIVE_SUFFIXES) and path.is_file()
 
 
+def is_notice(path):
+    return path.name.upper().startswith('NOTICE')
+
+
 def license_files(package):
     """License files of the package and of the C sources it vendors, outside test data.
 
-    A crate from a git checkout also gets the license files at the checkout root.
+    A crate from a git checkout also gets the notices at the checkout root, and
+    its license files when the crate has none of its own.
     """
     directory = Path(package['manifest_path']).parent
     source_root = directory
     if package['source'].startswith('git+'):
         while not (source_root / '.cargo-ok').exists():
             source_root = source_root.parent
-    found = {path for path in source_root.iterdir() if is_license_file(path)}
-    found |= {path for path in directory.rglob('*')
-              if is_license_file(path) and not SKIPPED_DIRS & set(path.relative_to(directory).parts[:-1])}
+    found = {path for path in directory.rglob('*')
+             if is_license_file(path) and not SKIPPED_DIRS & set(path.relative_to(directory).parts[:-1])}
+    # The checkout's license covers a crate without one of its own; its
+    # notices cover every crate in it.
+    licensed = any(not is_notice(path) for path in found)
+    found |= {path for path in source_root.iterdir()
+              if is_license_file(path) and (is_notice(path) or not licensed)}
     if package['license_file']:
         found.add(directory / package['license_file'])
     return sorted(found, key=lambda path: str(path.relative_to(source_root)).lower()), source_root

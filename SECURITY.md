@@ -40,8 +40,9 @@ Include, as far as possible:
 In scope:
 
 - Image file decoding (`bigimage-core`).
-- The local AI pipeline (`bigimage-ai`): reading the weights from the system
-  packages and image pre- and post-processing.
+- The local AI pipeline (the `image-ai` crate of image-engine-native, as BigIris
+  uses it): reading the weights from the system packages and image pre- and
+  post-processing.
 - The file manager service menu generators (`bigimage-integrations`).
 - The GTK4 viewer (`bigiris/gui`).
 - The project's PKGBUILDs (`pkgbuild/`).

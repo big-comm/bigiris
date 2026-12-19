@@ -15,7 +15,7 @@ path = "src/main.rs"
 
 [dependencies]
 bigimage-core = { path = "../bigimage-core", features = ["serde"] }
-bigimage-ai = { path = "../bigimage-ai" }
+image-ai.workspace = true
 bigimage-integrations = { path = "../bigimage-integrations" }
 clap.workspace = true
 tracing.workspace = true
@@ -55,7 +55,7 @@ default = []
 # inpaint). Building needs `glslc` (shaderc); at run time each tool needs
 # its BigLinux weights package (birefnet-native, realesrgan-native,
 # scunet-native, lama-native) and works without any of the others.
-ai = ["bigimage-ai/native"]
+ai = ["image-ai/native"]
 # Enable GTK4 / libadwaita viewer.
 gui = ["dep:gtk4", "dep:libadwaita"]
 

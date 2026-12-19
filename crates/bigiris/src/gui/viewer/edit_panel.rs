@@ -252,25 +252,25 @@ fn degrees_label(tenths: i32) -> String {
 }
 
 /// Models of the panel's AI tools.
-const AI_MODELS: [&bigimage_ai::ModelInfo; 3] =
-    [&bigimage_ai::background::MODEL, &bigimage_ai::denoise::MODEL, &bigimage_ai::upscale::MODEL];
+const AI_MODELS: [&image_ai::ModelInfo; 3] =
+    [&image_ai::background::MODEL, &image_ai::denoise::MODEL, &image_ai::upscale::MODEL];
 
 /// What the AI tools need before they can all run, or `None`.
 fn ai_note_text() -> Option<String> {
-    if !bigimage_ai::engines_compiled() {
+    if !image_ai::engines_compiled() {
         return Some(no_ai_build_message());
     }
-    let mut notes: Vec<String> = [&bigimage_ai::background::MODEL, &bigimage_ai::denoise::MODEL]
+    let mut notes: Vec<String> = [&image_ai::background::MODEL, &image_ai::denoise::MODEL]
         .into_iter()
         .filter_map(model_unavailable)
         .collect();
-    if !bigimage_ai::upscale::availability().is_ready() {
+    if !image_ai::upscale::availability().is_ready() {
         notes.push(if installer_available() {
             gettext("Upscale uses Lanczos3. Real-ESRGAN (AI) is not installed.")
         } else {
             fill(
                 &gettext("Upscale uses Lanczos3. For AI (Real-ESRGAN): sudo pacman -S {package}"),
-                &[("package", bigimage_ai::upscale::MODEL.package)],
+                &[("package", image_ai::upscale::MODEL.package)],
             )
         });
     }
@@ -278,7 +278,7 @@ fn ai_note_text() -> Option<String> {
 }
 
 /// Tooltip of an AI tool: what it does and, once loaded, where it runs.
-fn tool_tooltip(what: String, device: Option<bigimage_ai::Device>) -> String {
+fn tool_tooltip(what: String, device: Option<image_ai::Device>) -> String {
     match device {
         Some(device) => {
             format!(
@@ -864,8 +864,7 @@ pub(in crate::gui) fn connect(state: &Rc<RefCell<ViewerState>>, window: &adw::Ap
         (ui.upscale.clone(), |state| {
             let factor = state.borrow().edit_ui.upscale_factor();
             // Recorded with the edit, so saving later uses the same engine.
-            let ai =
-                bigimage_ai::upscale::Method::auto() == bigimage_ai::upscale::Method::RealEsrgan;
+            let ai = image_ai::upscale::Method::auto() == image_ai::upscale::Method::RealEsrgan;
             run_tool(state, EditOp::Upscale { factor, ai });
         }),
         (ui.tool_cancel.clone(), cancel_tool),
@@ -932,7 +931,7 @@ fn set_open(state: &Rc<RefCell<ViewerState>>, open: bool) {
         hide_original(state);
         // Give the AI models' memory (and GPU) back; unloading waits for a
         // run in progress, so it stays off the main loop.
-        std::thread::spawn(bigimage_ai::unload_all);
+        std::thread::spawn(image_ai::unload_all);
     }
     refresh(state);
     sync_sensitivity(state);
@@ -1086,9 +1085,9 @@ struct AiTools {
 impl AiTools {
     fn probe() -> Self {
         Self {
-            remove_bg: model_unavailable(&bigimage_ai::background::MODEL),
-            denoise: model_unavailable(&bigimage_ai::denoise::MODEL),
-            upscale_ready: bigimage_ai::upscale::availability().is_ready(),
+            remove_bg: model_unavailable(&image_ai::background::MODEL),
+            denoise: model_unavailable(&image_ai::denoise::MODEL),
+            upscale_ready: image_ai::upscale::availability().is_ready(),
             note: ai_note_text(),
             missing: missing_packages(&AI_MODELS),
         }
@@ -1103,17 +1102,17 @@ fn sync_ai_tools(ui: &Handles, usable: bool, ai: AiTools) {
     ui.remove_bg.set_tooltip_text(Some(&remove_bg.unwrap_or_else(|| {
         tool_tooltip(
             gettext("Cuts out the main subject with BiRefNet-lite, on your computer"),
-            bigimage_ai::background::device(),
+            image_ai::background::device(),
         )
     })));
     ui.denoise.set_tooltip_text(Some(&denoise.unwrap_or_else(|| {
         tool_tooltip(
             gettext("Cleans up noise and compression artifacts with SCUNet, on your computer"),
-            bigimage_ai::denoise::device(),
+            image_ai::denoise::device(),
         )
     })));
     let upscale = if upscale_ready {
-        tool_tooltip(gettext("Real-ESRGAN (AI), on your computer"), bigimage_ai::upscale::device())
+        tool_tooltip(gettext("Real-ESRGAN (AI), on your computer"), image_ai::upscale::device())
     } else {
         gettext("Lanczos3 (no AI)")
     };
@@ -1638,9 +1637,9 @@ pub(in crate::gui) fn run_tool(state: &Rc<RefCell<ViewerState>>, op: EditOp) {
             return;
         }
         match op {
-            EditOp::RemoveBackground => model_unavailable(&bigimage_ai::background::MODEL),
-            EditOp::Denoise => model_unavailable(&bigimage_ai::denoise::MODEL),
-            EditOp::Upscale { ai: true, .. } => model_unavailable(&bigimage_ai::upscale::MODEL),
+            EditOp::RemoveBackground => model_unavailable(&image_ai::background::MODEL),
+            EditOp::Denoise => model_unavailable(&image_ai::denoise::MODEL),
+            EditOp::Upscale { ai: true, .. } => model_unavailable(&image_ai::upscale::MODEL),
             _ => None,
         }
     };
@@ -1691,8 +1690,8 @@ pub(in crate::gui) fn run_tool(state: &Rc<RefCell<ViewerState>>, op: EditOp) {
                 publish(ToolProgress::Running(0.0));
                 let out = apply_heavy(base, op, &mut |stage| {
                     publish(match stage {
-                        bigimage_ai::Stage::Loading => ToolProgress::Loading,
-                        bigimage_ai::Stage::Running(share) => ToolProgress::Running(share),
+                        image_ai::Stage::Loading => ToolProgress::Loading,
+                        image_ai::Stage::Running(share) => ToolProgress::Running(share),
                     });
                 })?;
                 if !cancel.load(Ordering::Acquire) {

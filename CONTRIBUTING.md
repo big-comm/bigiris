@@ -143,7 +143,6 @@ from Memcheck and do not, on their own, show the absence of leaks.
 ```
 crates/
 ├── bigimage-core/         # decode/encode/transforms, pure Rust, headless
-├── bigimage-ai/           # local AI: image-engine-native engines (feature `native`)
 ├── bigimage-integrations/ # service menus for the 6 file managers
 └── bigiris/               # binary (CLI + GUI behind the `gui` feature)
 data/

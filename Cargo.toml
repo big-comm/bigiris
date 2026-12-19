@@ -2,7 +2,6 @@
 resolver = "3"
 members = [
     "crates/bigimage-core",
-    "crates/bigimage-ai",
     "crates/bigimage-integrations",
     "crates/bigiris",
 ]
@@ -25,13 +24,11 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 color-eyre = "0.6"
 fast_image_resize = { version = "6", features = ["image"] }
 kamadak-exif = "0.6"
-# Native image AI engines (BigLinux): plain Rust, CPU or Vulkan GPU, no
-# ONNX Runtime. Pinned to a reviewed commit; the weights come from the
-# BigLinux packages of the same name (see crates/bigimage-ai).
-birefnet-native = { git = "https://github.com/biglinux/image-engine-native", rev = "adbe1784bafd9329c8d667f28759aedfbf841d29" }
-realesrgan-native = { git = "https://github.com/biglinux/image-engine-native", rev = "adbe1784bafd9329c8d667f28759aedfbf841d29" }
-scunet-native = { git = "https://github.com/biglinux/image-engine-native", rev = "adbe1784bafd9329c8d667f28759aedfbf841d29" }
-lama-native = { git = "https://github.com/biglinux/image-engine-native", rev = "adbe1784bafd9329c8d667f28759aedfbf841d29" }
+# Local image AI (BigLinux's image-engine-native): its image-ai crate runs the
+# native engines (plain Rust, CPU or Vulkan GPU, no ONNX Runtime); the weights
+# come from the BigLinux packages birefnet-native, realesrgan-native,
+# scunet-native and lama-native.
+image-ai = { git = "https://github.com/biglinux/image-engine-native", rev = "68bdad47b48ca7994f2c06a1344ae4a575edc94e", default-features = false }
 gtk4 = { version = "0.11", features = ["v4_12"] }
 libadwaita = { version = "0.9", features = ["v1_6"] }
 directories = "5"

@@ -721,7 +721,7 @@ fn inpaint_refuses_empty_masks_and_reports_size_mismatches() {
 
 /// Weights of `model` installed, or pointed at by its variable.
 #[cfg(feature = "ai")]
-fn weights_ready(model: &bigimage_ai::ModelInfo) -> bool {
+fn weights_ready(model: &image_ai::ModelInfo) -> bool {
     let ready = model.availability().is_ready();
     if !ready {
         eprintln!("skipping {}: weights absent (set {})", model.name, model.env);
@@ -732,7 +732,7 @@ fn weights_ready(model: &bigimage_ai::ModelInfo) -> bool {
 #[cfg(feature = "ai")]
 #[test]
 fn inpaint_reencodes_jpeg_at_maximum_target() {
-    if !sandbox_available() || !weights_ready(&bigimage_ai::inpaint::MODEL) {
+    if !sandbox_available() || !weights_ready(&image_ai::inpaint::MODEL) {
         return;
     }
     let dir = tempfile::tempdir().unwrap();
@@ -790,28 +790,18 @@ fn ai_commands_write_their_outputs_with_installed_weights() {
         }
     }
     mask.save(dir.path().join("mask.png")).unwrap();
-    type Case<'a> = (&'a bigimage_ai::ModelInfo, Vec<&'a str>, &'a str, (u32, u32));
+    type Case<'a> = (&'a image_ai::ModelInfo, Vec<&'a str>, &'a str, (u32, u32));
     let cases: [Case; 4] = [
+        (&image_ai::background::MODEL, vec!["remove-bg", "photo.png"], "photo_nobg.png", (64, 48)),
         (
-            &bigimage_ai::background::MODEL,
-            vec!["remove-bg", "photo.png"],
-            "photo_nobg.png",
-            (64, 48),
-        ),
-        (
-            &bigimage_ai::upscale::MODEL,
+            &image_ai::upscale::MODEL,
             vec!["upscale", "--engine", "realesrgan", "photo.png"],
             "photo_200pct.png",
             (128, 96),
         ),
+        (&image_ai::denoise::MODEL, vec!["denoise", "photo.png"], "photo_denoised.png", (64, 48)),
         (
-            &bigimage_ai::denoise::MODEL,
-            vec!["denoise", "photo.png"],
-            "photo_denoised.png",
-            (64, 48),
-        ),
-        (
-            &bigimage_ai::inpaint::MODEL,
+            &image_ai::inpaint::MODEL,
             vec!["inpaint", "--mask", "mask.png", "photo.png"],
             "photo_inpaint.png",
             (64, 48),

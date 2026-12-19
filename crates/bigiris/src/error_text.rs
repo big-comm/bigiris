@@ -5,10 +5,10 @@
 
 use std::path::Path;
 
-use bigimage_ai::{AiError, WeightsError};
 use bigimage_core::BigImageError;
 use gettextrs::gettext;
 use image::ImageError;
+use image_ai::{AiError, WeightsError};
 
 use crate::codec::{printable_path, printable_text};
 use crate::{fill, with_error};
@@ -101,8 +101,8 @@ pub(crate) fn ai_error_text(error: &AiError) -> String {
             ),
             &[
                 ("model", model),
-                ("need", &format!("{:.2}", bigimage_ai::gibibytes(*need))),
-                ("available", &format!("{:.2}", bigimage_ai::gibibytes(*available))),
+                ("need", &format!("{:.2}", image_ai::gibibytes(*need))),
+                ("available", &format!("{:.2}", image_ai::gibibytes(*available))),
             ],
         ),
         AiError::MemoryUnknown(detail) => {

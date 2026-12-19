@@ -132,7 +132,7 @@ tools is 8-bit (RGB, or RGBA if the source had alpha).
   it back only inside the mask, with a feathered edge. The pixels outside the
   mask (grown by a few pixels) come out of the network unchanged; only
   re-encoding to a lossy format alters them. API for the future brush:
-  `bigimage_ai::inpaint::inpaint(input, mask, progress)`.
+  `image_ai::inpaint::inpaint(input, mask, progress)`.
 
 ## Memory
 
@@ -159,16 +159,21 @@ quota.
 
 ## Tests
 
+The models, their pre- and post-processing and the memory check live in the
+`image-ai` crate of [image-engine-native](https://github.com/biglinux/image-engine-native),
+with their tests:
+
 ```bash
-# unit tests (no weights)
-cargo test -p bigimage-ai --features native
+# in image-engine-native: unit tests (no weights)
+cargo test -p image-ai
 
 # real models, ignored by default
 BIGIRIS_BIREFNET_WEIGHTS=… BIGIRIS_REALESRGAN_WEIGHTS=… \
 BIGIRIS_SCUNET_WEIGHTS=… BIGIRIS_LAMA_WEIGHTS=… \
-  cargo test --release -p bigimage-ai --features native --test models -- \
+  cargo test --release -p image-ai --test models -- \
   --ignored --test-threads=1 --nocapture
 ```
 
 CI downloads the four packages from the BigLinux repository (pinned by name
-and SHA-256), extracts the weights and runs these tests on the CPU.
+and SHA-256), extracts the weights and runs BigIris's AI commands end to end
+on the CPU.

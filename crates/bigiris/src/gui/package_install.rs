@@ -13,10 +13,10 @@ pub(in crate::gui) fn installer_available() -> bool {
 }
 
 /// Packages of `models` whose weights file is absent.
-pub(in crate::gui) fn missing_packages(models: &[&bigimage_ai::ModelInfo]) -> Vec<&'static str> {
+pub(in crate::gui) fn missing_packages(models: &[&image_ai::ModelInfo]) -> Vec<&'static str> {
     models
         .iter()
-        .filter(|model| matches!(model.availability(), bigimage_ai::Availability::Missing { .. }))
+        .filter(|model| matches!(model.availability(), image_ai::Availability::Missing { .. }))
         .map(|model| model.package)
         .collect()
 }

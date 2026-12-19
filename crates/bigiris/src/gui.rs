@@ -2520,12 +2520,12 @@ fn heavy_runs() -> usize {
 }
 
 /// Run a slow operation (background removal, upscale, denoise), reporting
-/// its [`bigimage_ai::Stage`]s through `progress`. A cancel scoped with
+/// its [`image_ai::Stage`]s through `progress`. A cancel scoped with
 /// [`crate::codec::with_cancel`] stops the network at its next step.
 fn apply_heavy(
     img: image::DynamicImage,
     op: EditOp,
-    progress: &mut dyn FnMut(bigimage_ai::Stage),
+    progress: &mut dyn FnMut(image_ai::Stage),
 ) -> Result<image::DynamicImage, String> {
     #[cfg(test)]
     HEAVY_RUNS.fetch_add(1, Ordering::SeqCst);
@@ -2539,34 +2539,34 @@ fn apply_heavy(
     };
     let result = match op {
         EditOp::RemoveBackground => {
-            bigimage_ai::background::remove_background_with_progress(&img, &mut control)
+            image_ai::background::remove_background_with_progress(&img, &mut control)
         }
         EditOp::Upscale { factor, ai } => {
             let method = if ai {
-                bigimage_ai::upscale::Method::RealEsrgan
+                image_ai::upscale::Method::RealEsrgan
             } else {
-                bigimage_ai::upscale::Method::Lanczos
+                image_ai::upscale::Method::Lanczos
             };
-            bigimage_ai::upscale::upscale(&img, factor.clamp(2, 4), method, &mut control)
+            image_ai::upscale::upscale(&img, factor.clamp(2, 4), method, &mut control)
         }
-        EditOp::Denoise => bigimage_ai::denoise::denoise(&img, &mut control),
+        EditOp::Denoise => image_ai::denoise::denoise(&img, &mut control),
         other => return apply_op_to_image(img, other),
     };
     result.map_err(|error| ai_error_text(&error))
 }
 
 /// Why `model` cannot run now, or `None` when it can.
-pub(in crate::gui) fn model_unavailable(model: &bigimage_ai::ModelInfo) -> Option<String> {
+pub(in crate::gui) fn model_unavailable(model: &image_ai::ModelInfo) -> Option<String> {
     match model.availability() {
-        bigimage_ai::Availability::Ready => None,
-        bigimage_ai::Availability::NotBuilt => Some(no_ai_build_message()),
-        bigimage_ai::Availability::Missing { .. } if installer_available() => {
+        image_ai::Availability::Ready => None,
+        image_ai::Availability::NotBuilt => Some(no_ai_build_message()),
+        image_ai::Availability::Missing { .. } if installer_available() => {
             Some(fill(&gettext("{model} is not installed."), &[("model", model.name)]))
         }
-        bigimage_ai::Availability::Missing { .. } => {
+        image_ai::Availability::Missing { .. } => {
             Some(missing_model_message(model.name, model.package))
         }
-        bigimage_ai::Availability::Unreadable { path, error } => {
+        image_ai::Availability::Unreadable { path, error } => {
             Some(weights_unreadable_message(model.name, &path, &error))
         }
     }

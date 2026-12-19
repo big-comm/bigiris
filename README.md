@@ -386,7 +386,6 @@ The same codes appear in `bigiris --help`.
 bigiris/
 ├── crates/
 │   ├── bigimage-core/          headless pipeline and transforms
-│   ├── bigimage-ai/            local AI (image-engine-native engines)
 │   ├── bigimage-integrations/  ServiceMenus and file manager actions
 │   └── bigiris/                CLI, Íris viewer and Prisma dialogs
 ├── data/                       desktop entry, AppStream, GSettings, icon and i18n
@@ -419,13 +418,9 @@ glib-compile-schemas --strict --dry-run data
 Reports and patches are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md).
 Vulnerabilities must follow [SECURITY.md](SECURITY.md), with no public issue.
 
-The tests with the real models are ignored by default; with the weights
-installed (or pointed to by the `BIGIRIS_*_WEIGHTS` variables):
-
-```bash
-cargo test --release -p bigimage-ai --features native --test models -- \
-  --ignored --test-threads=1 --nocapture
-```
+The local AI runs through the `image-ai` crate of BigLinux's
+[image-engine-native](https://github.com/biglinux/image-engine-native), where
+the tests with the real models live.
 
 ## License
 

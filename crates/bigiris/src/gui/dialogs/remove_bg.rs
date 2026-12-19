@@ -4,10 +4,10 @@
 use super::*;
 
 /// Run one remove-bg pass over `src`: decode → BiRefNet → save PNG RGBA.
-/// The model stays loaded across calls (see [`bigimage_ai::background`]),
+/// The model stays loaded across calls (see [`image_ai::background`]),
 /// so a 50-file batch loads BiRefNet once. `cancel` stops the network.
 fn remove_bg_one_with_session(
-    session: &mut bigimage_ai::background::BgSession,
+    session: &mut image_ai::background::BgSession,
     src: &Path,
     cancel: &std::sync::atomic::AtomicBool,
 ) -> Result<PathBuf, String> {
@@ -16,7 +16,7 @@ fn remove_bg_one_with_session(
         fill(&gettext("Could not read the image: {error}"), &[("error", &image_error_text(&e))])
     })?;
     let out = session
-        .process_with_progress(&img, bigimage_ai::cancel_on(cancel))
+        .process_with_progress(&img, image_ai::cancel_on(cancel))
         .map_err(|e| ai_error_text(&e))?;
     // Increment, never Replace: the dialog promises not to overwrite, and
     // `photo.jpg` + `photo.png` in one batch both map to `photo_nobg.png`.
@@ -69,7 +69,7 @@ pub(in crate::gui) fn build_remove_bg_dialog(
         &gettext("Remove background"),
         &gettext("Prisma · BiRefNet-lite"),
     )));
-    let unavailable = model_unavailable(&bigimage_ai::background::MODEL);
+    let unavailable = model_unavailable(&image_ai::background::MODEL);
 
     let content = padded_box(gtk::Orientation::Vertical, 12);
 
@@ -144,22 +144,22 @@ pub(in crate::gui) fn build_remove_bg_dialog(
         let apply_btn = apply_btn.downgrade();
         connect_install(
             &install,
-            || missing_packages(&[&bigimage_ai::background::MODEL]),
+            || missing_packages(&[&image_ai::background::MODEL]),
             move |install| {
                 let (Some(banner_box), Some(banner), Some(apply_btn)) =
                     (banner_box.upgrade(), banner.upgrade(), apply_btn.upgrade())
                 else {
                     return;
                 };
-                let unavailable = model_unavailable(&bigimage_ai::background::MODEL);
+                let unavailable = model_unavailable(&image_ai::background::MODEL);
                 banner.set_text(unavailable.as_deref().unwrap_or_default());
                 banner_box.set_visible(unavailable.is_some());
                 apply_btn.set_sensitive(unavailable.is_none());
-                show_install_button(install, &missing_packages(&[&bigimage_ai::background::MODEL]));
+                show_install_button(install, &missing_packages(&[&image_ai::background::MODEL]));
             },
         );
     }
-    show_install_button(&install, &missing_packages(&[&bigimage_ai::background::MODEL]));
+    show_install_button(&install, &missing_packages(&[&image_ai::background::MODEL]));
     banner_box.append(&install);
     let footer = [progress_bar.upcast_ref(), status.upcast_ref(), actions_box.upcast_ref()];
     set_dialog_content(&window, &header, &form_column(&content, &footer));
@@ -189,7 +189,7 @@ pub(in crate::gui) fn build_remove_bg_dialog(
         let progress_bar = progress_bar.clone();
         let window = window.clone();
         dialog_signal!(window, apply_btn, connect_clicked, move |_| {
-            if let Some(message) = model_unavailable(&bigimage_ai::background::MODEL) {
+            if let Some(message) = model_unavailable(&image_ai::background::MODEL) {
                 status.set_text(&message);
                 return;
             }
@@ -238,7 +238,7 @@ pub(in crate::gui) fn build_remove_bg_dialog(
                     // Load the model once for the whole batch; every file
                     // reuses it.
                     let total = pending.len();
-                    let session_result = bigimage_ai::background::BgSession::new(|_| {
+                    let session_result = image_ai::background::BgSession::new(|_| {
                         publish(BgUiState::Loading);
                         std::ops::ControlFlow::Continue(())
                     });
@@ -404,7 +404,7 @@ fn show_bg_progress(progress_bar: &gtk::ProgressBar, state: &BgUiState) {
 
 /// Model row subtitle: license, and where the model runs once loaded.
 fn model_subtitle() -> String {
-    match bigimage_ai::background::device() {
+    match image_ai::background::device() {
         Some(device) => fill(
             &gettext("BiRefNet-lite (MIT) · runs offline on {device}"),
             &[("device", &device.to_string())],
@@ -508,7 +508,7 @@ mod availability_tests {
     #[expect(unsafe_code, reason = "points the weight overrides at a missing file")]
     fn ai_dialogs_name_the_missing_package() {
         let absent = std::env::temp_dir().join("bigiris-absent.weights");
-        for var in [bigimage_ai::background::MODEL.env, bigimage_ai::upscale::MODEL.env] {
+        for var in [image_ai::background::MODEL.env, image_ai::upscale::MODEL.env] {
             // SAFETY: the first statement of an ignored test run alone, before GTK
             // starts any thread; nothing else reads the environment yet.
             unsafe { std::env::set_var(var, &absent) };
@@ -517,7 +517,7 @@ mod availability_tests {
         let window =
             show(&app, &context, &files, "prisma-ai-remove-bg-missing", build_remove_bg_dialog);
         let installer = crate::gui::installer_available();
-        let hint = if !bigimage_ai::engines_compiled() {
+        let hint = if !image_ai::engines_compiled() {
             "--features ai"
         } else if installer {
             "BiRefNet-lite"
@@ -529,7 +529,7 @@ mod availability_tests {
             let install = button(window, &gettext("Install"));
             install.is_visible() && install.tooltip_text().is_some_and(|tip| tip.contains(package))
         };
-        let installable = installer && bigimage_ai::engines_compiled();
+        let installable = installer && image_ai::engines_compiled();
         assert_eq!(offers(&window, "birefnet-native"), installable, "remove-bg install button");
         let apply = button(&window, &gettext("Remove background"));
         assert!(!apply.is_sensitive(), "remove-bg can start without its model");
@@ -542,7 +542,7 @@ mod availability_tests {
             .expect("engine row");
         assert!(!row.is_active() && !row.is_sensitive());
         assert_eq!(offers(&window, "realesrgan-native"), installable, "upscale install button");
-        if bigimage_ai::engines_compiled() && !installer {
+        if image_ai::engines_compiled() && !installer {
             assert!(row.subtitle().unwrap_or_default().contains("realesrgan-native"));
         }
         // Lanczos3 still runs.
@@ -557,7 +557,7 @@ mod availability_tests {
     #[ignore = "requires a graphical display; run alone with GSETTINGS_BACKEND=memory"]
     fn ai_dialogs_are_ready_with_weights() {
         let (app, context, _dir, files) = setup();
-        if bigimage_ai::background::MODEL.availability().is_ready() {
+        if image_ai::background::MODEL.availability().is_ready() {
             let window =
                 show(&app, &context, &files, "prisma-ai-remove-bg", build_remove_bg_dialog);
             assert!(button(&window, &gettext("Remove background")).is_sensitive());
@@ -566,7 +566,7 @@ mod availability_tests {
         } else {
             eprintln!("skipping the ready remove-bg dialog: weights absent");
         }
-        if bigimage_ai::upscale::MODEL.availability().is_ready() {
+        if image_ai::upscale::MODEL.availability().is_ready() {
             let window = show(&app, &context, &files, "prisma-ai-upscale", build_upscale_dialog);
             let row = widgets(window.upcast_ref())
                 .into_iter()

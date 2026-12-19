@@ -219,9 +219,6 @@ jobs:
         with:
           toolchain: stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: |
-          cargo test --release --locked -p bigimage-ai --features native --test models -- \
-            --ignored --test-threads=1 --nocapture
       # The CLI end to end, sandboxed decode included.
       - run: |
           cargo test --release --locked -p bigiris --features ai --test cli -- \

@@ -244,21 +244,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bigimage-ai"
-version = "0.1.0"
-dependencies = [
- "bigimage-core",
- "birefnet-native",
- "image",
- "lama-native",
- "realesrgan-native",
- "rustix",
- "scunet-native",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
 name = "bigimage-core"
 version = "0.1.0"
 dependencies = [
@@ -297,7 +282,6 @@ dependencies = [
 name = "bigiris"
 version = "0.1.0"
 dependencies = [
- "bigimage-ai",
  "bigimage-core",
  "bigimage-integrations",
  "clap",
@@ -305,6 +289,7 @@ dependencies = [
  "gettext-rs",
  "gtk4",
  "image",
+ "image-ai",
  "libadwaita",
  "libc",
  "mimalloc",
@@ -321,7 +306,7 @@ dependencies = [
 [[package]]
 name = "birefnet-native"
 version = "0.1.0"
-source = "git+https://github.com/biglinux/image-engine-native?rev=adbe1784bafd9329c8d667f28759aedfbf841d29#adbe1784bafd9329c8d667f28759aedfbf841d29"
+source = "git+https://github.com/biglinux/image-engine-native?rev=68bdad47b48ca7994f2c06a1344ae4a575edc94e#68bdad47b48ca7994f2c06a1344ae4a575edc94e"
 dependencies = [
  "native-engine",
  "native-vulkan",
@@ -1271,6 +1256,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "image-ai"
+version = "0.1.0"
+source = "git+https://github.com/biglinux/image-engine-native?rev=68bdad47b48ca7994f2c06a1344ae4a575edc94e#68bdad47b48ca7994f2c06a1344ae4a575edc94e"
+dependencies = [
+ "birefnet-native",
+ "fast_image_resize",
+ "image",
+ "lama-native",
+ "realesrgan-native",
+ "rustix",
+ "scunet-native",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
 name = "image-webp"
 version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1372,7 +1373,7 @@ dependencies = [
 [[package]]
 name = "lama-native"
 version = "0.1.0"
-source = "git+https://github.com/biglinux/image-engine-native?rev=adbe1784bafd9329c8d667f28759aedfbf841d29#adbe1784bafd9329c8d667f28759aedfbf841d29"
+source = "git+https://github.com/biglinux/image-engine-native?rev=68bdad47b48ca7994f2c06a1344ae4a575edc94e#68bdad47b48ca7994f2c06a1344ae4a575edc94e"
 dependencies = [
  "native-engine",
  "native-vulkan",
@@ -1677,12 +1678,12 @@ checksum = "13d2233c9842d08cfe13f9eac96e207ca6a2ea10b80259ebe8ad0268be27d2af"
 [[package]]
 name = "native-engine"
 version = "0.1.0"
-source = "git+https://github.com/biglinux/image-engine-native?rev=adbe1784bafd9329c8d667f28759aedfbf841d29#adbe1784bafd9329c8d667f28759aedfbf841d29"
+source = "git+https://github.com/biglinux/image-engine-native?rev=68bdad47b48ca7994f2c06a1344ae4a575edc94e#68bdad47b48ca7994f2c06a1344ae4a575edc94e"
 
 [[package]]
 name = "native-vulkan"
 version = "0.1.0"
-source = "git+https://github.com/biglinux/image-engine-native?rev=adbe1784bafd9329c8d667f28759aedfbf841d29#adbe1784bafd9329c8d667f28759aedfbf841d29"
+source = "git+https://github.com/biglinux/image-engine-native?rev=68bdad47b48ca7994f2c06a1344ae4a575edc94e#68bdad47b48ca7994f2c06a1344ae4a575edc94e"
 
 [[package]]
 name = "new_debug_unreachable"
@@ -2111,7 +2112,7 @@ dependencies = [
 [[package]]
 name = "realesrgan-native"
 version = "0.1.0"
-source = "git+https://github.com/biglinux/image-engine-native?rev=adbe1784bafd9329c8d667f28759aedfbf841d29#adbe1784bafd9329c8d667f28759aedfbf841d29"
+source = "git+https://github.com/biglinux/image-engine-native?rev=68bdad47b48ca7994f2c06a1344ae4a575edc94e#68bdad47b48ca7994f2c06a1344ae4a575edc94e"
 dependencies = [
  "native-engine",
  "native-vulkan",
@@ -2215,7 +2216,7 @@ checksum = "f9c874fb993656d484725d58fbfddb39dfcf98ebcadc1a1d09568aa6b39bafba"
 [[package]]
 name = "scunet-native"
 version = "0.1.0"
-source = "git+https://github.com/biglinux/image-engine-native?rev=adbe1784bafd9329c8d667f28759aedfbf841d29#adbe1784bafd9329c8d667f28759aedfbf841d29"
+source = "git+https://github.com/biglinux/image-engine-native?rev=68bdad47b48ca7994f2c06a1344ae4a575edc94e#68bdad47b48ca7994f2c06a1344ae4a575edc94e"
 dependencies = [
  "native-engine",
  "native-vulkan",

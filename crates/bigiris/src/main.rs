@@ -1022,8 +1022,8 @@ fn self_test() -> color_eyre::Result<ExitCode> {
         env!("CARGO_PKG_VERSION"),
         env!("BIGIRIS_BUILD_ID"),
         bigimage_core::version(),
-        bigimage_ai::version(),
-        bigimage_ai::engines_compiled(),
+        image_ai::version(),
+        image_ai::engines_compiled(),
         bigimage_integrations::version(),
     );
     Ok(ExitCode::SUCCESS)
@@ -1361,7 +1361,7 @@ fn run_remove_bg(
     files: &[PathBuf],
 ) -> color_eyre::Result<ExitCode> {
     tracing::info!(?model, ?policy, count = files.len(), "remove-bg");
-    require_model(&bigimage_ai::background::MODEL)?;
+    require_model(&image_ai::background::MODEL)?;
     let naming = Naming::image(Some(Format::Png), policy, OutputSuffix::Fixed("_nobg".into()));
     let groups =
         plan_outputs(files, &naming).map_err(|message| color_eyre::eyre::eyre!(message))?;
@@ -1381,9 +1381,9 @@ fn run_remove_bg(
         let session = match &mut slot {
             Some(session) => session,
             None => {
-                let session = bigimage_ai::background::BgSession::new(|_| Continue(()))
+                let session = image_ai::background::BgSession::new(|_| Continue(()))
                     .map_err(|e| color_eyre::eyre::eyre!(error_text::ai_error_text(&e)))?;
-                report_device("remove-bg", bigimage_ai::background::device());
+                report_device("remove-bg", image_ai::background::device());
                 slot.insert(session)
             }
         };
@@ -1418,7 +1418,7 @@ fn remove_bg_one(
     path: &Path,
     dest: PathBuf,
     policy: OverwritePolicy,
-    session: &mut bigimage_ai::background::BgSession,
+    session: &mut image_ai::background::BgSession,
 ) -> Result<ConvertOutcome, String> {
     let core = |error| error_text::core_error_text(&error);
     bigimage_core::content::ensure_static(path).map_err(core)?;
@@ -1431,13 +1431,13 @@ fn remove_bg_one(
 
 /// Refuse to start when `model` cannot run: not built in, or its weights
 /// package is missing (the message names the package to install).
-fn require_model(model: &bigimage_ai::ModelInfo) -> color_eyre::Result<()> {
+fn require_model(model: &image_ai::ModelInfo) -> color_eyre::Result<()> {
     match model.availability() {
-        bigimage_ai::Availability::Ready => Ok(()),
-        bigimage_ai::Availability::NotBuilt => {
+        image_ai::Availability::Ready => Ok(()),
+        image_ai::Availability::NotBuilt => {
             Err(color_eyre::eyre::eyre!(error_text::no_ai_build_message()))
         }
-        bigimage_ai::Availability::Missing { path } => Err(color_eyre::eyre::eyre!(fill(
+        image_ai::Availability::Missing { path } => Err(color_eyre::eyre::eyre!(fill(
             &gettext(
                 "{model} is not installed ({path} does not exist). Install it with: {command}"
             ),
@@ -1447,21 +1447,21 @@ fn require_model(model: &bigimage_ai::ModelInfo) -> color_eyre::Result<()> {
                 ("command", &model.install_command()),
             ],
         ))),
-        bigimage_ai::Availability::Unreadable { path, error } => Err(color_eyre::eyre::eyre!(
+        image_ai::Availability::Unreadable { path, error } => Err(color_eyre::eyre::eyre!(
             error_text::weights_unreadable_message(model.name, &path, &error)
         )),
     }
 }
 
 /// Say once where a model runs (CPU or which GPU).
-fn report_device(op: &str, device: Option<bigimage_ai::Device>) {
+fn report_device(op: &str, device: Option<image_ai::Device>) {
     if let Some(device) = device {
         eprintln!("{op}: {device}");
     }
 }
 
 /// A model error inside a core pipeline, already translated.
-fn ai_error(error: bigimage_ai::AiError) -> bigimage_core::BigImageError {
+fn ai_error(error: image_ai::AiError) -> bigimage_core::BigImageError {
     bigimage_core::BigImageError::Other(error_text::ai_error_text(&error))
 }
 
@@ -1473,7 +1473,7 @@ fn run_upscale(
     policy: OverwritePolicy,
     files: &[PathBuf],
 ) -> color_eyre::Result<ExitCode> {
-    use bigimage_ai::upscale::Method;
+    use image_ai::upscale::Method;
     if !(2..=4).contains(&factor) {
         return Err(color_eyre::eyre::eyre!(fill(
             &gettext("invalid factor: {factor}. Use 2, 3 or 4."),
@@ -1483,7 +1483,7 @@ fn run_upscale(
     let method = match engine {
         UpscaleEngineArg::Lanczos => Method::Lanczos,
         UpscaleEngineArg::Realesrgan => {
-            require_model(&bigimage_ai::upscale::MODEL)?;
+            require_model(&image_ai::upscale::MODEL)?;
             Method::RealEsrgan
         }
         UpscaleEngineArg::Auto => {
@@ -1493,7 +1493,7 @@ fn run_upscale(
                     "upscale: {}",
                     fill(
                         &gettext("Real-ESRGAN unavailable; using Lanczos3. To use AI: {command}"),
-                        &[("command", &bigimage_ai::upscale::MODEL.install_command())],
+                        &[("command", &image_ai::upscale::MODEL.install_command())],
                     )
                 );
             }
@@ -1514,11 +1514,11 @@ fn run_upscale(
     let naming = Naming::image(None, policy, OutputSuffix::Fixed(suffix.clone()));
     run_per_file(files, "upscale", naming, |f| {
         let outcome = bigimage_core::transform_file(f, &suffix, None, &opts, policy, |img| {
-            bigimage_ai::upscale::upscale(&img, factor, method, |_| Continue(())).map_err(ai_error)
+            image_ai::upscale::upscale(&img, factor, method, |_| Continue(())).map_err(ai_error)
         });
-        if !reported && bigimage_ai::upscale::device().is_some() {
+        if !reported && image_ai::upscale::device().is_some() {
             reported = true;
-            report_device("upscale", bigimage_ai::upscale::device());
+            report_device("upscale", image_ai::upscale::device());
         }
         outcome
     })
@@ -1532,18 +1532,18 @@ fn retouch_options() -> EncodeOptions {
 
 /// Remove noise with SCUNet. Output `<stem>_denoised.<ext>`.
 fn run_denoise(policy: OverwritePolicy, files: &[PathBuf]) -> color_eyre::Result<ExitCode> {
-    require_model(&bigimage_ai::denoise::MODEL)?;
+    require_model(&image_ai::denoise::MODEL)?;
     tracing::info!(?policy, count = files.len(), "denoise");
     let opts = retouch_options();
     let mut reported = false;
     let naming = Naming::image(None, policy, OutputSuffix::Fixed("_denoised".into()));
     run_per_file(files, "denoise", naming, |f| {
         let outcome = bigimage_core::transform_file(f, "_denoised", None, &opts, policy, |img| {
-            bigimage_ai::denoise::denoise(&img, |_| Continue(())).map_err(ai_error)
+            image_ai::denoise::denoise(&img, |_| Continue(())).map_err(ai_error)
         });
-        if !reported && bigimage_ai::denoise::device().is_some() {
+        if !reported && image_ai::denoise::device().is_some() {
             reported = true;
-            report_device("denoise", bigimage_ai::denoise::device());
+            report_device("denoise", image_ai::denoise::device());
         }
         outcome
     })
@@ -1555,7 +1555,7 @@ fn run_inpaint(
     policy: OverwritePolicy,
     files: &[PathBuf],
 ) -> color_eyre::Result<ExitCode> {
-    require_model(&bigimage_ai::inpaint::MODEL)?;
+    require_model(&image_ai::inpaint::MODEL)?;
     let mask_error = |error: &str| {
         color_eyre::eyre::eyre!(fill(
             &gettext("mask {path}: {error}"),
@@ -1566,8 +1566,8 @@ fn run_inpaint(
     bigimage_core::content::ensure_static(mask).map_err(core)?;
     let mask_image = bigimage_core::open_image(mask)
         .map_err(|error| mask_error(&error_text::image_error_text(&error)))?;
-    let mask_image = bigimage_ai::inpaint::mask_from_image(&mask_image);
-    let areas = bigimage_ai::inpaint::plans(&mask_image)
+    let mask_image = image_ai::inpaint::mask_from_image(&mask_image);
+    let areas = image_ai::inpaint::plans(&mask_image)
         .map_err(|error| mask_error(&error_text::ai_error_text(&error)))?;
     if areas.is_empty() {
         return Err(mask_error(&gettext("marks no area (paint the areas to erase white)")));
@@ -1578,11 +1578,11 @@ fn run_inpaint(
     let naming = Naming::image(None, policy, OutputSuffix::Fixed("_inpaint".into()));
     run_per_file(files, "inpaint", naming, |f| {
         let outcome = bigimage_core::transform_file(f, "_inpaint", None, &opts, policy, |img| {
-            bigimage_ai::inpaint::inpaint(&img, &mask_image, |_| Continue(())).map_err(ai_error)
+            image_ai::inpaint::inpaint(&img, &mask_image, |_| Continue(())).map_err(ai_error)
         });
-        if !reported && bigimage_ai::inpaint::device().is_some() {
+        if !reported && image_ai::inpaint::device().is_some() {
             reported = true;
-            report_device("inpaint", bigimage_ai::inpaint::device());
+            report_device("inpaint", image_ai::inpaint::device());
         }
         outcome
     })
@@ -2112,7 +2112,7 @@ fn dispatch_gui(dialog: Option<Dialog>, files: &[PathBuf]) -> color_eyre::Result
         // Leave one core to the desktop while a model runs (the CLI uses
         // them all).
         let cores = std::thread::available_parallelism().map_or(1, |n| n.get());
-        bigimage_ai::set_threads(cores.saturating_sub(1).max(1));
+        image_ai::set_threads(cores.saturating_sub(1).max(1));
         let code = match dialog {
             Some(Dialog::Convert) => gui::run_convert_dialog(files.to_vec()),
             Some(Dialog::Resize) => gui::run_resize_dialog(files.to_vec()),

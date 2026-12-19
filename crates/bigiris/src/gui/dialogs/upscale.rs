@@ -34,7 +34,7 @@ fn fill_upscale_dialog(
     files: Rc<Vec<PathBuf>>,
     preview_session: Option<Rc<PreviewSession>>,
 ) -> adw::ApplicationWindow {
-    let ai_unavailable = model_unavailable(&bigimage_ai::upscale::MODEL);
+    let ai_unavailable = model_unavailable(&image_ai::upscale::MODEL);
     let header = adw::HeaderBar::new();
     let title = adw::WindowTitle::new(
         &gettext("Upscale"),
@@ -78,27 +78,27 @@ fn fill_upscale_dialog(
         let loaded = loaded.clone();
         connect_install(
             &install,
-            || missing_packages(&[&bigimage_ai::upscale::MODEL]),
+            || missing_packages(&[&image_ai::upscale::MODEL]),
             move |install| {
                 let Some(engine_row) = engine_row.upgrade() else { return };
-                let unavailable = model_unavailable(&bigimage_ai::upscale::MODEL);
+                let unavailable = model_unavailable(&image_ai::upscale::MODEL);
                 engine_row.set_subtitle(&unavailable.clone().unwrap_or_else(engine_subtitle));
                 engine_row.set_sensitive(unavailable.is_none());
                 engine_row.set_active(unavailable.is_none());
                 follow_device(&engine_row, &loaded);
-                show_install_button(install, &missing_packages(&[&bigimage_ai::upscale::MODEL]));
+                show_install_button(install, &missing_packages(&[&image_ai::upscale::MODEL]));
             },
         );
     }
     let install_row = adw::ActionRow::builder()
         .use_markup(false)
         .title(gettext("AI model package"))
-        .subtitle(bigimage_ai::upscale::MODEL.package)
+        .subtitle(image_ai::upscale::MODEL.package)
         .activatable_widget(&install)
         .build();
     install_row.add_suffix(&install);
     install.bind_property("visible", &install_row, "visible").sync_create().build();
-    show_install_button(&install, &missing_packages(&[&bigimage_ai::upscale::MODEL]));
+    show_install_button(&install, &missing_packages(&[&image_ai::upscale::MODEL]));
 
     let files_row = selection_row(&gettext("Selected files"), &files);
 
@@ -227,12 +227,12 @@ fn fill_upscale_dialog(
                     let _turn =
                         one_at_a_time.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
                     bigimage_core::transform_file(f, &suffix, target, &opts, policy, |img| {
-                        bigimage_ai::upscale::upscale(
+                        image_ai::upscale::upscale(
                             &img,
                             factor,
-                            bigimage_ai::upscale::Method::RealEsrgan,
+                            image_ai::upscale::Method::RealEsrgan,
                             |stage| {
-                                if matches!(stage, bigimage_ai::Stage::Running(_)) {
+                                if matches!(stage, image_ai::Stage::Running(_)) {
                                     loaded.notify();
                                 }
                                 if crate::codec::cancelled() {
@@ -258,7 +258,7 @@ fn fill_upscale_dialog(
 
 /// Engine row subtitle: where Real-ESRGAN runs once it has loaded.
 fn engine_subtitle() -> String {
-    match bigimage_ai::upscale::device() {
+    match image_ai::upscale::device() {
         Some(device) => fill(&gettext("Runs on: {device}"), &[("device", &device.to_string())]),
         None => gettext("Sharper details than Lanczos3; runs on your computer"),
     }
@@ -267,14 +267,14 @@ fn engine_subtitle() -> String {
 /// Show the device in `row` once the model has loaded in this process.
 fn follow_device(row: &adw::SwitchRow, loaded: &crate::gui::viewer::Wake) {
     // Unavailable: the subtitle keeps the install hint.
-    if !row.is_sensitive() || bigimage_ai::upscale::device().is_some() {
+    if !row.is_sensitive() || image_ai::upscale::device().is_some() {
         return;
     }
     let weak = row.downgrade();
     let loaded = loaded.clone();
     glib::MainContext::default().spawn_local(async move {
         while loaded.wait().await {
-            if bigimage_ai::upscale::device().is_some() {
+            if image_ai::upscale::device().is_some() {
                 if let Some(row) = weak.upgrade() {
                     row.set_subtitle(&engine_subtitle());
                 }

@@ -40,7 +40,8 @@ Two architectures were considered:
 
 If a strong reason to split ever appears (for example a viewer Flatpak without AI and a converter Flatpak with AI), the split is feasible because:
 
-- `bigimage-core`, `bigimage-ai` and `bigimage-integrations` are brand-agnostic crates.
+- `bigimage-core` and `bigimage-integrations` are brand-agnostic crates; the
+  local AI comes from `image-ai`, in image-engine-native.
 - The viewer and dialog modules live in Rust submodules of the `bigiris` crate that can be promoted to separate library crates.
 - The core API is already stable across both.
 

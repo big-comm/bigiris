@@ -9,7 +9,7 @@ The initial requirements demand (R3) that "the features used by the graphical in
 
 ## Decision
 
-All decode, encode, transform, pipeline and AI logic lives in `bigimage-core` and `bigimage-ai`, **crates that do NOT depend on `gtk4`, `adw` or any graphical toolkit**. The `bigiris` binary:
+All decode, encode, transform, pipeline and AI logic lives in `bigimage-core` and in `image-ai` (from image-engine-native), **crates that do NOT depend on `gtk4`, `adw` or any graphical toolkit**. The `bigiris` binary:
 
 - **CLI subcommands** (`bigiris convert …`, `bigiris resize …`, etc.) call the core directly, without opening a window.
 - **GUI** (viewer + modal dialogs) is a client of the core: it captures the user's parameters and calls the same API as the CLI.

@@ -117,8 +117,10 @@ preserved: upscaled with Lanczos3 by Real-ESRGAN, untouched by SCUNet and LaMa.
 
 The complete default build reads and writes the formats provided by the
 current pipeline: PNG, JPEG, WebP, AVIF, TIFF, BMP, GIF, ICO, PNM, TGA, QOI,
-Radiance HDR and OpenEXR. HEIC/HEIF, JPEG XL, SVG and camera RAW are not
-advertised as supported yet.
+Radiance HDR and OpenEXR. HEIC/HEIF (iPhone photos) is read through the
+system's libheif: it opens and converts to any of the formats above, but is
+never written, so an edit without a target format produces a JPEG. JPEG XL, SVG
+and camera RAW are not advertised as supported yet.
 
 Static conversions re-encode the pixels and remove personal metadata. RGB ICC
 profiles are normalized to sRGB; PNG/JPEG receive an sRGB profile generated
@@ -226,7 +228,8 @@ version from the date and time, which change during a long build, so a local
 recipe with a fixed version.
 
 On other distributions, after installing Rust (1.95 or later), GTK4,
-libadwaita, dav1d, gettext and `glslc` (from shaderc, used only at build time):
+libadwaita, dav1d, gettext and `glslc` (from shaderc, used only at build time)
+and, to open HEIC, libheif with an HEVC decoder (loaded at run time only):
 
 ```bash
 cargo build --locked --release --features "gui ai" -p bigiris
@@ -386,6 +389,7 @@ The same codes appear in `bigiris --help`.
 bigiris/
 ├── crates/
 │   ├── bigimage-core/          headless pipeline and transforms
+│   ├── bigimage-heif/          HEIC input through the system libheif
 │   ├── bigimage-ai/            local AI (image-engine-native engines)
 │   ├── bigimage-integrations/  ServiceMenus and file manager actions
 │   └── bigiris/                CLI, Íris viewer and Prisma dialogs

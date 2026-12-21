@@ -253,9 +253,7 @@ fn expand_to_folder_cancellable(files: Vec<PathBuf>, cancel: &AtomicBool) -> (Ve
 /// list; a file with a misleading extension still opens when it is the one
 /// requested, since [`bigimage_core::open_image`] sniffs the content.
 fn is_viewable(path: &Path) -> bool {
-    path.extension()
-        .and_then(|ext| ext.to_str())
-        .is_some_and(|ext| bigimage_core::Format::parse(ext).is_ok())
+    path.extension().and_then(bigimage_core::Format::from_extension).is_some()
 }
 
 /// Compares runs of digits as numbers, so `2.png` sorts before `10.png` as
@@ -4464,7 +4462,7 @@ pub(in crate::gui) fn image_file_dialog(title: &str) -> gtk::FileDialog {
     let dialog = gtk::FileDialog::builder().title(title).modal(true).build();
     let filter = gtk::FileFilter::new();
     filter.set_name(Some(&gettext("Images")));
-    for format in Format::all() {
+    for format in Format::readable() {
         for spelling in format.spellings() {
             filter.add_suffix(spelling);
         }
@@ -4580,6 +4578,7 @@ use std::time::Duration;
 
 mod batch_runner;
 mod dialogs;
+pub(crate) mod quick_run;
 pub use dialogs::*;
 
 #[cfg(test)]
@@ -5035,6 +5034,7 @@ mod folder_nav_tests {
         assert!(is_viewable(Path::new("a.png")));
         assert!(is_viewable(Path::new("a.JPEG")));
         assert!(is_viewable(Path::new("a.avif")));
+        assert!(is_viewable(Path::new("IMG_0001.HEIC")));
         assert!(!is_viewable(Path::new("a.txt")));
         assert!(!is_viewable(Path::new("no-extension")));
     }

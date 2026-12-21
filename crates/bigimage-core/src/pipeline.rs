@@ -18,7 +18,7 @@ const MAX_INPUT_BYTES: u64 = 1024 * 1024 * 1024;
 const MAX_PIXELS: u64 = 256 * 1024 * 1024;
 pub(crate) const MAX_BUFFER_BYTES: u64 = 512 * 1024 * 1024;
 
-fn limit_error() -> image::ImageError {
+pub(crate) fn limit_error() -> image::ImageError {
     image::ImageError::Limits(image::error::LimitError::from_kind(
         image::error::LimitErrorKind::InsufficientMemory,
     ))
@@ -39,10 +39,8 @@ pub(crate) fn check_dimensions(w: u32, h: u32, bytes_per_pixel: u8) -> Result<()
     Ok(())
 }
 
-pub(crate) fn bounded_reader(
-    input: &Path,
-) -> image::ImageResult<ImageReader<std::io::BufReader<std::fs::File>>> {
-    use std::io::BufReader;
+/// Open a regular file within [`MAX_INPUT_BYTES`]; also its size.
+pub(crate) fn open_input(input: &Path) -> image::ImageResult<(std::fs::File, u64)> {
     // Refuse special files before open, so accidental FIFO input does not block.
     let meta = std::fs::metadata(input)?;
     if !meta.is_file() || meta.len() > MAX_INPUT_BYTES {
@@ -57,7 +55,16 @@ pub(crate) fn bounded_reader(
     if !metadata.is_file() || metadata.len() > MAX_INPUT_BYTES {
         return Err(limit_error());
     }
-    let mut reader = ImageReader::new(BufReader::new(file)).with_guessed_format()?;
+    Ok((file, metadata.len()))
+}
+
+/// Reader for every format but HEIC, which `image` does not know: callers
+/// ask [`crate::heif::read`] first.
+pub(crate) fn bounded_reader(
+    input: &Path,
+) -> image::ImageResult<ImageReader<std::io::BufReader<std::fs::File>>> {
+    let (file, _) = open_input(input)?;
+    let mut reader = ImageReader::new(std::io::BufReader::new(file)).with_guessed_format()?;
     if reader.format().is_none()
         && let Some(format) = input.extension().and_then(image::ImageFormat::from_extension)
     {
@@ -110,6 +117,9 @@ fn check_exr_layers(data: &mut impl std::io::Read) -> image::ImageResult<()> {
 
 pub(crate) fn bounded_dimensions(input: &Path) -> image::ImageResult<(u32, u32)> {
     use image::ImageDecoder;
+    if let Some(data) = crate::heif::read(input)? {
+        return crate::heif::describe(&data).map(|(size, _)| size);
+    }
     let decoder = bounded_reader(input)?.into_decoder()?;
     let (w, h) = decoder.dimensions();
     if w == 0
@@ -143,6 +153,16 @@ pub(crate) fn decode_local_with(
     normalize: bool,
 ) -> image::ImageResult<(DynamicImage, Option<Format>, crate::metadata::SourceMetadata)> {
     use image::ImageDecoder;
+    if let Some(data) = crate::heif::read(input)? {
+        // libheif applied the rotation; EXIF repeats it and must not turn the
+        // pixels again.
+        let (image, icc) = crate::heif::decode(&data)?;
+        let (exif, exif_unreadable) = match normalize {
+            true => (None, false),
+            false => item_exif(&mut std::io::Cursor::new(&data)),
+        };
+        return Ok(finish(image, Format::Heic, normalize, icc, exif, exif_unreadable));
+    }
     let mut reader = bounded_reader(input)?;
     let format = reader.format().and_then(Format::from_image_format);
     let mut limits = image::Limits::default();
@@ -165,13 +185,7 @@ pub(crate) fn decode_local_with(
         if !normalize {
             // The AVIF decoder does not expose EXIF; the container reader does.
             data.seek(SeekFrom::Start(0))?;
-            match avif_exif_block(&mut data) {
-                Ok(exif) => avif_exif = exif,
-                Err(reason) => {
-                    tracing::warn!(%reason, "AVIF EXIF item unreadable; not preserved");
-                    exif_unreadable = true;
-                }
-            }
+            (avif_exif, exif_unreadable) = item_exif(&mut data);
         }
         data.seek(SeekFrom::Start(0))?;
         reader = ImageReader::with_format(data, image::ImageFormat::Avif);
@@ -194,6 +208,19 @@ pub(crate) fn decode_local_with(
     let mut image = DynamicImage::from_decoder(decoder)?;
     image.apply_orientation(orientation);
     image = avif_transform.apply(image);
+    Ok(finish(image, format, normalize, icc, exif, exif_unreadable))
+}
+
+/// The answer of [`decode_local_with`] for decoded, upright pixels.
+fn finish(
+    mut image: DynamicImage,
+    format: impl Into<Option<Format>>,
+    normalize: bool,
+    icc: Option<Vec<u8>>,
+    exif: Option<Vec<u8>>,
+    exif_unreadable: bool,
+) -> (DynamicImage, Option<Format>, crate::metadata::SourceMetadata) {
+    let format = format.into();
     if normalize {
         if let Some(icc) = icc {
             // A broken profile must not make the photo unreadable: its pixels
@@ -203,13 +230,25 @@ pub(crate) fn decode_local_with(
                 crate::color::note_ignored_profile();
             }
         }
-        return Ok((image, format, crate::metadata::SourceMetadata::default()));
+        return (image, format, crate::metadata::SourceMetadata::default());
     }
     let exif = exif.filter(|exif| !exif.is_empty());
-    Ok((image, format, crate::metadata::SourceMetadata { exif, icc, exif_unreadable }))
+    (image, format, crate::metadata::SourceMetadata { exif, icc, exif_unreadable })
 }
 
-/// Raw TIFF block of an AVIF's `Exif` item, `None` when it has none, or
+/// The EXIF block of an AVIF or HEIC file, and whether it has one that
+/// cannot be read.
+fn item_exif(data: &mut (impl std::io::BufRead + std::io::Seek)) -> (Option<Vec<u8>>, bool) {
+    match avif_exif_block(data) {
+        Ok(exif) => (exif, false),
+        Err(reason) => {
+            tracing::warn!(%reason, "EXIF item unreadable; not preserved");
+            (None, true)
+        }
+    }
+}
+
+/// Raw TIFF block of an AVIF or HEIC `Exif` item, `None` when it has none, or
 /// why an item that may be there cannot be read (a `meta` box over
 /// [`crate::container_bounds::MAX_META`], an item the reader refuses).
 fn avif_exif_block(
@@ -264,7 +303,7 @@ pub(crate) fn decode_for_target(
 ) -> Result<(DynamicImage, Format)> {
     crate::content::ensure_single_entry(input, target)?;
     let (image, source) = decode_with_source_format(input)?;
-    Ok((image, target.unwrap_or(source)))
+    Ok((image, target.unwrap_or(source.or_writable())))
 }
 
 /// Whether an output in `target` (`None`: the source's own) keeps the
@@ -282,7 +321,10 @@ pub(crate) fn same_file(a: &Path, b: &Path) -> bool {
     }
 }
 
-/// First 64 bytes of a regular file, read without running any decoder.
+/// Bytes [`detect`] needs from the start of a file.
+pub(crate) const HEAD: u64 = 64;
+
+/// First [`HEAD`] bytes of a regular file, read without running any decoder.
 pub(crate) fn read_head(input: &Path) -> Option<Vec<u8>> {
     use std::io::Read;
     use std::os::unix::fs::OpenOptionsExt;
@@ -294,19 +336,27 @@ pub(crate) fn read_head(input: &Path) -> Option<Vec<u8>> {
     if !file.metadata().ok()?.is_file() {
         return None;
     }
-    let mut head = Vec::with_capacity(64);
-    file.take(64).read_to_end(&mut head).ok()?;
+    let mut head = Vec::new();
+    file.take(HEAD).read_to_end(&mut head).ok()?;
     Some(head)
 }
 
 /// Source format from magic bytes (extension as fallback) without running
 /// any decoder; [`decode_with_source_format`] reports the same.
 pub(crate) fn sniff_format(input: &Path) -> Option<Format> {
-    let head = read_head(input)?;
-    image::guess_format(&head)
-        .ok()
-        .or_else(|| input.extension().and_then(image::ImageFormat::from_extension))
-        .and_then(Format::from_image_format)
+    detect(&read_head(input)?, input)
+}
+
+/// Format of the file at `input` starting with `head`: by content, else by
+/// extension.
+pub(crate) fn detect(head: &[u8], input: &Path) -> Option<Format> {
+    if let Ok(format) = image::guess_format(head) {
+        return Format::from_image_format(format);
+    }
+    if crate::heif::is_heif(head) {
+        return Some(Format::Heic);
+    }
+    input.extension().and_then(Format::from_extension)
 }
 
 /// `Skip` short-circuit before decoding: when the destination name can be
@@ -325,7 +375,7 @@ pub(crate) fn skip_before_decode(
     if !matches!(policy, OverwritePolicy::Skip) {
         return Ok(None);
     }
-    let Some(target) = target.or_else(|| sniff_format(input)) else {
+    let Some(target) = target.or_else(|| sniff_format(input).map(Format::or_writable)) else {
         return Ok(None);
     };
     let Ok(output) = resolve_output(input, Some(suffix), target) else {
@@ -701,7 +751,10 @@ fn encode_to_writer(
     }
     match target {
         Format::Pnm => write_pnm(img, writer),
-        _ => img.write_to(writer, target.to_image_format()),
+        _ => match target.to_image_format() {
+            Some(format) => img.write_to(writer, format),
+            None => Err(crate::optimize::read_only_error(target)),
+        },
     }
 }
 

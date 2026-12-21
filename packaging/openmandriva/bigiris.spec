@@ -27,6 +27,8 @@ BuildRequires:  %{_bindir}/glslc
 Requires:       bubblewrap
 Requires:       util-linux
 Requires:       hicolor-icon-theme
+# Opened at run time to read HEIC; every other format works without it.
+Recommends:     libheif.so.1()(64bit)
 
 %description
 BigIris combines a compact, responsive image viewer with Prisma, an optional

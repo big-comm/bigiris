@@ -9,6 +9,7 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+bigimage-heif = { path = "../bigimage-heif" }
 thiserror.workspace = true
 tracing.workspace = true
 image.workspace = true

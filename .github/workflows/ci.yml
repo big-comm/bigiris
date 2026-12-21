@@ -84,7 +84,7 @@ jobs:
       - name: install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libdav1d-dev pkg-config bubblewrap util-linux gettext locales
+          sudo apt-get install -y --no-install-recommends libdav1d-dev pkg-config bubblewrap util-linux gettext locales libheif1 libheif-plugin-libde265
           sudo localedef -i pt_BR -f UTF-8 pt_BR.UTF-8
       - name: prepare distro Bubblewrap policy and verify isolation
         run: bash .github/scripts/prepare-sandbox.sh
@@ -95,6 +95,8 @@ jobs:
       # Sandbox tests exercise the distro bubblewrap policy and fail closed.
       # Do not disable AppArmor or add broad container capabilities to pass.
       - run: cargo test --workspace --all-targets --locked
+        env:
+          BIGIRIS_REQUIRE_HEIC: '1'
 
   test-gui:
     name: test (gui + ai)
@@ -107,7 +109,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            libgtk-4-dev libadwaita-1-dev libdav1d-dev pkg-config bubblewrap util-linux xvfb dbus-x11 gettext locales glslc
+            libgtk-4-dev libadwaita-1-dev libdav1d-dev pkg-config bubblewrap util-linux xvfb dbus-x11 gettext locales glslc \
+            libheif1 libheif-plugin-libde265
       - name: prepare distro Bubblewrap policy and verify isolation
         run: bash .github/scripts/prepare-sandbox.sh
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (2026-10-16)
@@ -119,6 +122,8 @@ jobs:
       # Sandbox tests exercise the distro bubblewrap policy and fail closed.
       # Do not disable AppArmor or add broad container capabilities to pass.
       - run: cargo test --workspace --all-features --all-targets --locked
+        env:
+          BIGIRIS_REQUIRE_HEIC: '1'
 
       - name: viewer lifecycle and painted zoom frames (isolated display)
         env:

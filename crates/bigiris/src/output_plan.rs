@@ -316,7 +316,7 @@ fn output_key(file: &Path, naming: &Naming) -> OutputKey {
     // so `a.jpg` holding a PNG writes `a_<suffix>.png`; plan by the same.
     let format = match naming.extension {
         Some(extension) => Format::parse(extension).ok(),
-        None => bigimage_core::sniff_format(file),
+        None => bigimage_core::default_target(file),
     };
     let extension = match (format, naming.extension) {
         (Some(format), _) => format.output_extension(file).to_os_string(),
@@ -354,11 +354,7 @@ pub(crate) fn folder_images(dir: &Path) -> std::io::Result<Vec<PathBuf>> {
         .flatten()
         .map(|entry| entry.path())
         .filter(|path| {
-            path.is_file()
-                && path
-                    .extension()
-                    .and_then(|ext| ext.to_str())
-                    .is_some_and(|ext| Format::parse(ext).is_ok())
+            path.is_file() && path.extension().and_then(Format::from_extension).is_some()
         })
         .collect();
     images.sort();

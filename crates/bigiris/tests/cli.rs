@@ -177,6 +177,8 @@ fn notify_reports_failures_only_when_asked() {
     let failing = |notify: bool| {
         let mut command = bigiris();
         command.current_dir(dir.path()).env("PATH", &path);
+        // With a display the failure is shown in the progress window.
+        command.env_remove("WAYLAND_DISPLAY").env_remove("DISPLAY");
         if notify {
             command.arg("--notify");
         }
@@ -1081,6 +1083,37 @@ fn inherited_descriptors_do_not_break_the_sandboxed_codec() {
         .unwrap();
     success(output);
     assert_eq!(image::image_dimensions(dir.path().join("a_rot90.png")).unwrap(), (24, 32));
+}
+
+/// The codec worker finds libheif inside its sandbox, and a menu action over
+/// HEIC photos (`--notify`) writes upright JPEGs next to them.
+#[test]
+fn heic_converts_inside_the_sandbox() {
+    if !sandbox_available() {
+        return;
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let source = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../bigimage-core/tests/fixtures/heic-turned.heic");
+    for name in ["IMG_1.HEIC", "IMG_2.HEIC"] {
+        std::fs::copy(&source, dir.path().join(name)).unwrap();
+    }
+    let output = bigiris()
+        .current_dir(dir.path())
+        .env_remove("WAYLAND_DISPLAY")
+        .env_remove("DISPLAY")
+        .args(["--notify", "convert", "--to", "jpg", "IMG_1.HEIC", "IMG_2.HEIC"])
+        .output()
+        .unwrap();
+    if !output.status.success() && std::env::var_os("BIGIRIS_REQUIRE_HEIC").is_none() {
+        eprintln!("skipping: no HEIC decoder: {}", String::from_utf8_lossy(&output.stderr));
+        return;
+    }
+    success(output);
+    for name in ["IMG_1.jpg", "IMG_2.jpg"] {
+        assert_eq!(image::image_dimensions(dir.path().join(name)).unwrap(), (48, 64));
+    }
+    assert!(leftovers(dir.path()).is_empty());
 }
 
 #[test]

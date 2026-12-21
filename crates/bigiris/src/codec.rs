@@ -674,8 +674,7 @@ fn execute(path: &Path, mode: &str, replaced: &mut bool) -> ImageResult<std::fs:
     }
     let extension = path
         .extension()
-        .and_then(|e| e.to_str())
-        .and_then(|e| Format::parse(e).ok())
+        .and_then(Format::from_extension)
         .map_or("img", |format| format.extension());
     let sandbox_input = format!("/input.{extension}");
     let (executable, is_replaced, budget) = worker_executable()?;
@@ -911,8 +910,8 @@ fn receive_with(mut output: std::fs::File, trailer: bool) -> ImageResult<(Pixels
         None
     } else {
         Some(
-            *Format::all()
-                .get(header[9] as usize)
+            Format::readable()
+                .nth(header[9] as usize)
                 .ok_or_else(|| protocol_error("invalid format"))?,
         )
     };
@@ -1094,12 +1093,17 @@ fn color_from_code(code: u8) -> Option<ColorType> {
 }
 fn information_local(path: &Path) -> Information {
     let dimensions = backend::dimensions_in_process(path).ok();
-    let reader = image::ImageReader::open(path).ok().and_then(|r| r.with_guessed_format().ok());
-    let format = reader.as_ref().and_then(|r| r.format()).map(|f| format!("{f:?}"));
-    let color = reader
-        .and_then(|r| r.into_decoder().ok())
-        .and_then(|decoder| color_code(image::ImageDecoder::color_type(&decoder)));
-    let metadata = bigimage_core::metadata::read(path).ok().map(trim_metadata);
+    let (format, color) = backend::describe_in_process(path);
+    let color = color.and_then(color_code);
+    let mut metadata = bigimage_core::metadata::read(path).ok().map(trim_metadata);
+    // A HEIC is turned by its container: `dimensions` are the displayed ones,
+    // and the EXIF orientation only repeats what was already applied.
+    if format == Some(Format::Heic)
+        && let Some(metadata) = &mut metadata
+    {
+        metadata.orientation = None;
+    }
+    let format = format.map(|format| format!("{format:?}"));
     Information { dimensions, color, format, metadata }
 }
 /// Bounds of a `metadata` or `information` answer, in bytes of UTF-8.
@@ -1178,8 +1182,8 @@ fn send_to(
     header.extend([
         color,
         format.map_or(255, |f| {
-            let index = Format::all().iter().position(|x| *x == f);
-            u8::try_from(index.expect("Format::all lists every format"))
+            let index = Format::readable().position(|x| x == f);
+            u8::try_from(index.expect("Format::readable lists every format"))
                 .expect("fewer than 255 formats")
         }),
         u8::from(gps),
@@ -1421,7 +1425,7 @@ mod tests {
             (with(11, 2), 18, "invalid codec protocol"),
             (with(8, 0), 18, "invalid pixel type"),
             (with(8, COLOR_CODES.len() as u8 + 1), 18, "invalid pixel type"),
-            (with(9, Format::all().len() as u8), 18, "invalid format"),
+            (with(9, Format::readable().count() as u8), 18, "invalid format"),
             (header(Rgb8, (0, 3), (2, 3), 0), 0, size),
             (header(Rgb8, (2, 0), (2, 3), 0), 0, size),
             (header(Rgb8, (2, 3), (0, 3), 18), 18, size),

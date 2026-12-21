@@ -14,6 +14,7 @@ depends=(
   'gtk4>=4.12'
   'libadwaita>=1.6'
   'dav1d'            # AVIF decoder
+  'libheif'          # HEIC decoder (iPhone photos), loaded at run time
   'hicolor-icon-theme'
   # Real-ESRGAN weights (~5 MB). Without them "Upscale" silently
   # falls back to Lanczos3, so the AI upscale ships with the app. The larger

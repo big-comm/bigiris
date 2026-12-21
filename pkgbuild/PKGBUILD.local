@@ -26,6 +26,7 @@ depends=(
   'gtk4>=4.12'
   'libadwaita>=1.6'
   'dav1d'
+  'libheif'
   'hicolor-icon-theme'
   'realesrgan-native'
 )

@@ -13,14 +13,14 @@ in the Git history.
 Arch/BigLinux-based distributions:
 
 ```bash
-sudo pacman -S --needed rust pkgconf gtk4 libadwaita dav1d gettext shaderc
+sudo pacman -S --needed rust pkgconf gtk4 libadwaita dav1d libheif gettext shaderc
 ```
 
 Debian/Ubuntu distributions:
 
 ```bash
 sudo apt-get install -y rustc cargo pkg-config libgtk-4-dev \
-    libadwaita-1-dev libdav1d-dev gettext glslc
+    libadwaita-1-dev libdav1d-dev libheif1 libheif-plugin-libde265 gettext glslc
 ```
 
 Minimum Rust: **1.95** (declared in `Cargo.toml`; `rust-toolchain.toml`
@@ -143,6 +143,7 @@ from Memcheck and do not, on their own, show the absence of leaks.
 ```
 crates/
 ├── bigimage-core/         # decode/encode/transforms, pure Rust, headless
+├── bigimage-heif/         # HEIC input: libheif through dlopen, the only unsafe code of the core
 ├── bigimage-ai/           # local AI: image-engine-native engines (feature `native`)
 ├── bigimage-integrations/ # service menus for the 6 file managers
 └── bigiris/               # binary (CLI + GUI behind the `gui` feature)

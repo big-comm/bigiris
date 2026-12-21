@@ -885,3 +885,44 @@ fn viewer_broken_profile_notice() {
     window.destroy();
     settle(&context, 100);
 }
+
+/// The viewer shows a HEIC photo upright, decoded in the sandbox.
+/// `BIGIRIS_TEST_HEIC` opens another file and keeps the capture.
+#[test]
+#[ignore = "requires a graphical display; run alone with GSETTINGS_BACKEND=memory"]
+fn viewer_opens_heic() {
+    assert_eq!(
+        std::env::var("GSETTINGS_BACKEND").as_deref(),
+        Ok("memory"),
+        "synthetic GUI tests require GSETTINGS_BACKEND=memory"
+    );
+    crate::codec::configure_for_tests(None);
+    adw::init().expect("GTK display required");
+    let app = adw::Application::builder()
+        .application_id("com.biglinux.Iris.HeicProbe")
+        .flags(gio::ApplicationFlags::NON_UNIQUE)
+        .build();
+    app.register(None::<&gio::Cancellable>).unwrap();
+    let context = glib::MainContext::default();
+    let other = std::env::var_os("BIGIRIS_TEST_HEIC").map(PathBuf::from);
+    let synthetic = other.is_none();
+    let photo = other.unwrap_or_else(|| {
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../bigimage-core/tests/fixtures/heic-turned.heic")
+    });
+
+    let (window, witness) = build_window_tracked(&app, Rc::new(vec![photo]), 0);
+    window.present();
+    let state = witness.upgrade().unwrap();
+    wait(&context, "photo shown", &|| state.borrow().texture.is_some());
+    if synthetic {
+        // The blue quadrant is on top once the photo is turned upright.
+        let [r, g, b, _] = texture_pixel(&state, 2, 2);
+        assert!(b > 170 && r < 60 && g < 60, "{r} {g} {b}");
+    }
+    settle(&context, 400);
+    lifecycle_tests::capture_window(&window, "viewer-heic");
+
+    window.destroy();
+    settle(&context, 100);
+}

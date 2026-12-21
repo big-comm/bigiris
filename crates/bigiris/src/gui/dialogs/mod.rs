@@ -149,7 +149,7 @@ const OVERWRITE_CHOICES: &[(&str, OverwritePolicy)] = &[
 /// Run a Prisma dialog as its own GApplication instance. NON_UNIQUE: each
 /// service-menu action is a separate process (see run_viewer); otherwise a
 /// second dialog's activation is forwarded to the first process and lost.
-fn run_dialog_app(activate: impl Fn(&adw::Application) + 'static) -> i32 {
+pub(in crate::gui) fn run_dialog_app(activate: impl Fn(&adw::Application) + 'static) -> i32 {
     let app = adw::Application::builder()
         .application_id(APP_ID)
         .flags(gio::ApplicationFlags::NON_UNIQUE)
@@ -567,7 +567,7 @@ pub(in crate::gui) fn find_widget<W: IsA<gtk::Widget>>(
 
 mod adjust;
 mod animate;
-mod batch;
+pub(in crate::gui) mod batch;
 mod compare;
 mod convert;
 mod crop;

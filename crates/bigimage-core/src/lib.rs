@@ -8,7 +8,8 @@
 //! - `pipeline`: decode, output naming, `Skip` checks and atomic publication
 //!   every transform shares; `backend`: the sandboxed decoder the binary
 //!   installs; `container_bounds` and `content`: refusals before a codec
-//!   allocates or a static edit drops frames, pages or entries.
+//!   allocates or a static edit drops frames, pages or entries; `heif`:
+//!   HEIC input through the system libheif.
 //! - Transforms: `convert`, `resize`, `rotate`, `flip`, `crop`, `extent`,
 //!   `adjust`, `animate`; `preview` replays them on a thumbnail.
 //! - Encoding: `format`, `encode` (settings), `optimize` (the encoders and
@@ -37,6 +38,7 @@ mod exif_resave;
 pub mod extent;
 pub mod flip;
 mod format;
+mod heif;
 pub mod metadata;
 mod metadata_scan;
 mod optimize;
@@ -96,7 +98,7 @@ pub fn open_image(path: impl AsRef<std::path::Path>) -> image::ImageResult<image
 /// `<stem><suffix>.<ext>`, with the naming, `Skip` short-circuit (before
 /// decoding), size limits and atomic publication every transform without
 /// its own validation shares (flip, rotate, adjust, the AI tools). `target`
-/// defaults to the source format.
+/// defaults to the source format ([`Format::or_writable`]).
 ///
 /// # Errors
 ///
@@ -157,10 +159,15 @@ pub fn publish_finished_file(
 }
 
 /// Format of an image file by its content (magic bytes), with the extension
-/// as fallback, without decoding it. This is the format transforms keep (and
-/// name their output after) when no target format is given.
+/// as fallback, without decoding it.
 pub fn sniff_format(path: impl AsRef<std::path::Path>) -> Option<Format> {
     pipeline::sniff_format(path.as_ref())
+}
+
+/// The format transforms write (and name their output after) for the image at
+/// `path` when no target is given: its own, or [`Format::or_writable`].
+pub fn default_target(path: impl AsRef<std::path::Path>) -> Option<Format> {
+    pipeline::sniff_format(path.as_ref()).map(Format::or_writable)
 }
 
 /// Whether a `width × height` buffer of `bytes_per_pixel` fits the limits

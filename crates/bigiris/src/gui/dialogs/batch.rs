@@ -309,7 +309,7 @@ async fn follow_run(
 
 /// The summary line of a finished run: counts and time, the folder entries
 /// left out as earlier outputs, the size change and the first failure.
-fn run_summary(
+pub(in crate::gui) fn run_summary(
     summary: &batch_runner::RunSummary,
     earlier_outputs: &[(PathBuf, PathBuf)],
 ) -> String {

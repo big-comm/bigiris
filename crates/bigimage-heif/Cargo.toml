@@ -1,0 +1,17 @@
+[package]
+name = "bigimage-heif"
+description = "Safe, read-only HEIC/HEIF decoding through the system libheif"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+# dlopen/dlsym only: libheif is loaded on the first HEIC file, never linked.
+libc = "0.2"
+
+[lints]
+workspace = true

@@ -23,6 +23,7 @@ crates/bigiris/src/gui/dialogs/rotate.rs
 crates/bigiris/src/gui/dialogs/upscale.rs
 crates/bigiris/src/gui/package_install.rs
 crates/bigiris/src/gui/previews.rs
+crates/bigiris/src/gui/quick_run.rs
 crates/bigiris/src/gui/transfers.rs
 crates/bigiris/src/main.rs
 crates/bigiris/src/output_plan.rs

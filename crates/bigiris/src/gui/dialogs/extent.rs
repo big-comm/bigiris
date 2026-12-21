@@ -227,8 +227,9 @@ fn fill_extent_dialog(
         let target_row = target_row.clone();
         move || match build_opts() {
             Ok(mut opts) => {
-                let format = selected_target_format(&target_row)
-                    .or_else(|| session_opt.as_ref().map(|session| session.source_format()));
+                let format = selected_target_format(&target_row).or_else(|| {
+                    session_opt.as_ref().map(|session| session.source_format().or_writable())
+                });
                 let written = written_background(opts.background, format);
                 alpha_banner.set_revealed(written != opts.background);
                 opts.background = written;
@@ -334,7 +335,7 @@ fn fill_extent_dialog(
                     },
                 ),
                 move |f| {
-                    let format = target.or_else(|| bigimage_core::sniff_format(f));
+                    let format = target.or_else(|| bigimage_core::default_target(f));
                     let background = written_background(opts.background, format);
                     extent_file(f, ExtentOptions { background, ..opts }, target, policy)
                 },

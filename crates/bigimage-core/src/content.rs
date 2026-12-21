@@ -28,6 +28,14 @@ pub fn ensure_static(path: &Path) -> Result<()> {
 ///   limits or its container is malformed.
 /// - [`BigImageError::NotStatic`]: it is an animation or holds several pages.
 pub fn ensure_static_local(path: &Path) -> Result<()> {
+    let decode = |source| BigImageError::Decode { path: path.into(), source };
+    if let Some(data) = crate::heif::read(path).map_err(decode)? {
+        crate::heif::describe(&data).map_err(decode)?;
+        return match crate::heif::is_sequence(&data).map_err(|error| decode(error.into()))? {
+            true => Err(BigImageError::NotStatic),
+            false => Ok(()),
+        };
+    }
     // bounded_reader validates size, regular-file status and AVIF box bounds
     // before any container parser.
     let reader = crate::pipeline::bounded_reader(path)

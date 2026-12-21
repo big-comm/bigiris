@@ -147,6 +147,43 @@ fn viewer_review_fixes() {
         assert_eq!(adjustment.value(), manual, "motion recentered the film strip");
     }
 
+    // Controls stay under a resting pointer and hide once it leaves. They
+    // used to hide under it, which made GTK repeat the motion and show them
+    // again, in a loop.
+    {
+        let delay = std::mem::replace(&mut state.borrow_mut().autohide_delay_ms, 100);
+        let header = || state.borrow().toolbar_view.reveals_top_bars();
+        let strip = || state.borrow().strip_revealer.reveals_child();
+        gtk::prelude::GtkWindowExt::set_focus(&window, None::<&gtk::Widget>);
+        let height = f64::from(window.height());
+        on_pointer_motion(&state, 20.0);
+        settle(&context, 400);
+        assert!(header(), "header hid under the pointer");
+        assert!(!strip(), "strip stayed after the pointer left");
+        on_pointer_motion(&state, height - 5.0);
+        settle(&context, 400);
+        assert!(strip(), "strip hid under the pointer");
+        assert!(!header(), "header stayed after the pointer left");
+        on_pointer_motion(&state, 300.0);
+        settle(&context, 400);
+        assert!(!header() && !strip(), "controls stayed over the image");
+
+        // A repeated position is GTK reacting to the layout, not a motion.
+        let motion = super::panel_tests::motion_controllers(&state)
+            .into_iter()
+            .find(|c| c.name().as_deref() == Some("bigiris-edge-reveal"))
+            .unwrap();
+        let at_bottom = || motion.emit_by_name::<()>("motion", &[&300.0f64, &(height - 5.0)]);
+        at_bottom();
+        assert!(strip());
+        hide_bottom(&state);
+        at_bottom();
+        assert!(!strip(), "repeated position showed the strip again");
+        motion.emit_by_name::<()>("leave", &[]);
+        assert_eq!(state.borrow().pointer_zone, None);
+        state.borrow_mut().autohide_delay_ms = delay;
+    }
+
     // Finding 11: motion re-arms the cursor deadline without new sources.
     {
         let first = state.borrow().cursor_hide_source.as_ref().map(|id| id.as_raw());
@@ -844,6 +881,47 @@ fn viewer_broken_profile_notice() {
     assert_eq!(texture_pixel(&state, 0, 0)[..3], [10, 128, 250]);
     let notice = gettext("This image's color profile is corrupted; colors may be inaccurate");
     wait(&context, "profile notice", &|| state.borrow().osd_label.text() == notice);
+
+    window.destroy();
+    settle(&context, 100);
+}
+
+/// The viewer shows a HEIC photo upright, decoded in the sandbox.
+/// `BIGIRIS_TEST_HEIC` opens another file and keeps the capture.
+#[test]
+#[ignore = "requires a graphical display; run alone with GSETTINGS_BACKEND=memory"]
+fn viewer_opens_heic() {
+    assert_eq!(
+        std::env::var("GSETTINGS_BACKEND").as_deref(),
+        Ok("memory"),
+        "synthetic GUI tests require GSETTINGS_BACKEND=memory"
+    );
+    crate::codec::configure_for_tests(None);
+    adw::init().expect("GTK display required");
+    let app = adw::Application::builder()
+        .application_id("com.biglinux.Iris.HeicProbe")
+        .flags(gio::ApplicationFlags::NON_UNIQUE)
+        .build();
+    app.register(None::<&gio::Cancellable>).unwrap();
+    let context = glib::MainContext::default();
+    let other = std::env::var_os("BIGIRIS_TEST_HEIC").map(PathBuf::from);
+    let synthetic = other.is_none();
+    let photo = other.unwrap_or_else(|| {
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../bigimage-core/tests/fixtures/heic-turned.heic")
+    });
+
+    let (window, witness) = build_window_tracked(&app, Rc::new(vec![photo]), 0);
+    window.present();
+    let state = witness.upgrade().unwrap();
+    wait(&context, "photo shown", &|| state.borrow().texture.is_some());
+    if synthetic {
+        // The blue quadrant is on top once the photo is turned upright.
+        let [r, g, b, _] = texture_pixel(&state, 2, 2);
+        assert!(b > 170 && r < 60 && g < 60, "{r} {g} {b}");
+    }
+    settle(&context, 400);
+    lifecycle_tests::capture_window(&window, "viewer-heic");
 
     window.destroy();
     settle(&context, 100);

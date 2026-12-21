@@ -74,3 +74,14 @@ pub fn decode_for_resave_in_process(path: &Path) -> ImageResult<ResaveDecoded> {
 pub fn dimensions_in_process(path: &Path) -> ImageResult<(u32, u32)> {
     crate::pipeline::bounded_dimensions(path)
 }
+/// Detected format and stored pixel layout, inside the isolated codec process;
+/// each `None` when it cannot be told.
+pub fn describe_in_process(path: &Path) -> (Option<Format>, Option<image::ColorType>) {
+    if let Ok(Some(data)) = crate::heif::read(path) {
+        return (Some(Format::Heic), crate::heif::describe(&data).ok().map(|(_, color)| color));
+    }
+    let color = crate::pipeline::bounded_reader(path)
+        .and_then(image::ImageReader::into_decoder)
+        .map(|decoder| image::ImageDecoder::color_type(&decoder));
+    (crate::pipeline::sniff_format(path), color.ok())
+}

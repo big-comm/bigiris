@@ -2,14 +2,15 @@
 //! Target encoding formats and their metadata.
 //!
 //! The enum is the single source of truth for formats the current build can
-//! actually decode and encode. Future formats are added only with a working
-//! implementation, so feature discovery and desktop metadata stay honest.
+//! actually decode, and [`Format::all`] for those it also encodes. Future
+//! formats are added only with a working implementation, so feature discovery
+//! and desktop metadata stay honest.
 
 use image::ImageFormat;
 
 use crate::BigImageError;
 
-/// Supported target encoding formats.
+/// Supported image formats: read and written, except HEIC, only read.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[non_exhaustive]
@@ -41,6 +42,8 @@ pub enum Format {
     Hdr,
     /// OpenEXR (cinema / VFX, 16/32bpc float).
     OpenExr,
+    /// HEIC/HEIF (iPhone photos). Decode only, via the system libheif.
+    Heic,
 }
 
 impl Format {
@@ -60,6 +63,7 @@ impl Format {
             Format::Qoi => "qoi",
             Format::Hdr => "hdr",
             Format::OpenExr => "exr",
+            Format::Heic => "heic",
         }
     }
 
@@ -97,8 +101,20 @@ impl Format {
         !matches!(self, Format::Jpeg | Format::Pnm | Format::Hdr)
     }
 
-    /// Every spelling [`Format::parse`] accepts for this format, lowercase:
-    /// the file extensions it goes by and its name.
+    /// Whether this build writes the format too: every one but HEIC.
+    pub fn is_writable(self) -> bool {
+        self != Format::Heic
+    }
+
+    /// The format an output keeps when none is asked for: this one, or JPEG
+    /// for a photo format that is only read.
+    #[must_use]
+    pub fn or_writable(self) -> Self {
+        if self.is_writable() { self } else { Format::Jpeg }
+    }
+
+    /// Every spelling of this format, lowercase: the file extensions it goes
+    /// by and its name.
     pub fn spellings(self) -> &'static [&'static str] {
         match self {
             Format::Png => &["png"],
@@ -114,11 +130,19 @@ impl Format {
             Format::Qoi => &["qoi"],
             Format::Hdr => &["hdr", "rgbe"],
             Format::OpenExr => &["exr", "openexr"],
+            Format::Heic => &["heic", "heif", "hif"],
         }
     }
 
-    /// Parse a format from a user-provided string (case-insensitive), one of
-    /// its [`Format::spellings`].
+    /// The format a file name `extension` promises (case-insensitive), among
+    /// every one this build reads. Only a hint: decoding goes by content.
+    pub fn from_extension(extension: &std::ffi::OsStr) -> Option<Self> {
+        let extension = extension.to_str()?.to_ascii_lowercase();
+        Format::readable().find(|format| format.spellings().contains(&extension.as_str()))
+    }
+
+    /// Parse a target format from a user-provided string (case-insensitive),
+    /// one of the [`Format::spellings`] of a format this build writes.
     ///
     /// # Errors
     ///
@@ -153,8 +177,9 @@ impl Format {
         })
     }
 
-    pub(crate) fn to_image_format(self) -> ImageFormat {
-        match self {
+    /// The `image` codec of a format; `None` for HEIC, which it lacks.
+    pub(crate) fn to_image_format(self) -> Option<ImageFormat> {
+        Some(match self {
             Format::Png => ImageFormat::Png,
             Format::Jpeg => ImageFormat::Jpeg,
             Format::WebP => ImageFormat::WebP,
@@ -168,11 +193,17 @@ impl Format {
             Format::Qoi => ImageFormat::Qoi,
             Format::Hdr => ImageFormat::Hdr,
             Format::OpenExr => ImageFormat::OpenExr,
-        }
+            Format::Heic => return None,
+        })
     }
 
-    /// Every format currently supported by this build. Stable iteration order
-    /// so help/completions stay deterministic.
+    /// Every format this build opens: [`Format::all`], then the read-only ones.
+    pub fn readable() -> impl Iterator<Item = Format> {
+        Format::all().iter().copied().chain([Format::Heic])
+    }
+
+    /// Every format this build reads and writes. Stable iteration order so
+    /// help/completions stay deterministic.
     pub fn all() -> &'static [Format] {
         &[
             Format::Png,
@@ -219,7 +250,19 @@ mod tests {
             }
         }
         assert!(Format::parse("").is_err());
-        assert!(Format::parse("heic").is_err());
+        assert!(Format::parse("heic").is_err(), "HEIC is not a target");
+    }
+
+    #[test]
+    fn heic_is_read_but_never_written() {
+        use std::ffi::OsStr;
+        assert_eq!(Format::from_extension(OsStr::new("HEIC")), Some(Format::Heic));
+        assert_eq!(Format::from_extension(OsStr::new("heif")), Some(Format::Heic));
+        assert_eq!(Format::from_extension(OsStr::new("JPG")), Some(Format::Jpeg));
+        assert_eq!(Format::from_extension(OsStr::new("txt")), None);
+        assert_eq!(Format::Heic.or_writable(), Format::Jpeg);
+        assert!(Format::all().iter().all(|f| f.is_writable() && f.or_writable() == *f));
+        assert!(Format::readable().any(|format| format == Format::Heic));
     }
 
     #[test]

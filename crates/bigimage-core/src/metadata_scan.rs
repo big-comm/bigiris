@@ -16,7 +16,7 @@ use crate::Format;
 /// Whether `bytes`, a file in `format`, carries anything a stripping
 /// re-encode would drop. `false` only for files built from the structures
 /// the encoders write, ending where the format ends; formats that are not
-/// walked (TIFF, EXR, HDR, PNM, TGA, ICO) always answer `true`.
+/// walked (TIFF, EXR, HDR, PNM, TGA, ICO, HEIC) always answer `true`.
 pub(crate) fn carries_metadata(bytes: &[u8], format: Format) -> bool {
     match format {
         Format::Jpeg => jpeg_carries_metadata(bytes),
@@ -26,9 +26,13 @@ pub(crate) fn carries_metadata(bytes: &[u8], format: Format) -> bool {
         Format::Gif => gif_carries_metadata(bytes),
         Format::Bmp => bmp_carries_metadata(bytes),
         Format::Qoi => qoi_carries_metadata(bytes),
-        Format::Tiff | Format::OpenExr | Format::Hdr | Format::Pnm | Format::Tga | Format::Ico => {
-            true
-        }
+        Format::Tiff
+        | Format::OpenExr
+        | Format::Hdr
+        | Format::Pnm
+        | Format::Tga
+        | Format::Ico
+        | Format::Heic => true,
     }
 }
 

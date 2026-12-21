@@ -39,7 +39,7 @@ Include, as far as possible:
 
 In scope:
 
-- Image file decoding (`bigimage-core`).
+- Image file decoding (`bigimage-core`, and `bigimage-heif` for HEIC).
 - The local AI pipeline (`bigimage-ai`): reading the weights from the system
   packages and image pre- and post-processing.
 - The file manager service menu generators (`bigimage-integrations`).
@@ -47,7 +47,7 @@ In scope:
 - The project's PKGBUILDs (`pkgbuild/`).
 
 Out of scope (report upstream): vulnerabilities in `image`,
-`fast_image_resize`, `dav1d`, `gtk4`, `libadwaita`, in the
+`fast_image_resize`, `dav1d`, `libheif`, `libde265`, `gtk4`, `libadwaita`, in the
 [image-engine-native](https://github.com/biglinux/image-engine-native) engines,
 in Vulkan drivers or in the kernel.
 
@@ -55,7 +55,8 @@ in Vulkan drivers or in the kernel.
 
 For context on what is already defense in depth:
 
-- `#![forbid(unsafe_code)]` in the library crates; the `bigiris` binary has
+- `#![forbid(unsafe_code)]` in the library crates but `bigimage-heif`, which
+  only holds the libheif calls and runs in the codec sandbox; the `bigiris` binary has
   `#![deny(unsafe_code)]` with audited exceptions in
   `crates/bigiris/src/main.rs` and `crates/bigiris/src/codec.rs`.
 - Regular inputs limited to 1 GiB, 256 MP and 512 MiB per decoded buffer, in

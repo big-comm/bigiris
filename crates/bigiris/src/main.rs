@@ -9,7 +9,7 @@
 //! Modules: `codec` decodes untrusted files in a sandboxed worker process,
 //! `error_text` turns library errors into translated sentences, `gui` holds
 //! the viewer and the dialogs, `output_plan` groups inputs by the file they
-//! write.
+//! write, `run_progress` records a menu-started run for its window.
 
 // `deny`, not `forbid`: two audited `unsafe` sites are allowed, the
 // `pre_exec` hook in `codec::close_inherited_descriptors` and the
@@ -29,8 +29,9 @@ mod error_text;
 #[cfg(feature = "gui")]
 mod gui;
 mod output_plan;
+mod run_progress;
 
-use std::ops::ControlFlow::Continue;
+use std::ops::ControlFlow;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -829,15 +830,27 @@ fn main() -> std::process::ExitCode {
     codec::configure();
     NOTIFY.store(cli.notify, std::sync::atomic::Ordering::Relaxed);
 
-    match run_command(cli) {
-        Ok(code) => code,
-        Err(error) => {
-            let message = codec::sanitize_text(&error.to_string());
-            eprintln!("bigiris: {message}");
-            notify_failure(&message);
-            std::process::ExitCode::FAILURE
-        }
+    // A menu shows no terminal: its commands get a progress window.
+    #[cfg(feature = "gui")]
+    if cli.notify && cli.command.is_some() {
+        return gui::quick_run::run(
+            move || match run_and_report(cli) {
+                code if code == ExitCode::SUCCESS => Ok(code),
+                code => Err(code),
+            },
+            send_notification,
+        );
     }
+    run_and_report(cli)
+}
+
+fn run_and_report(cli: Cli) -> ExitCode {
+    run_command(cli).unwrap_or_else(|error| {
+        let message = codec::sanitize_text(&error.to_string());
+        eprintln!("bigiris: {message}");
+        notify_failure(&message);
+        ExitCode::FAILURE
+    })
 }
 
 fn run_command(cli: Cli) -> color_eyre::Result<ExitCode> {
@@ -912,11 +925,15 @@ fn run_command(cli: Cli) -> color_eyre::Result<ExitCode> {
 static NOTIFY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Show a failure on the desktop when the run came from a file-manager menu,
-/// where nobody reads stderr. The details stay on stderr as always.
+/// where nobody reads stderr: in the run's window when it has one, else as a
+/// notification. The details stay on stderr as always.
 fn notify_failure(message: &str) {
-    if !NOTIFY.load(std::sync::atomic::Ordering::Relaxed) {
-        return;
+    if NOTIFY.load(std::sync::atomic::Ordering::Relaxed) && !run_progress::aborted(message) {
+        send_notification(message);
     }
+}
+
+fn send_notification(message: &str) {
     let shown = codec::close_inherited_descriptors(&mut std::process::Command::new("notify-send"))
         .args(["--app-name=BigIris", "--icon=com.biglinux.Iris", "--"])
         .arg(gettext("BigIris: the operation failed"))
@@ -1086,7 +1103,7 @@ fn run_strip_metadata(policy: OverwritePolicy, files: &[PathBuf]) -> color_eyre:
     tracing::info!(?policy, count = files.len(), "strip-metadata");
     let naming = Naming::image(None, policy, OutputSuffix::None);
     run_per_file(files, "strip-metadata", naming, |f| {
-        let format = bigimage_core::sniff_format(f).ok_or_else(|| {
+        let format = bigimage_core::default_target(f).ok_or_else(|| {
             bigimage_core::BigImageError::UnsupportedFormat(codec::printable_path(f))
         })?;
         let report = bigimage_core::convert_file_report(f, None, format, &opts, policy)?;
@@ -1254,7 +1271,7 @@ fn parse_format(value: &str) -> color_eyre::Result<Format> {
 
 fn run_per_file<F>(
     files: &[PathBuf],
-    op_name: &str,
+    op_name: &'static str,
     naming: Naming,
     mut op: F,
 ) -> color_eyre::Result<ExitCode>
@@ -1269,7 +1286,12 @@ where
     // Outputs of this run, to catch per-image names that still collided.
     let mut outputs = std::collections::HashSet::new();
 
+    run_progress::begin(op_name, groups.iter().map(Vec::len).sum());
     for f in groups.iter().flatten() {
+        if codec::cancelled() {
+            break;
+        }
+        run_progress::file(f);
         let result = op(f);
         if bigimage_core::color::take_ignored_profile() {
             note_ignored_profile(f);
@@ -1281,30 +1303,28 @@ where
             {
                 failed += 1;
                 let output = codec::printable_path(&output);
-                eprintln!(
-                    "err {}: {}",
-                    codec::printable_path(f),
-                    fill(
-                        &gettext("replaced the output of another input: {path}"),
-                        &[("path", &output)]
-                    )
+                let message = fill(
+                    &gettext("replaced the output of another input: {path}"),
+                    &[("path", &output)],
                 );
+                run_progress::failed(&message);
+                eprintln!("err {}: {message}", codec::printable_path(f));
             }
             Ok(ConvertOutcome::Written { output }) => {
                 written += 1;
                 println!("ok  {} -> {}", codec::printable_path(f), codec::printable_path(&output));
+                run_progress::finished(f, &ConvertOutcome::Written { output });
             }
             Ok(skip @ (ConvertOutcome::Skipped { .. } | ConvertOutcome::Unchanged { .. })) => {
                 skipped += 1;
+                run_progress::finished(f, &skip);
                 println!("skip {} ({})", codec::printable_path(f), skip_note(&skip));
             }
             Err(error) => {
                 failed += 1;
-                eprintln!(
-                    "err {}: {}",
-                    codec::printable_path(f),
-                    error_text::core_error_text(&error)
-                );
+                let message = error_text::core_error_text(&error);
+                run_progress::failed(&message);
+                eprintln!("err {}: {message}", codec::printable_path(f));
             }
         }
     }
@@ -1371,17 +1391,23 @@ fn run_remove_bg(
     let mut fail = 0usize;
     // Loaded on first use: skipping existing outputs needs no model.
     let mut slot = None;
+    run_progress::begin("remove-bg", groups.iter().map(Vec::len).sum());
     for f in groups.iter().flatten() {
+        if codec::cancelled() {
+            break;
+        }
+        run_progress::file(f);
         let dest = output_plan::remove_bg_output(f);
         if policy == OverwritePolicy::Skip && dest.exists() {
             skipped += 1;
             println!("skip {} ({})", codec::printable_path(f), exists_note(&dest));
+            run_progress::finished(f, &ConvertOutcome::Skipped { output: dest });
             continue;
         }
         let session = match &mut slot {
             Some(session) => session,
             None => {
-                let session = bigimage_ai::background::BgSession::new(|_| Continue(()))
+                let session = bigimage_ai::background::BgSession::new(unless_cancelled)
                     .map_err(|e| color_eyre::eyre::eyre!(error_text::ai_error_text(&e)))?;
                 report_device("remove-bg", bigimage_ai::background::device());
                 slot.insert(session)
@@ -1390,6 +1416,9 @@ fn run_remove_bg(
         let result = remove_bg_one(f, dest, policy, session);
         if bigimage_core::color::take_ignored_profile() {
             note_ignored_profile(f);
+        }
+        if let Ok(outcome) = &result {
+            run_progress::finished(f, outcome);
         }
         match result {
             Ok(ConvertOutcome::Written { output }) => {
@@ -1402,6 +1431,7 @@ fn run_remove_bg(
             }
             Err(error) => {
                 fail += 1;
+                run_progress::failed(&error);
                 eprintln!("err {}: {error}", codec::printable_path(f));
             }
         }
@@ -1424,7 +1454,9 @@ fn remove_bg_one(
     bigimage_core::content::ensure_static(path).map_err(core)?;
     let img =
         bigimage_core::open_image(path).map_err(|error| error_text::image_error_text(&error))?;
-    let out_img = session.process(&img).map_err(|error| error_text::ai_error_text(&error))?;
+    let out_img = session
+        .process_with_progress(&img, unless_cancelled)
+        .map_err(|error| error_text::ai_error_text(&error))?;
     bigimage_core::save_image(out_img, dest, Format::Png, &EncodeOptions::default(), policy)
         .map_err(core)
 }
@@ -1458,6 +1490,11 @@ fn report_device(op: &str, device: Option<bigimage_ai::Device>) {
     if let Some(device) = device {
         eprintln!("{op}: {device}");
     }
+}
+
+/// Stops a model between steps once the run's window was closed.
+fn unless_cancelled(_: bigimage_ai::Stage) -> ControlFlow<()> {
+    if codec::cancelled() { ControlFlow::Break(()) } else { ControlFlow::Continue(()) }
 }
 
 /// A model error inside a core pipeline, already translated.
@@ -1514,7 +1551,7 @@ fn run_upscale(
     let naming = Naming::image(None, policy, OutputSuffix::Fixed(suffix.clone()));
     run_per_file(files, "upscale", naming, |f| {
         let outcome = bigimage_core::transform_file(f, &suffix, None, &opts, policy, |img| {
-            bigimage_ai::upscale::upscale(&img, factor, method, |_| Continue(())).map_err(ai_error)
+            bigimage_ai::upscale::upscale(&img, factor, method, unless_cancelled).map_err(ai_error)
         });
         if !reported && bigimage_ai::upscale::device().is_some() {
             reported = true;
@@ -1539,7 +1576,7 @@ fn run_denoise(policy: OverwritePolicy, files: &[PathBuf]) -> color_eyre::Result
     let naming = Naming::image(None, policy, OutputSuffix::Fixed("_denoised".into()));
     run_per_file(files, "denoise", naming, |f| {
         let outcome = bigimage_core::transform_file(f, "_denoised", None, &opts, policy, |img| {
-            bigimage_ai::denoise::denoise(&img, |_| Continue(())).map_err(ai_error)
+            bigimage_ai::denoise::denoise(&img, unless_cancelled).map_err(ai_error)
         });
         if !reported && bigimage_ai::denoise::device().is_some() {
             reported = true;
@@ -1578,7 +1615,7 @@ fn run_inpaint(
     let naming = Naming::image(None, policy, OutputSuffix::Fixed("_inpaint".into()));
     run_per_file(files, "inpaint", naming, |f| {
         let outcome = bigimage_core::transform_file(f, "_inpaint", None, &opts, policy, |img| {
-            bigimage_ai::inpaint::inpaint(&img, &mask_image, |_| Continue(())).map_err(ai_error)
+            bigimage_ai::inpaint::inpaint(&img, &mask_image, unless_cancelled).map_err(ai_error)
         });
         if !reported && bigimage_ai::inpaint::device().is_some() {
             reported = true;
@@ -1834,8 +1871,17 @@ fn run_to_pdf(
     let mut ok = 0usize;
     let mut skipped = 0usize;
     let mut fail = 0usize;
+    run_progress::begin("to-pdf", groups.iter().map(Vec::len).sum());
     for file in groups.iter().flatten() {
-        match to_pdf_one(&soffice_path, file, policy, timeout) {
+        if codec::cancelled() {
+            break;
+        }
+        run_progress::file(file);
+        let result = to_pdf_one(&soffice_path, file, policy, timeout);
+        if let Ok(outcome) = &result {
+            run_progress::finished(file, outcome);
+        }
+        match result {
             Ok(ConvertOutcome::Written { output }) => {
                 ok += 1;
                 println!(
@@ -1850,11 +1896,9 @@ fn run_to_pdf(
             }
             Err(e) => {
                 fail += 1;
-                eprintln!(
-                    "err {}: {}",
-                    codec::printable_path(file),
-                    codec::sanitize_text(&e.to_string())
-                );
+                let message = codec::sanitize_text(&e.to_string());
+                run_progress::failed(&message);
+                eprintln!("err {}: {message}", codec::printable_path(file));
             }
         }
     }

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigiris 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigiris/issues\n"
-"POT-Creation-Date: 2026-11-28 00:35-0300\n"
+"POT-Creation-Date: 2026-12-21 16:29-0300\n"
 "PO-Revision-Date: 2026-10-14 01:36-0300\n"
 "Last-Translator: BigCommunity Team\n"
 "Language-Team: BigCommunity Team\n"
@@ -48,19 +48,19 @@ msgstr "BigIris var uppfært; endurræstu það"
 msgid "not a regular file, or larger than 1 GiB"
 msgstr "inntak er ekki venjuleg skrá eða er stærra en 1 GiB"
 
-#: crates/bigiris/src/codec.rs:777
+#: crates/bigiris/src/codec.rs:776
 msgid "sandbox unavailable: install bubblewrap and util-linux; {error}"
 msgstr "sandkassi ekki tiltækur: settu upp bubblewrap og util-linux; {error}"
 
-#: crates/bigiris/src/codec.rs:789
+#: crates/bigiris/src/codec.rs:788
 msgid "BigIris was updated while it was open; restart it"
 msgstr "BigIris var uppfært meðan það var opið; endurræstu það"
 
-#: crates/bigiris/src/codec.rs:799
+#: crates/bigiris/src/codec.rs:798
 msgid "the isolated codec rejected the image{hint}: {details}"
 msgstr "einangraði kóðarinn hafnaði myndinni{hint}: {details}"
 
-#: crates/bigiris/src/codec.rs:805
+#: crates/bigiris/src/codec.rs:804
 msgid "the isolated codec rejected the image ({status}){hint}"
 msgstr "einangraði kóðarinn hafnaði myndinni ({status}){hint}"
 
@@ -123,7 +123,7 @@ msgstr "myndin er stærri en BigIris ræður við"
 msgid "unsupported image: {error}"
 msgstr "óstudd mynd: {error}"
 
-#: crates/bigiris/src/error_text.rs:97 crates/bigiris/src/gui.rs:2455
+#: crates/bigiris/src/error_text.rs:97 crates/bigiris/src/gui.rs:2536
 #: crates/bigiris/src/gui/dialogs/batch.rs:285
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:1794
 msgid "Canceled"
@@ -167,16 +167,16 @@ msgstr "ekki vigtaskrá"
 msgid "could not read the {model} weights at {path}: {error}"
 msgstr "ekki tókst að lesa vigtir {model} í {path}: {error}"
 
-#: crates/bigiris/src/gui.rs:744 crates/bigiris/src/gui.rs:752
+#: crates/bigiris/src/gui.rs:746 crates/bigiris/src/gui.rs:754
 msgid "BigIris"
 msgstr "BigIris"
 
-#: crates/bigiris/src/gui.rs:799 crates/bigiris/src/gui/previews.rs:318
+#: crates/bigiris/src/gui.rs:801 crates/bigiris/src/gui/previews.rs:318
 msgid "Could not open the image"
 msgstr "Gat ekki opnað mynd"
 
-#: crates/bigiris/src/gui.rs:893 crates/bigiris/src/gui.rs:2746
-#: crates/bigiris/src/gui.rs:4065 crates/bigiris/src/gui/dialogs/animate.rs:151
+#: crates/bigiris/src/gui.rs:895 crates/bigiris/src/gui.rs:2827
+#: crates/bigiris/src/gui.rs:4142 crates/bigiris/src/gui/dialogs/animate.rs:151
 #: crates/bigiris/src/gui/dialogs/batch.rs:88
 #: crates/bigiris/src/gui/dialogs/batch.rs:213
 #: crates/bigiris/src/gui/dialogs/batch.rs:291
@@ -188,106 +188,107 @@ msgstr "Gat ekki opnað mynd"
 #: crates/bigiris/src/gui/dialogs/remove_bg.rs:208
 #: crates/bigiris/src/gui/dialogs/resize.rs:342
 #: crates/bigiris/src/gui/previews.rs:243
+#: crates/bigiris/src/gui/quick_run.rs:176
 msgid "Cancel"
 msgstr "Hætta við"
 
-#: crates/bigiris/src/gui.rs:905
+#: crates/bigiris/src/gui.rs:907
 msgid "Recomputing the edit…"
 msgstr "Endurreiknar breytinguna…"
 
-#: crates/bigiris/src/gui.rs:1053 crates/bigiris/src/gui.rs:3814
+#: crates/bigiris/src/gui.rs:1057 crates/bigiris/src/gui.rs:3891
 #: crates/bigiris/src/gui/viewer/crop.rs:640
 msgid "Wait for saving to finish"
 msgstr "Bíddu eftir að vistun ljúki"
 
-#: crates/bigiris/src/gui.rs:1067 crates/bigiris/src/gui.rs:2745
+#: crates/bigiris/src/gui.rs:1071 crates/bigiris/src/gui.rs:2826
 msgid "Save changes?"
 msgstr "Vista breytingar?"
 
-#: crates/bigiris/src/gui.rs:1068
+#: crates/bigiris/src/gui.rs:1072
 msgid "The image has unsaved changes."
 msgstr "Myndin hefur óvistaðar breytingar."
 
-#: crates/bigiris/src/gui.rs:1070
+#: crates/bigiris/src/gui.rs:1074
 msgid "Continue editing"
 msgstr "Halda áfram að breyta"
 
-#: crates/bigiris/src/gui.rs:1071
+#: crates/bigiris/src/gui.rs:1075
 msgid "Discard"
 msgstr "Henda"
 
-#: crates/bigiris/src/gui.rs:1072 crates/bigiris/src/gui.rs:2747
+#: crates/bigiris/src/gui.rs:1076 crates/bigiris/src/gui.rs:2828
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:431
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:433
 msgid "Save"
 msgstr "Vista"
 
-#: crates/bigiris/src/gui.rs:1152
+#: crates/bigiris/src/gui.rs:1156
 msgid "Previous image"
 msgstr "Fyrri mynd"
 
-#: crates/bigiris/src/gui.rs:1153
+#: crates/bigiris/src/gui.rs:1157
 msgid "Next image"
 msgstr "Næsta mynd"
 
-#: crates/bigiris/src/gui.rs:1169
+#: crates/bigiris/src/gui.rs:1173
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:303
 msgid "Edit"
 msgstr "Breyta"
 
-#: crates/bigiris/src/gui.rs:1172
+#: crates/bigiris/src/gui.rs:1176
 msgid "Edit (E)"
 msgstr "Breyta (E)"
 
-#: crates/bigiris/src/gui.rs:1179
+#: crates/bigiris/src/gui.rs:1183
 msgid "Image properties (Ctrl+I)"
 msgstr "Eiginleikar myndar (Ctrl+I)"
 
-#: crates/bigiris/src/gui.rs:1185
+#: crates/bigiris/src/gui.rs:1189
 msgid "Fullscreen (F11)"
 msgstr "Fylla skjáinn (F11)"
 
-#: crates/bigiris/src/gui.rs:1194
+#: crates/bigiris/src/gui.rs:1198
 msgid "Zoom out"
 msgstr "Renna frá"
 
-#: crates/bigiris/src/gui.rs:1198 crates/bigiris/src/gui.rs:4161
+#: crates/bigiris/src/gui.rs:1202 crates/bigiris/src/gui.rs:4238
 msgid "Fit to window"
 msgstr "Passa í glugga"
 
-#: crates/bigiris/src/gui.rs:1199 crates/bigiris/src/gui.rs:4162
+#: crates/bigiris/src/gui.rs:1203 crates/bigiris/src/gui.rs:4239
 msgid "Actual size (100%)"
 msgstr "Raunveruleg stærð (100%)"
 
-#: crates/bigiris/src/gui.rs:1208 crates/bigiris/src/gui.rs:4158
+#: crates/bigiris/src/gui.rs:1212 crates/bigiris/src/gui.rs:4235
 msgid "Zoom"
 msgstr "Aðdráttur"
 
-#: crates/bigiris/src/gui.rs:1212
+#: crates/bigiris/src/gui.rs:1217
 msgid "Zoom in"
 msgstr "Renna að"
 
-#: crates/bigiris/src/gui.rs:2295
+#: crates/bigiris/src/gui.rs:2376
 msgid "Slideshow: paused"
 msgstr "Skyggnusýning: í bið"
 
-#: crates/bigiris/src/gui.rs:2322
+#: crates/bigiris/src/gui.rs:2403
 msgid "Slideshow: every {interval} s"
 msgstr "Skyggnusýning: á {interval} s fresti"
 
-#: crates/bigiris/src/gui.rs:2340
+#: crates/bigiris/src/gui.rs:2421
 msgid "Histogram on"
 msgstr "Stuðlarit virkt"
 
-#: crates/bigiris/src/gui.rs:2342
+#: crates/bigiris/src/gui.rs:2423
 msgid "Histogram off"
 msgstr "Stuðlarit óvirkt"
 
-#: crates/bigiris/src/gui.rs:2564
+#: crates/bigiris/src/gui.rs:2645
 msgid "{model} is not installed."
 msgstr "{model} er ekki uppsett."
 
-#: crates/bigiris/src/gui.rs:2733
+#: crates/bigiris/src/gui.rs:2814
 msgid ""
 "The file will be overwritten. JPEG is re-encoded every time it is saved; "
 "this may reduce quality."
@@ -295,11 +296,11 @@ msgstr ""
 "Skráin verður yfirskrifuð. JPEG er endurkóðað í hvert skipti sem það er "
 "vistað; það getur dregið úr gæðum."
 
-#: crates/bigiris/src/gui.rs:2737
+#: crates/bigiris/src/gui.rs:2818
 msgid "The file will be overwritten."
 msgstr "Skráin verður yfirskrifuð."
 
-#: crates/bigiris/src/gui.rs:2743
+#: crates/bigiris/src/gui.rs:2824
 msgid ""
 "This format does not keep all of the photo's metadata (date, camera, color "
 "profile); anything it does not support will be removed or converted."
@@ -307,11 +308,11 @@ msgstr ""
 "Þetta snið varðveitir ekki öll lýsigögn myndarinnar (dagsetningu, myndavél, "
 "litasnið); það sem það styður ekki verður fjarlægt eða umbreytt."
 
-#: crates/bigiris/src/gui.rs:2834
+#: crates/bigiris/src/gui.rs:2915
 msgid "Saved"
 msgstr "Vistað"
 
-#: crates/bigiris/src/gui.rs:2915
+#: crates/bigiris/src/gui.rs:2996
 msgid ""
 "This file is animated, has multiple pages or could not be checked. Rotating "
 "or flipping and saving would discard the other frames, so it was not changed."
@@ -320,7 +321,7 @@ msgstr ""
 "Að snúa eða spegla og vista myndi henda hinum römmunum, svo henni var ekki "
 "breytt."
 
-#: crates/bigiris/src/gui.rs:2918
+#: crates/bigiris/src/gui.rs:2999
 msgid ""
 "BigIris cannot write this format. The changes cannot be saved to the file "
 "itself."
@@ -328,142 +329,142 @@ msgstr ""
 "BigIris getur ekki skrifað þetta snið. Ekki er hægt að vista breytingarnar í "
 "skrána sjálfa."
 
-#: crates/bigiris/src/gui.rs:2920
+#: crates/bigiris/src/gui.rs:3001
 msgid "No permission to modify this file or its folder."
 msgstr "Engin heimild til að breyta þessari skrá eða möppu hennar."
 
-#: crates/bigiris/src/gui.rs:2922
+#: crates/bigiris/src/gui.rs:3003
 msgid "The file was not changed. Details: {detail}"
 msgstr "Skránni var ekki breytt. Nánar: {detail}"
 
-#: crates/bigiris/src/gui.rs:2933
+#: crates/bigiris/src/gui.rs:3014
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:1923
 msgid "Could not save"
 msgstr "Ekki tókst að vista"
 
-#: crates/bigiris/src/gui.rs:2936
+#: crates/bigiris/src/gui.rs:3017
 msgid "Keep changes"
 msgstr "Halda breytingum"
 
-#: crates/bigiris/src/gui.rs:2937
+#: crates/bigiris/src/gui.rs:3018
 msgid "Discard changes"
 msgstr "Henda breytingum"
 
-#: crates/bigiris/src/gui.rs:3026
+#: crates/bigiris/src/gui.rs:3107
 msgid "the format does not store EXIF"
 msgstr "sniðið geymir ekki EXIF"
 
-#: crates/bigiris/src/gui.rs:3027
+#: crates/bigiris/src/gui.rs:3108
 msgid "EXIF too large for this format"
 msgstr "EXIF er of stórt fyrir þetta snið"
 
-#: crates/bigiris/src/gui.rs:3028
+#: crates/bigiris/src/gui.rs:3109
 msgid "invalid EXIF"
 msgstr "ógilt EXIF"
 
-#: crates/bigiris/src/gui.rs:3030
+#: crates/bigiris/src/gui.rs:3111
 msgid "color profile converted to sRGB"
 msgstr "litasniði umbreytt í sRGB"
 
-#: crates/bigiris/src/gui.rs:3032
+#: crates/bigiris/src/gui.rs:3113
 msgid "invalid color profile ignored"
 msgstr "ógilt litasnið hunsað"
 
-#: crates/bigiris/src/gui.rs:3033
+#: crates/bigiris/src/gui.rs:3114
 msgid "unsupported metadata"
 msgstr "óstudd lýsigögn"
 
-#: crates/bigiris/src/gui.rs:3043
+#: crates/bigiris/src/gui.rs:3124
 msgid "Saved. Some metadata could not be kept: {list}"
 msgstr "Vistað. Ekki tókst að halda sumum lýsigögnum: {list}"
 
-#: crates/bigiris/src/gui.rs:3146
+#: crates/bigiris/src/gui.rs:3227
 msgid "This image's color profile is corrupted; colors may be inaccurate"
 msgstr "Litasnið þessarar myndar er skemmt; litirnir gætu verið ónákvæmir"
 
-#: crates/bigiris/src/gui.rs:3342
+#: crates/bigiris/src/gui.rs:3423
 msgid "Save or undo changes before navigating"
 msgstr "Vistaðu eða afturkallaðu breytingarnar áður en þú flettir"
 
-#: crates/bigiris/src/gui.rs:3433 crates/bigiris/src/gui.rs:4333
-#: crates/bigiris/src/gui.rs:5427 crates/bigiris/src/gui.rs:5561
+#: crates/bigiris/src/gui.rs:3514 crates/bigiris/src/gui.rs:4410
+#: crates/bigiris/src/gui.rs:5506 crates/bigiris/src/gui.rs:5640
 msgid "Open images…"
 msgstr "Opna myndir…"
 
-#: crates/bigiris/src/gui.rs:3434 crates/bigiris/src/gui.rs:4202
+#: crates/bigiris/src/gui.rs:3515 crates/bigiris/src/gui.rs:4279
 msgid "Paste image files"
 msgstr "Líma myndskrár"
 
-#: crates/bigiris/src/gui.rs:3436 crates/bigiris/src/gui.rs:4201
+#: crates/bigiris/src/gui.rs:3517 crates/bigiris/src/gui.rs:4278
 msgid "Copy image"
 msgstr "Afrita mynd"
 
-#: crates/bigiris/src/gui.rs:3437
+#: crates/bigiris/src/gui.rs:3518
 msgid "Print…"
 msgstr "Prenta…"
 
-#: crates/bigiris/src/gui.rs:3439 crates/bigiris/src/gui.rs:4345
-#: crates/bigiris/src/gui.rs:5427
+#: crates/bigiris/src/gui.rs:3520 crates/bigiris/src/gui.rs:4422
+#: crates/bigiris/src/gui.rs:5506
 msgid "Process a folder…"
 msgstr "Vinna úr möppu…"
 
-#: crates/bigiris/src/gui.rs:3445
+#: crates/bigiris/src/gui.rs:3526
 msgid "Edit image"
 msgstr "Breyta mynd"
 
-#: crates/bigiris/src/gui.rs:3446 crates/bigiris/src/gui.rs:4180
+#: crates/bigiris/src/gui.rs:3527 crates/bigiris/src/gui.rs:4257
 msgid "Undo"
 msgstr "Afturkalla"
 
-#: crates/bigiris/src/gui.rs:3447 crates/bigiris/src/gui.rs:4181
+#: crates/bigiris/src/gui.rs:3528 crates/bigiris/src/gui.rs:4258
 msgid "Redo"
 msgstr "Endurtaka"
 
-#: crates/bigiris/src/gui.rs:3450 crates/bigiris/src/gui.rs:4192
+#: crates/bigiris/src/gui.rs:3531 crates/bigiris/src/gui.rs:4269
 msgid "Save changes"
 msgstr "Vista breytingar"
 
-#: crates/bigiris/src/gui.rs:3451 crates/bigiris/src/gui.rs:4205
+#: crates/bigiris/src/gui.rs:3532 crates/bigiris/src/gui.rs:4282
 msgid "Move to trash"
 msgstr "Færa í ruslið"
 
-#: crates/bigiris/src/gui.rs:3455 crates/bigiris/src/gui.rs:4248
+#: crates/bigiris/src/gui.rs:3536 crates/bigiris/src/gui.rs:4325
 msgid "Keyboard shortcuts"
 msgstr "Flýtilyklar"
 
-#: crates/bigiris/src/gui.rs:3456
+#: crates/bigiris/src/gui.rs:3537
 msgid "About BigIris"
 msgstr "Um BigIris"
 
-#: crates/bigiris/src/gui.rs:3461
+#: crates/bigiris/src/gui.rs:3542
 msgid "Main menu"
 msgstr "Aðalvalmynd"
 
-#: crates/bigiris/src/gui.rs:3816
+#: crates/bigiris/src/gui.rs:3893
 msgid "Save or undo your changes before using this tool"
 msgstr "Vistaðu eða afturkallaðu breytingarnar áður en þú notar þetta verkfæri"
 
-#: crates/bigiris/src/gui.rs:3829 crates/bigiris/src/gui.rs:4200
+#: crates/bigiris/src/gui.rs:3906 crates/bigiris/src/gui.rs:4277
 msgid "Open images"
 msgstr "Opna myndir"
 
-#: crates/bigiris/src/gui.rs:3863 crates/bigiris/src/gui/viewer/crop.rs:644
+#: crates/bigiris/src/gui.rs:3940 crates/bigiris/src/gui/viewer/crop.rs:644
 msgid "Wait for the image to finish loading"
 msgstr "Bíddu þar til myndin hefur hlaðist inn"
 
-#: crates/bigiris/src/gui.rs:3886 crates/bigiris/src/gui.rs:3928
+#: crates/bigiris/src/gui.rs:3963 crates/bigiris/src/gui.rs:4005
 msgid "Could not prepare the page"
 msgstr "Ekki tókst að undirbúa síðuna"
 
-#: crates/bigiris/src/gui.rs:3908
+#: crates/bigiris/src/gui.rs:3985
 msgid "Print preparation failed"
 msgstr "Undirbúningur prentunar mistókst"
 
-#: crates/bigiris/src/gui.rs:3968
+#: crates/bigiris/src/gui.rs:4045
 msgid "Could not print"
 msgstr "Ekki tókst að prenta"
 
-#: crates/bigiris/src/gui.rs:3969 crates/bigiris/src/gui.rs:4091
+#: crates/bigiris/src/gui.rs:4046 crates/bigiris/src/gui.rs:4168
 #: crates/bigiris/src/gui/dialogs/batch.rs:274
 #: crates/bigiris/src/gui/dialogs/batch.rs:291
 #: crates/bigiris/src/gui/dialogs/batch.rs:565
@@ -474,153 +475,154 @@ msgstr "Ekki tókst að prenta"
 #: crates/bigiris/src/gui/dialogs/remove_bg.rs:373
 #: crates/bigiris/src/gui/previews.rs:307
 #: crates/bigiris/src/gui/previews.rs:365
+#: crates/bigiris/src/gui/quick_run.rs:255
 #: crates/bigiris/src/gui/transfers.rs:91
 msgid "Close"
 msgstr "Loka"
 
-#: crates/bigiris/src/gui.rs:4059
+#: crates/bigiris/src/gui.rs:4136
 msgid "Move to trash?"
 msgstr "Færa í ruslið?"
 
-#: crates/bigiris/src/gui.rs:4062
+#: crates/bigiris/src/gui.rs:4139
 msgid "The file will be moved to the trash. You can restore it later."
 msgstr "Skráin verður færð í ruslið. Þú getur endurheimt hana síðar."
 
-#: crates/bigiris/src/gui.rs:4066
+#: crates/bigiris/src/gui.rs:4143
 msgid "Move"
 msgstr "Færa"
 
-#: crates/bigiris/src/gui.rs:4088
+#: crates/bigiris/src/gui.rs:4165
 msgid "Could not move to trash"
 msgstr "Ekki tókst að færa í ruslið"
 
-#: crates/bigiris/src/gui.rs:4150
+#: crates/bigiris/src/gui.rs:4227
 msgid "Navigation"
 msgstr "Flakk"
 
-#: crates/bigiris/src/gui.rs:4152
+#: crates/bigiris/src/gui.rs:4229
 msgid "Previous / next"
 msgstr "Fyrri / næsta"
 
-#: crates/bigiris/src/gui.rs:4153
+#: crates/bigiris/src/gui.rs:4230
 msgid "First / last"
 msgstr "Fyrsta / síðasta"
 
-#: crates/bigiris/src/gui.rs:4154
+#: crates/bigiris/src/gui.rs:4231
 msgid "Slideshow (auto-advance)"
 msgstr "Skyggnusýning (sjálfvirk fletting)"
 
-#: crates/bigiris/src/gui.rs:4160
+#: crates/bigiris/src/gui.rs:4237
 msgid "Zoom in / out"
 msgstr "Renna að / frá"
 
-#: crates/bigiris/src/gui.rs:4163
+#: crates/bigiris/src/gui.rs:4240
 msgid "Continuous zoom"
 msgstr "Samfelldur aðdráttur"
 
-#: crates/bigiris/src/gui.rs:4167
+#: crates/bigiris/src/gui.rs:4244
 msgid "Window"
 msgstr "Gluggi"
 
-#: crates/bigiris/src/gui.rs:4169
+#: crates/bigiris/src/gui.rs:4246
 msgid "Fullscreen"
 msgstr "Fylla skjáinn"
 
-#: crates/bigiris/src/gui.rs:4170
+#: crates/bigiris/src/gui.rs:4247
 msgid "Theater mode"
 msgstr "Leikhúshamur"
 
-#: crates/bigiris/src/gui.rs:4171
+#: crates/bigiris/src/gui.rs:4248
 msgid "Thumbnail strip"
 msgstr "Smámyndaræma"
 
-#: crates/bigiris/src/gui.rs:4172
+#: crates/bigiris/src/gui.rs:4249
 msgid "RGB histogram"
 msgstr "RGB-stuðlarit"
 
-#: crates/bigiris/src/gui.rs:4173
+#: crates/bigiris/src/gui.rs:4250
 msgid "Keep controls visible"
 msgstr "Halda stýringum sýnilegum"
 
-#: crates/bigiris/src/gui.rs:4174
+#: crates/bigiris/src/gui.rs:4251
 msgid "Leave fullscreen or close"
 msgstr "Hætta í fullum skjá eða loka"
 
-#: crates/bigiris/src/gui.rs:4178
+#: crates/bigiris/src/gui.rs:4255
 msgid "Editing"
 msgstr "Breyting"
 
-#: crates/bigiris/src/gui.rs:4182
+#: crates/bigiris/src/gui.rs:4259
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:323
 msgid "Rotate right"
 msgstr "Snúa til hægri"
 
-#: crates/bigiris/src/gui.rs:4183
+#: crates/bigiris/src/gui.rs:4260
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:322
 msgid "Rotate left"
 msgstr "Snúa til vinstri"
 
-#: crates/bigiris/src/gui.rs:4184
+#: crates/bigiris/src/gui.rs:4261
 msgid "Crop…"
 msgstr "Skera…"
 
-#: crates/bigiris/src/gui.rs:4185
+#: crates/bigiris/src/gui.rs:4262
 msgid "Crop: move the selection"
 msgstr "Skera: færa valið"
 
-#: crates/bigiris/src/gui.rs:4188
+#: crates/bigiris/src/gui.rs:4265
 msgid "Crop: resize the selection"
 msgstr "Skera: breyta stærð valsins"
 
-#: crates/bigiris/src/gui.rs:4190
+#: crates/bigiris/src/gui.rs:4267
 msgid "Remove background (AI)…"
 msgstr "Fjarlægja bakgrunn (gervigreind)…"
 
-#: crates/bigiris/src/gui.rs:4191
+#: crates/bigiris/src/gui.rs:4268
 #: crates/bigimage-integrations/src/action.rs:515
 msgid "Upscale…"
 msgstr "Auka upplausn…"
 
-#: crates/bigiris/src/gui.rs:4193
+#: crates/bigiris/src/gui.rs:4270
 msgid "Editing panel"
 msgstr "Breytingaspjald"
 
-#: crates/bigiris/src/gui.rs:4194
+#: crates/bigiris/src/gui.rs:4271
 msgid "View original (hold)"
 msgstr "Skoða upprunalegt (haltu inni)"
 
-#: crates/bigiris/src/gui.rs:4198
+#: crates/bigiris/src/gui.rs:4275
 #: crates/bigiris/src/gui/dialogs/properties.rs:115
 msgid "File"
 msgstr "Skrá"
 
-#: crates/bigiris/src/gui.rs:4203
+#: crates/bigiris/src/gui.rs:4280
 msgid "Print"
 msgstr "Prenta"
 
-#: crates/bigiris/src/gui.rs:4204
+#: crates/bigiris/src/gui.rs:4281
 #: crates/bigiris/src/gui/dialogs/properties.rs:34
 #: crates/bigiris/src/gui/dialogs/properties.rs:79
 msgid "Properties"
 msgstr "Eiginleikar"
 
-#: crates/bigiris/src/gui.rs:4209
+#: crates/bigiris/src/gui.rs:4286
 msgid "Help"
 msgstr "Hjálp"
 
-#: crates/bigiris/src/gui.rs:4210
+#: crates/bigiris/src/gui.rs:4287
 msgid "This dialog"
 msgstr "Þessi gluggi"
 
-#: crates/bigiris/src/gui.rs:4210
+#: crates/bigiris/src/gui.rs:4287
 msgid "About"
 msgstr "Um"
 
-#: crates/bigiris/src/gui.rs:4220
+#: crates/bigiris/src/gui.rs:4297
 msgid "Mouse wheel"
 msgstr "Músarhjól"
 
-#: crates/bigiris/src/gui.rs:4287
+#: crates/bigiris/src/gui.rs:4364
 msgid ""
 "Image viewer and converter for Linux. Fast, keyboard accessible and "
 "integrated with your file manager."
@@ -628,28 +630,28 @@ msgstr ""
 "Myndaskoðari og umbreytir fyrir Linux. Hraðvirkur, nothæfur með lyklaborði "
 "og samþættur skráastjóranum þínum."
 
-#: crates/bigiris/src/gui.rs:4320
+#: crates/bigiris/src/gui.rs:4397
 msgid "Open your images"
 msgstr "Opnaðu myndirnar þínar"
 
-#: crates/bigiris/src/gui.rs:4324
+#: crates/bigiris/src/gui.rs:4401
 msgid "Drop images here or paste files with Ctrl+V."
 msgstr "Dragðu myndir hingað eða límdu skrár með Ctrl+V."
 
-#: crates/bigiris/src/gui.rs:4367
+#: crates/bigiris/src/gui.rs:4444
 msgid "Select a folder with images"
 msgstr "Velja möppu með myndum"
 
-#: crates/bigiris/src/gui.rs:4387
+#: crates/bigiris/src/gui.rs:4464
 #: crates/bigiris/src/gui/dialogs/remove_bg.rs:102
 msgid "Images"
 msgstr "Myndir"
 
-#: crates/bigiris/src/gui.rs:4409
+#: crates/bigiris/src/gui.rs:4486
 msgid "Select images"
 msgstr "Velja myndir"
 
-#: crates/bigiris/src/gui.rs:4431
+#: crates/bigiris/src/gui.rs:4508
 msgid "{current} of {total}"
 msgstr "{current} af {total}"
 
@@ -693,10 +695,11 @@ msgstr "Þegar í þessari stærð eða hlutföllum, látnar óbreyttar: {count}
 #: crates/bigiris/src/gui/dialogs/animate.rs:281
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:1734
 #: crates/bigiris/src/gui/dialogs/remove_bg.rs:325
+#: crates/bigiris/src/gui/quick_run.rs:126
 msgid "Processing ended unexpectedly. Please try again."
 msgstr "Vinnslan stöðvaðist óvænt. Reyndu aftur."
 
-#: crates/bigiris/src/gui/batch_runner.rs:344 crates/bigiris/src/main.rs:1804
+#: crates/bigiris/src/gui/batch_runner.rs:344 crates/bigiris/src/main.rs:1841
 msgid "a worker ended unexpectedly"
 msgstr "worker stöðvaðist óvænt"
 
@@ -704,7 +707,7 @@ msgstr "worker stöðvaðist óvænt"
 msgid "unexpected worker failure"
 msgstr "óvænt villa í worker"
 
-#: crates/bigiris/src/gui/batch_runner.rs:451 crates/bigiris/src/main.rs:1288
+#: crates/bigiris/src/gui/batch_runner.rs:451 crates/bigiris/src/main.rs:1307
 msgid "replaced the output of another input: {path}"
 msgstr "skipti út úttaki annars inntaks: {path}"
 
@@ -788,6 +791,7 @@ msgid "Every value is neutral: nothing would change."
 msgstr "Öll gildi eru hlutlaus: ekkert myndi breytast."
 
 #: crates/bigiris/src/gui/dialogs/adjust.rs:145
+#: crates/bigiris/src/gui/quick_run.rs:105
 msgid "Adjusting…"
 msgstr "Stilli…"
 
@@ -851,7 +855,7 @@ msgstr "Hraði kóðara"
 msgid "higher = faster, slightly lower palette quality · default 10"
 msgstr "hærri = hraðari, örlítið lægri litatöflugæði · sjálfgefið 10"
 
-#: crates/bigiris/src/gui/dialogs/animate.rs:78 crates/bigiris/src/main.rs:686
+#: crates/bigiris/src/gui/dialogs/animate.rs:78 crates/bigiris/src/main.rs:687
 msgid "Output file (.gif)"
 msgstr "Úttaksskrá (.gif)"
 
@@ -956,11 +960,14 @@ msgstr "Ræsi…"
 
 #: crates/bigiris/src/gui/dialogs/batch.rs:216
 #: crates/bigiris/src/gui/dialogs/batch.rs:545
+#: crates/bigiris/src/gui/quick_run.rs:109
+#: crates/bigiris/src/gui/quick_run.rs:151
 msgid "Processing…"
 msgstr "Vinn úr…"
 
 #: crates/bigiris/src/gui/dialogs/batch.rs:287
 #: crates/bigiris/src/gui/dialogs/remove_bg.rs:344
+#: crates/bigiris/src/gui/quick_run.rs:240
 msgid "Done"
 msgstr "Lokið"
 
@@ -1044,6 +1051,7 @@ msgstr ""
 "endurkóðun."
 
 #: crates/bigiris/src/gui/dialogs/convert.rs:135
+#: crates/bigiris/src/gui/quick_run.rs:99
 msgid "Converting…"
 msgstr "Umbreyti…"
 
@@ -1106,6 +1114,7 @@ msgid "Centered 50%"
 msgstr "Miðja 50%"
 
 #: crates/bigiris/src/gui/dialogs/crop.rs:459
+#: crates/bigiris/src/gui/quick_run.rs:103
 msgid "Cropping…"
 msgstr "Sker…"
 
@@ -1309,15 +1318,18 @@ msgid "Loading the model…"
 msgstr "Hleð líkaninu…"
 
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:1770
+#: crates/bigiris/src/gui/quick_run.rs:108
 msgid "Removing background…"
 msgstr "Fjarlægi bakgrunn…"
 
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:1771
+#: crates/bigiris/src/gui/quick_run.rs:107
 msgid "Removing noise…"
 msgstr "Fjarlægi suð…"
 
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:1772
 #: crates/bigiris/src/gui/dialogs/upscale.rs:204
+#: crates/bigiris/src/gui/quick_run.rs:106
 msgid "Upscaling…"
 msgstr "Eyk upplausn…"
 
@@ -1454,15 +1466,16 @@ msgstr "Þetta snið getur ekki geymt gegnsæi: jaðrarnir verða hvítir."
 msgid "Extend"
 msgstr "Stækka"
 
-#: crates/bigiris/src/gui/dialogs/extent.rs:239
+#: crates/bigiris/src/gui/dialogs/extent.rs:240
 msgid "—"
 msgstr "—"
 
-#: crates/bigiris/src/gui/dialogs/extent.rs:321
+#: crates/bigiris/src/gui/dialogs/extent.rs:322
+#: crates/bigiris/src/gui/quick_run.rs:104
 msgid "Extending…"
 msgstr "Stækkun í gangi…"
 
-#: crates/bigiris/src/gui/dialogs/extent.rs:341
+#: crates/bigiris/src/gui/dialogs/extent.rs:342
 msgid "Extending"
 msgstr "Stækkun í gangi"
 
@@ -1489,6 +1502,7 @@ msgid "Axis"
 msgstr "Ás"
 
 #: crates/bigiris/src/gui/dialogs/flip.rs:61
+#: crates/bigiris/src/gui/quick_run.rs:102
 msgid "Flipping…"
 msgstr "Speglun í gangi…"
 
@@ -1996,6 +2010,7 @@ msgid "Options"
 msgstr "Valkostir"
 
 #: crates/bigiris/src/gui/dialogs/resize.rs:236
+#: crates/bigiris/src/gui/quick_run.rs:100
 msgid "Resizing…"
 msgstr "Breyti stærð…"
 
@@ -2031,6 +2046,7 @@ msgid "Rotation"
 msgstr "Snúningur"
 
 #: crates/bigiris/src/gui/dialogs/rotate.rs:68
+#: crates/bigiris/src/gui/quick_run.rs:101
 msgid "Rotating…"
 msgstr "Sný…"
 
@@ -2086,6 +2102,18 @@ msgstr "Undirbý forskoðun…"
 msgid "Preparation was interrupted"
 msgstr "Undirbúningur var rofinn"
 
+#: crates/bigiris/src/gui/quick_run.rs:227
+msgid "about {time} left"
+msgstr "um {time} eftir"
+
+#: crates/bigiris/src/gui/quick_run.rs:241 crates/bigiris/src/main.rs:939
+msgid "BigIris: the operation failed"
+msgstr "BigIris: aðgerðin mistókst"
+
+#: crates/bigiris/src/gui/quick_run.rs:242
+msgid "Some files were not processed"
+msgstr "Sumar skrár voru ekki unnar"
+
 #: crates/bigiris/src/gui/transfers.rs:82
 msgid "The selection is too large. Open fewer files at a time."
 msgstr "Valið er of stórt. Opnaðu færri skrár í einu."
@@ -2110,11 +2138,11 @@ msgstr "Afritaðu myndskrár í skráastjóranum þínum og reyndu aftur."
 msgid "Could not open the files"
 msgstr "Ekki tókst að opna skrárnar"
 
-#: crates/bigiris/src/main.rs:53
+#: crates/bigiris/src/main.rs:54
 msgid "Fast image viewer and converter for Linux"
 msgstr "Hraðvirkur myndaskoðari og umbreytir fyrir Linux"
 
-#: crates/bigiris/src/main.rs:55
+#: crates/bigiris/src/main.rs:56
 msgid ""
 "Exit codes:\n"
 "  0  success (includes files skipped because they already exist)\n"
@@ -2127,15 +2155,15 @@ msgstr ""
 "  1  ógild notkun eða alvarleg villa fyrir vinnslu (ekkert var skrifað)\n"
 "  2  tókst að hluta: ekki var hægt að vinna eina eða fleiri skrár"
 
-#: crates/bigiris/src/main.rs:61
+#: crates/bigiris/src/main.rs:62
 msgid "Open only one specific modal dialog (used by service menus)"
 msgstr "Opna aðeins tiltekinn kvaðglugga (notað af þjónustuvalmyndum)"
 
-#: crates/bigiris/src/main.rs:65
+#: crates/bigiris/src/main.rs:66
 msgid "Run a smoke test and exit (used in CI and after installation)"
 msgstr "Keyra reykpróf og hætta (notað í CI og eftir uppsetningu)"
 
-#: crates/bigiris/src/main.rs:71
+#: crates/bigiris/src/main.rs:72
 msgid ""
 "Report failures in a desktop notification (used by context menus, which do "
 "not show the terminal)"
@@ -2143,23 +2171,23 @@ msgstr ""
 "Tilkynna villur í skjáborðstilkynningu (notað af samhengisvalmyndum, sem "
 "sýna ekki útstöðina)"
 
-#: crates/bigiris/src/main.rs:77
+#: crates/bigiris/src/main.rs:78
 msgid "Files to open in the viewer (when there is no subcommand)"
 msgstr "Skrár til að opna í myndaskoðaranum (þegar engin undirskipun er gefin)"
 
-#: crates/bigiris/src/main.rs:107
+#: crates/bigiris/src/main.rs:108
 msgid "Does not overwrite the existing file (default)"
 msgstr "Skrifar ekki yfir fyrirliggjandi skrá (sjálfgefið)"
 
-#: crates/bigiris/src/main.rs:109
+#: crates/bigiris/src/main.rs:110
 msgid "Overwrites the existing file"
 msgstr "Skrifar yfir fyrirliggjandi skrá"
 
-#: crates/bigiris/src/main.rs:111
+#: crates/bigiris/src/main.rs:112
 msgid "Generates an incremented name (foo_1.png, foo_2.png, ...)"
 msgstr "Býr til tölusett heiti (foo_1.png, foo_2.png, ...)"
 
-#: crates/bigiris/src/main.rs:154
+#: crates/bigiris/src/main.rs:155
 msgid ""
 "Maximum edge length in pixels (keeps the aspect ratio; no-op if the image is "
 "already smaller)"
@@ -2167,83 +2195,83 @@ msgstr ""
 "Hámarkslengd brúnar í dílum (heldur hlutföllum; gerir ekkert ef myndin er "
 "þegar minni)"
 
-#: crates/bigiris/src/main.rs:160
+#: crates/bigiris/src/main.rs:161
 msgid "Percentage scale (e.g. 50 for half; 200 for double)"
 msgstr "Kvörðun í prósentum (t.d. 50 fyrir helming; 200 fyrir tvöföldun)"
 
-#: crates/bigiris/src/main.rs:163
+#: crates/bigiris/src/main.rs:164
 msgid "Exact WxH size (ignores the aspect ratio)"
 msgstr "Nákvæm stærð WxH (hunsar hlutföll)"
 
-#: crates/bigiris/src/main.rs:168
+#: crates/bigiris/src/main.rs:169
 msgid "Fits inside the WxH box, keeping the aspect ratio"
 msgstr "Passar innan reitsins WxH og heldur hlutföllum"
 
-#: crates/bigiris/src/main.rs:198
+#: crates/bigiris/src/main.rs:199
 msgid "expected the WxH format (e.g. 1920x1080), got: {value}"
 msgstr "bjóst við sniðinu WxH (t.d. 1920x1080), fékk: {value}"
 
-#: crates/bigiris/src/main.rs:203 crates/bigiris/src/main.rs:272
+#: crates/bigiris/src/main.rs:204 crates/bigiris/src/main.rs:273
 msgid "invalid width: {error}"
 msgstr "ógild breidd: {error}"
 
-#: crates/bigiris/src/main.rs:205 crates/bigiris/src/main.rs:274
+#: crates/bigiris/src/main.rs:206 crates/bigiris/src/main.rs:275
 msgid "invalid height: {error}"
 msgstr "ógild hæð: {error}"
 
-#: crates/bigiris/src/main.rs:264
+#: crates/bigiris/src/main.rs:265
 msgid "expected WxH+X+Y, got: {value}"
 msgstr "bjóst við WxH+X+Y, fékk: {value}"
 
-#: crates/bigiris/src/main.rs:267
+#: crates/bigiris/src/main.rs:268
 msgid "missing the Y offset in {value}"
 msgstr "Y-hliðrun vantar í {value}"
 
-#: crates/bigiris/src/main.rs:270
+#: crates/bigiris/src/main.rs:271
 msgid "missing width/height in {value}"
 msgstr "breidd/hæð vantar í {value}"
 
-#: crates/bigiris/src/main.rs:275
+#: crates/bigiris/src/main.rs:276
 msgid "invalid X offset: {error}"
 msgstr "ógild X-hliðrun: {error}"
 
-#: crates/bigiris/src/main.rs:276
+#: crates/bigiris/src/main.rs:277
 msgid "invalid Y offset: {error}"
 msgstr "ógild Y-hliðrun: {error}"
 
-#: crates/bigiris/src/main.rs:287
+#: crates/bigiris/src/main.rs:288
 msgid "width and height must be at least 1, got: {value}"
 msgstr "breidd og hæð verða að vera að minnsta kosti 1, gefið: {value}"
 
-#: crates/bigiris/src/main.rs:296
+#: crates/bigiris/src/main.rs:297
 msgid "not a number: {error}"
 msgstr "ekki tala: {error}"
 
-#: crates/bigiris/src/main.rs:300
+#: crates/bigiris/src/main.rs:301
 msgid "{value} is outside {range}"
 msgstr "{value} er utan {range}"
 
-#: crates/bigiris/src/main.rs:333
+#: crates/bigiris/src/main.rs:334
 msgid "expected W:H (e.g. 1:1, 9:16), got: {value}"
 msgstr "bjóst við W:H (t.d. 1:1, 9:16), fékk: {value}"
 
-#: crates/bigiris/src/main.rs:336
+#: crates/bigiris/src/main.rs:337
 msgid "invalid W ratio: {error}"
 msgstr "ógilt W-hlutfall: {error}"
 
-#: crates/bigiris/src/main.rs:338
+#: crates/bigiris/src/main.rs:339
 msgid "invalid H ratio: {error}"
 msgstr "ógilt H-hlutfall: {error}"
 
-#: crates/bigiris/src/main.rs:341
+#: crates/bigiris/src/main.rs:342
 msgid "a ratio with a zero component makes no sense: {value}"
 msgstr "hlutfall með núllþætti er ekki marktækt: {value}"
 
-#: crates/bigiris/src/main.rs:384
+#: crates/bigiris/src/main.rs:385
 msgid "Exact canvas size in pixels (WxH)"
 msgstr "Nákvæm stærð strigans í dílum (WxH)"
 
-#: crates/bigiris/src/main.rs:389
+#: crates/bigiris/src/main.rs:390
 msgid ""
 "Target ratio (W:H). The canvas is extended as little as needed to fit the "
 "image in that ratio"
@@ -2251,7 +2279,7 @@ msgstr ""
 "Markhlutfall (W:H). Striginn er stækkaður eins lítið og þarf svo myndin "
 "passi í þetta hlutfall"
 
-#: crates/bigiris/src/main.rs:412
+#: crates/bigiris/src/main.rs:413
 msgid ""
 "Visual quality to aim for: maximum, balanced or smallest (also max, small). "
 "Each format looks for the smallest file that keeps this quality (SSIMULACRA2 "
@@ -2261,7 +2289,7 @@ msgstr ""
 "Hvert snið leitar að minnstu skránni sem heldur þessum gæðum (SSIMULACRA2 "
 "85 / 80 / 70)"
 
-#: crates/bigiris/src/main.rs:418
+#: crates/bigiris/src/main.rs:419
 msgid ""
 "Fixed quality 1..100 for JPEG/WebP/AVIF, without searching (ignores --"
 "target). In WebP, 100 writes losslessly"
@@ -2269,19 +2297,19 @@ msgstr ""
 "Föst gæði 1..100 fyrir JPEG/WebP/AVIF, án leitar (hunsar --target). Í WebP "
 "skrifar 100 án gæðataps"
 
-#: crates/bigiris/src/main.rs:421
+#: crates/bigiris/src/main.rs:422
 msgid "Accepted for compatibility: JPEG is always progressive"
 msgstr "Samþykkt vegna samhæfni: JPEG er alltaf stigvaxandi (progressive)"
 
-#: crates/bigiris/src/main.rs:423
+#: crates/bigiris/src/main.rs:424
 msgid "Slower compression and smaller files, with no extra loss: PNG and AVIF"
 msgstr "Hægari þjöppun sem gefur minni skrár, án viðbótartaps: PNG og AVIF"
 
-#: crates/bigiris/src/main.rs:436
+#: crates/bigiris/src/main.rs:437
 msgid "Convert files (headless)"
 msgstr "Umbreyta skrám (án myndræns viðmóts)"
 
-#: crates/bigiris/src/main.rs:440
+#: crates/bigiris/src/main.rs:441
 msgid ""
 "Target format: png, jpg, webp, avif, tiff, bmp, gif, ico, pnm/ppm/pgm/pbm, "
 "tga, qoi, hdr, exr"
@@ -2289,12 +2317,12 @@ msgstr ""
 "Áfangasnið: png, jpg, webp, avif, tiff, bmp, gif, ico, pnm/ppm/pgm/pbm, tga, "
 "qoi, hdr, exr"
 
-#: crates/bigiris/src/main.rs:449 crates/bigiris/src/main.rs:467
-#: crates/bigiris/src/main.rs:492 crates/bigiris/src/main.rs:519
+#: crates/bigiris/src/main.rs:450 crates/bigiris/src/main.rs:468
+#: crates/bigiris/src/main.rs:493 crates/bigiris/src/main.rs:520
 msgid "What to do when the output file already exists"
 msgstr "Regla þegar úttaksskráin er þegar til"
 
-#: crates/bigiris/src/main.rs:455
+#: crates/bigiris/src/main.rs:456
 msgid ""
 "Write each output over its own input; an input whose output would be another "
 "file is refused"
@@ -2302,11 +2330,11 @@ msgstr ""
 "Skrifa hvert úttak yfir sitt eigið inntak; inntaki þar sem úttakið yrði "
 "önnur skrá er hafnað"
 
-#: crates/bigiris/src/main.rs:458 crates/bigiris/src/main.rs:470
+#: crates/bigiris/src/main.rs:459 crates/bigiris/src/main.rs:471
 msgid "Input files"
 msgstr "Inntaksskrár"
 
-#: crates/bigiris/src/main.rs:461
+#: crates/bigiris/src/main.rs:462
 msgid ""
 "Remove the metadata (EXIF, IPTC, XMP, comments) of each file by re-encoding "
 "it in its own format (headless)"
@@ -2314,7 +2342,7 @@ msgstr ""
 "Fjarlægja lýsigögn (EXIF, IPTC, XMP, athugasemdir) úr hverri skrá með því að "
 "endurkóða hana á sínu eigin sniði (án viðmóts)"
 
-#: crates/bigiris/src/main.rs:473
+#: crates/bigiris/src/main.rs:474
 msgid ""
 "Resize files (headless). Exactly one mode among --max-edge / --percent / --"
 "exact / --fit is required"
@@ -2322,16 +2350,16 @@ msgstr ""
 "Breyta stærð skráa (án myndræns viðmóts). Nákvæmlega einn hamur af --max-"
 "edge / --percent / --exact / --fit er áskilinn"
 
-#: crates/bigiris/src/main.rs:481
+#: crates/bigiris/src/main.rs:482
 msgid "Interpolation kernel (default: lanczos3)"
 msgstr "Brúunarkjarni (sjálfgefið: lanczos3)"
 
-#: crates/bigiris/src/main.rs:484 crates/bigiris/src/main.rs:513
+#: crates/bigiris/src/main.rs:485 crates/bigiris/src/main.rs:514
 msgid "Target format (optional; keeps the original format if omitted)"
 msgstr ""
 "Áfangasnið (valfrjálst; upprunalega sniðinu er haldið ef því er sleppt)"
 
-#: crates/bigiris/src/main.rs:498
+#: crates/bigiris/src/main.rs:499
 msgid ""
 "Rotate files (headless). Right-angle rotations through a re-encode pipeline; "
 "`--auto` reads the EXIF Orientation tag and applies the right rotation"
@@ -2339,28 +2367,28 @@ msgstr ""
 "Snúa skrám (án myndræns viðmóts). Snúningur um rétt horn með endurkóðun; `--"
 "auto` les EXIF-merkið Orientation og beitir réttum snúningi"
 
-#: crates/bigiris/src/main.rs:504
+#: crates/bigiris/src/main.rs:505
 msgid "Rotation in degrees: 90 | 180 | 270"
 msgstr "Rétt horn: 90 | 180 | 270"
 
-#: crates/bigiris/src/main.rs:510
+#: crates/bigiris/src/main.rs:511
 msgid "Auto-orient from EXIF (Orientation tag)"
 msgstr "Sjálfvirk stefna út frá EXIF (merkið Orientation)"
 
-#: crates/bigiris/src/main.rs:525
+#: crates/bigiris/src/main.rs:526
 msgid "Mirror files horizontally or vertically (headless)"
 msgstr "Spegla skrár lárétt eða lóðrétt (án myndræns viðmóts)"
 
-#: crates/bigiris/src/main.rs:527
+#: crates/bigiris/src/main.rs:528
 msgid "Axis: horizontal | vertical"
 msgstr "Ás: horizontal | vertical"
 
-#: crates/bigiris/src/main.rs:529 crates/bigiris/src/main.rs:543
-#: crates/bigiris/src/main.rs:567 crates/bigiris/src/main.rs:607
+#: crates/bigiris/src/main.rs:530 crates/bigiris/src/main.rs:544
+#: crates/bigiris/src/main.rs:568 crates/bigiris/src/main.rs:608
 msgid "Target format (optional)"
 msgstr "Áfangasnið (valfrjálst)"
 
-#: crates/bigiris/src/main.rs:536
+#: crates/bigiris/src/main.rs:537
 msgid ""
 "Crop a rectangle from images (headless). Use --rect WxH+X+Y, ImageMagick "
 "style"
@@ -2368,11 +2396,11 @@ msgstr ""
 "Skera rétthyrning úr myndunum (án myndræns viðmóts). Notaðu --rect WxH+X+Y "
 "að hætti ImageMagick"
 
-#: crates/bigiris/src/main.rs:540
+#: crates/bigiris/src/main.rs:541
 msgid "Crop geometry in the WxH+X+Y format (e.g. 800x600+100+50)"
 msgstr "Skurðarsvæði á sniðinu WxH+X+Y (t.d. 800x600+100+50)"
 
-#: crates/bigiris/src/main.rs:550
+#: crates/bigiris/src/main.rs:551
 msgid ""
 "Extend the canvas around the image (letterbox). Exactly one mode among --"
 "size and --aspect is required. The canvas is filled with --bg and the "
@@ -2382,35 +2410,35 @@ msgstr ""
 "size og --aspect er áskilinn. Striginn er fylltur með --bg og upprunalega "
 "myndin er staðsett samkvæmt --gravity"
 
-#: crates/bigiris/src/main.rs:557
+#: crates/bigiris/src/main.rs:558
 msgid "Background color in hexadecimal (#RRGGBB or #RRGGBBAA)"
 msgstr "Bakgrunnslitur í sextándakerfi (#RRGGBB eða #RRGGBBAA)"
 
-#: crates/bigiris/src/main.rs:564
+#: crates/bigiris/src/main.rs:565
 msgid "Position of the original image on the extended canvas"
 msgstr "Staðsetning upprunalegu myndarinnar á stækkaða striganum"
 
-#: crates/bigiris/src/main.rs:574
+#: crates/bigiris/src/main.rs:575
 msgid "Adjust color/tone (brightness, contrast, saturation, gamma)"
 msgstr "Stilla lit/tón (birtustig, birtuskil, mettun, gamma)"
 
-#: crates/bigiris/src/main.rs:581
+#: crates/bigiris/src/main.rs:582
 msgid "Brightness -100..100 (0 = no change)"
 msgstr "Birtustig -100..100 (0 = engin breyting)"
 
-#: crates/bigiris/src/main.rs:589
+#: crates/bigiris/src/main.rs:590
 msgid "Contrast -100..100 (0 = no change)"
 msgstr "Birtuskil -100..100 (0 = engin breyting)"
 
-#: crates/bigiris/src/main.rs:597
+#: crates/bigiris/src/main.rs:598
 msgid "Saturation -100..100 (-100 = gray, 0 = no change)"
 msgstr "Mettun -100..100 (-100 = grátt, 0 = engin breyting)"
 
-#: crates/bigiris/src/main.rs:604
+#: crates/bigiris/src/main.rs:605
 msgid "Gamma 0.1..10.0 (< 1 brightens midtones, > 1 darkens)"
 msgstr "Gamma 0.1..10.0 (< 1 lýsir miðtóna, > 1 dekkir)"
 
-#: crates/bigiris/src/main.rs:614
+#: crates/bigiris/src/main.rs:615
 msgid ""
 "Remove the background with local AI (BiRefNet-lite, birefnet-native "
 "package). Writes `<name>_nobg.png` (PNG with alpha) next to each image"
@@ -2419,15 +2447,15 @@ msgstr ""
 "birefnet-native). Skrifar `<heiti>_nobg.png` (PNG með alfa) við hlið hverrar "
 "myndar"
 
-#: crates/bigiris/src/main.rs:620
+#: crates/bigiris/src/main.rs:621
 msgid "Segmentation model"
 msgstr "Hlutunarlíkan"
 
-#: crates/bigiris/src/main.rs:627
+#: crates/bigiris/src/main.rs:628
 msgid "What to do when `<name>_nobg.png` already exists"
 msgstr "Regla þegar `<heiti>_nobg.png` er þegar til"
 
-#: crates/bigiris/src/main.rs:633
+#: crates/bigiris/src/main.rs:634
 msgid ""
 "Increase resolution by 2, 3 or 4. With the realesrgan-native package it uses "
 "AI (Real-ESRGAN); without it, Lanczos3. Writes `<name>_<pct>pct.<ext>`"
@@ -2435,11 +2463,11 @@ msgstr ""
 "Auka upplausn 2, 3 eða 4 sinnum. Með pakkanum realesrgan-native er notuð "
 "gervigreind (Real-ESRGAN); án hans Lanczos3. Skrifar `<heiti>_<pct>pct.<ext>`"
 
-#: crates/bigiris/src/main.rs:635
+#: crates/bigiris/src/main.rs:636
 msgid "Integer factor (2, 3 or 4)"
 msgstr "Heiltölustuðull (2, 3 eða 4)"
 
-#: crates/bigiris/src/main.rs:641
+#: crates/bigiris/src/main.rs:642
 msgid ""
 "Engine: auto (Real-ESRGAN if installed, otherwise Lanczos3), realesrgan "
 "(fails if missing) or lanczos"
@@ -2447,12 +2475,12 @@ msgstr ""
 "Vél: auto (Real-ESRGAN ef uppsett, annars Lanczos3), realesrgan (mistekst ef "
 "ekki til staðar) eða lanczos"
 
-#: crates/bigiris/src/main.rs:648 crates/bigiris/src/main.rs:660
-#: crates/bigiris/src/main.rs:678 crates/bigiris/src/main.rs:711
+#: crates/bigiris/src/main.rs:649 crates/bigiris/src/main.rs:661
+#: crates/bigiris/src/main.rs:679 crates/bigiris/src/main.rs:712
 msgid "Overwrite policy for the output file"
 msgstr "Yfirskriftarregla fyrir úttaksskrána"
 
-#: crates/bigiris/src/main.rs:654
+#: crates/bigiris/src/main.rs:655
 msgid ""
 "Remove noise and compression artifacts with local AI (SCUNet, scunet-native "
 "package). Writes `<name>_denoised.<ext>`"
@@ -2460,7 +2488,7 @@ msgstr ""
 "Fjarlægja suð og þjöppunargalla með staðbundinni gervigreind (SCUNet, "
 "pakkinn scunet-native). Skrifar `<heiti>_denoised.<ext>`"
 
-#: crates/bigiris/src/main.rs:666
+#: crates/bigiris/src/main.rs:667
 msgid ""
 "Erase objects: fills the area marked in the mask with local AI (LaMa, lama-"
 "native package). Writes `<name>_inpaint.<ext>`"
@@ -2468,7 +2496,7 @@ msgstr ""
 "Eyða hlutum: fyllir svæðið sem er merkt í maskanum með staðbundinni "
 "gervigreind (LaMa, pakkinn lama-native). Skrifar `<heiti>_inpaint.<ext>`"
 
-#: crates/bigiris/src/main.rs:671
+#: crates/bigiris/src/main.rs:672
 msgid ""
 "Mask the same size as the image: white = fill, black = keep (transparent "
 "areas are kept)"
@@ -2476,48 +2504,48 @@ msgstr ""
 "Maski af sömu stærð og myndin: hvítt = fylla, svart = halda (gegnsæjum "
 "svæðum er haldið)"
 
-#: crates/bigiris/src/main.rs:684
+#: crates/bigiris/src/main.rs:685
 msgid "Create an animated GIF from a sequence of images (headless)"
 msgstr "Búa til GIF-hreyfimynd úr myndaröð (án myndræns viðmóts)"
 
-#: crates/bigiris/src/main.rs:691
+#: crates/bigiris/src/main.rs:692
 msgid "Delay between frames in milliseconds (100 ≈ 10 fps)"
 msgstr "Töf milli ramma í millisekúndum (100 ≈ 10 fps)"
 
-#: crates/bigiris/src/main.rs:697
+#: crates/bigiris/src/main.rs:698
 msgid "Number of repetitions: 0 = infinite (default), 1+ = fixed"
 msgstr "Fjöldi endurtekninga: 0 = endalaust (sjálfgefið), 1+ = fastur fjöldi"
 
-#: crates/bigiris/src/main.rs:704
+#: crates/bigiris/src/main.rs:705
 msgid "Encoder speed 1..30 (higher = faster, worse palette)"
 msgstr "Hraði kóðara 1..30 (hærra = hraðar, lakari litaspjald)"
 
-#: crates/bigiris/src/main.rs:714
+#: crates/bigiris/src/main.rs:715
 msgid "Frames in order (at least 1)"
 msgstr "Rammar í röð (að lágmarki 1)"
 
-#: crates/bigiris/src/main.rs:717
+#: crates/bigiris/src/main.rs:718
 msgid "Process files or folders in parallel from a TOML profile"
 msgstr "Vinna skrár eða möppur samhliða út frá TOML-prófíl"
 
-#: crates/bigiris/src/main.rs:719
+#: crates/bigiris/src/main.rs:720
 msgid "Profile file (.toml)"
 msgstr "Prófílskrá .toml"
 
-#: crates/bigiris/src/main.rs:724
+#: crates/bigiris/src/main.rs:725
 msgid "Install file manager integrations"
 msgstr "Setja upp samþættingu við skráastjóra"
 
-#: crates/bigiris/src/main.rs:726
+#: crates/bigiris/src/main.rs:727
 msgid "Install in ~/.local/share (default)"
 msgstr "Setja upp í ~/.local/share (sjálfgefið)"
 
-#: crates/bigiris/src/main.rs:731
+#: crates/bigiris/src/main.rs:732
 msgid "Stage the system-wide integrations under --destdir (packaging only)"
 msgstr ""
 "Undirbúa kerfisvíðar samþættingar undir --destdir (aðeins fyrir pökkun)"
 
-#: crates/bigiris/src/main.rs:739
+#: crates/bigiris/src/main.rs:740
 msgid ""
 "DESTDIR prefix for packaging (e.g. $pkgdir in the PKGBUILD). Only makes "
 "sense together with --system"
@@ -2525,11 +2553,11 @@ msgstr ""
 "DESTDIR-forskeyti fyrir pökkun (t.d. $pkgdir í PKGBUILD). Aðeins marktækt "
 "ásamt --system"
 
-#: crates/bigiris/src/main.rs:743
+#: crates/bigiris/src/main.rs:744
 msgid "Remove previously installed integrations"
 msgstr "Fjarlægja áður uppsettar samþættingar"
 
-#: crates/bigiris/src/main.rs:745
+#: crates/bigiris/src/main.rs:746
 msgid ""
 "Convert documents (ODT, DOCX, TXT, MD, RTF, XLSX, PPTX, etc.) to PDF with "
 "headless LibreOffice. The output is written next to the source file"
@@ -2537,145 +2565,141 @@ msgstr ""
 "Umbreyta skjölum (ODT, DOCX, TXT, MD, RTF, XLSX, PPTX o.s.frv.) í PDF með "
 "LibreOffice án myndræns viðmóts. Úttak er skrifað við hlið upprunaskrárinnar"
 
-#: crates/bigiris/src/main.rs:751
+#: crates/bigiris/src/main.rs:752
 msgid "What to do when `<name>.pdf` already exists"
 msgstr "Regla þegar `<heiti>.pdf` er þegar til"
 
-#: crates/bigiris/src/main.rs:758
+#: crates/bigiris/src/main.rs:759
 msgid "Maximum time per document, in seconds"
 msgstr "Hámarkstími á hvert skjal, í sekúndum"
 
-#: crates/bigiris/src/main.rs:771
+#: crates/bigiris/src/main.rs:772
 msgid "BiRefNet-lite (the only model available)"
 msgstr "BiRefNet-lite (eina tiltæka líkanið)"
 
-#: crates/bigiris/src/main.rs:779
+#: crates/bigiris/src/main.rs:780
 msgid ""
 "Real-ESRGAN when the realesrgan-native package is installed, otherwise "
 "Lanczos3"
 msgstr ""
 "Real-ESRGAN þegar pakkinn realesrgan-native er uppsettur, annars Lanczos3"
 
-#: crates/bigiris/src/main.rs:784
+#: crates/bigiris/src/main.rs:785
 msgid "Real-ESRGAN AI (requires realesrgan-native)"
 msgstr "Gervigreind Real-ESRGAN (krefst realesrgan-native)"
 
-#: crates/bigiris/src/main.rs:787
+#: crates/bigiris/src/main.rs:788
 msgid "Lanczos3 resampling (no AI)"
 msgstr "Lanczos3-endursýnataka (án gervigreindar)"
 
-#: crates/bigiris/src/main.rs:922
-msgid "BigIris: the operation failed"
-msgstr "BigIris: aðgerðin mistókst"
-
-#: crates/bigiris/src/main.rs:935
+#: crates/bigiris/src/main.rs:952
 msgid "Some files were not processed; see the details in the terminal."
 msgstr "Sumar skrár voru ekki unnar; sjáðu nánar í útstöðinni."
 
-#: crates/bigiris/src/main.rs:1036
+#: crates/bigiris/src/main.rs:1053
 msgid "invalid quality target: {value}; use maximum, balanced or smallest"
 msgstr "ógilt gæðamarkmið: {value}; notaðu maximum, balanced eða smallest"
 
-#: crates/bigiris/src/main.rs:1060
+#: crates/bigiris/src/main.rs:1077
 msgid "not converted in place: {path} is a symbolic link"
 msgstr "ekki umbreytt á staðnum: {path} er táknrænn tengill"
 
-#: crates/bigiris/src/main.rs:1071
+#: crates/bigiris/src/main.rs:1088
 msgid "not converted in place: the output would be {path}"
 msgstr "ekki umbreytt á staðnum: úttakið yrði {path}"
 
-#: crates/bigiris/src/main.rs:1127
+#: crates/bigiris/src/main.rs:1144
 msgid "the original was already smaller; copied without recompression"
 msgstr "frumritið var þegar minna; afritað án endurþjöppunar"
 
-#: crates/bigiris/src/main.rs:1166
+#: crates/bigiris/src/main.rs:1183
 msgid "rotate: use --degrees 90|180|270 or --auto"
 msgstr "rotate: notaðu --degrees 90|180|270 eða --auto"
 
-#: crates/bigiris/src/main.rs:1215
+#: crates/bigiris/src/main.rs:1232
 msgid "invalid --bg: {value}; use #RRGGBB or #RRGGBBAA"
 msgstr "ógilt --bg: {value}; notaðu #RRGGBB eða #RRGGBBAA"
 
-#: crates/bigiris/src/main.rs:1251
+#: crates/bigiris/src/main.rs:1268
 msgid "invalid target format: {error}"
 msgstr "ógilt áfangasnið: {error}"
 
-#: crates/bigiris/src/main.rs:1326
+#: crates/bigiris/src/main.rs:1346
 msgid "the color profile is corrupted; colors were treated as sRGB"
 msgstr "litasniðið er skemmt; farið var með litina sem sRGB"
 
-#: crates/bigiris/src/main.rs:1333
+#: crates/bigiris/src/main.rs:1353
 msgid "nothing would change"
 msgstr "ekkert myndi breytast"
 
-#: crates/bigiris/src/main.rs:1342
+#: crates/bigiris/src/main.rs:1362
 msgid "already exists: {path}"
 msgstr "er þegar til: {path}"
 
-#: crates/bigiris/src/main.rs:1348
+#: crates/bigiris/src/main.rs:1368
 msgid "{operation}: {written} written, {skipped} skipped, {failed} failed"
 msgstr ""
 "{operation}: skrifaðar: {written}, sleppt: {skipped}, mistókst: {failed}"
 
-#: crates/bigiris/src/main.rs:1442
+#: crates/bigiris/src/main.rs:1474
 msgid ""
 "{model} is not installed ({path} does not exist). Install it with: {command}"
 msgstr "{model} er ekki uppsett ({path} er ekki til). Settu upp með: {command}"
 
-#: crates/bigiris/src/main.rs:1479
+#: crates/bigiris/src/main.rs:1516
 msgid "invalid factor: {factor}. Use 2, 3 or 4."
 msgstr "ógildur stuðull: {factor}. Notaðu 2, 3 eða 4."
 
-#: crates/bigiris/src/main.rs:1495
+#: crates/bigiris/src/main.rs:1532
 msgid "Real-ESRGAN unavailable; using Lanczos3. To use AI: {command}"
 msgstr ""
 "Real-ESRGAN ekki tiltækt; notar Lanczos3. Til að nota gervigreind: {command}"
 
-#: crates/bigiris/src/main.rs:1561
+#: crates/bigiris/src/main.rs:1598
 msgid "mask {path}: {error}"
 msgstr "maski {path}: {error}"
 
-#: crates/bigiris/src/main.rs:1573
+#: crates/bigiris/src/main.rs:1610
 msgid "marks no area (paint the areas to erase white)"
 msgstr "merkir ekkert svæði (litaðu hvítt það sem á að eyða)"
 
-#: crates/bigiris/src/main.rs:1608
+#: crates/bigiris/src/main.rs:1645
 msgid "{count} frame(s)"
 msgstr "rammar: {count}"
 
-#: crates/bigiris/src/main.rs:1647 crates/bigiris/src/output_plan.rs:384
+#: crates/bigiris/src/main.rs:1684 crates/bigiris/src/output_plan.rs:380
 msgid "could not read {path}: {error}"
 msgstr "ekki tókst að lesa {path}: {error}"
 
-#: crates/bigiris/src/main.rs:1658
+#: crates/bigiris/src/main.rs:1695
 msgid "invalid TOML profile: {error}"
 msgstr "ógildur TOML-prófíll: {error}"
 
-#: crates/bigiris/src/main.rs:1661
+#: crates/bigiris/src/main.rs:1698
 msgid "quality must be between 1 and 100"
 msgstr "quality verður að vera á milli 1 og 100"
 
-#: crates/bigiris/src/main.rs:1665
+#: crates/bigiris/src/main.rs:1702
 msgid "invalid profile format: {error}"
 msgstr "ógilt snið prófíls: {error}"
 
-#: crates/bigiris/src/main.rs:1677
+#: crates/bigiris/src/main.rs:1714
 msgid "invalid overwrite: {value}; use skip, replace or increment"
 msgstr "ógilt overwrite: {value}; notaðu skip, replace eða increment"
 
-#: crates/bigiris/src/main.rs:1687
+#: crates/bigiris/src/main.rs:1724
 msgid "no images found for the batch"
 msgstr "engar myndir fundust fyrir runuvinnsluna"
 
-#: crates/bigiris/src/main.rs:1703
+#: crates/bigiris/src/main.rs:1740
 msgid "could not create {path}: {error}"
 msgstr "ekki tókst að búa til {path}: {error}"
 
-#: crates/bigiris/src/main.rs:1760
+#: crates/bigiris/src/main.rs:1797
 msgid "the output of {path} in this batch"
 msgstr "úttak {path} í þessari runu"
 
-#: crates/bigiris/src/main.rs:1826
+#: crates/bigiris/src/main.rs:1863
 msgid ""
 "LibreOffice (`soffice`) not found in PATH. Install `libreoffice-fresh` "
 "(recommended) or `libreoffice-still` (e.g. `sudo pacman -S libreoffice-"
@@ -2684,99 +2708,99 @@ msgstr ""
 "LibreOffice (`soffice`) fannst ekki í PATH. Settu upp `libreoffice-fresh` "
 "(mælt með) eða `libreoffice-still` (t.d. `sudo pacman -S libreoffice-fresh`)."
 
-#: crates/bigiris/src/main.rs:1888
+#: crates/bigiris/src/main.rs:1932
 msgid "not a regular file"
 msgstr "ekki venjuleg skrá"
 
-#: crates/bigiris/src/main.rs:1891
+#: crates/bigiris/src/main.rs:1935
 msgid "invalid file name"
 msgstr "ógilt skráarheiti"
 
-#: crates/bigiris/src/main.rs:1902
+#: crates/bigiris/src/main.rs:1946
 msgid "could not write in the document's folder: {error}"
 msgstr "ekki tókst að skrifa í möppu skjalsins: {error}"
 
-#: crates/bigiris/src/main.rs:1906
+#: crates/bigiris/src/main.rs:1950
 msgid "could not create a temporary folder: {error}"
 msgstr "ekki tókst að búa til tímabundna möppu: {error}"
 
-#: crates/bigiris/src/main.rs:1910
+#: crates/bigiris/src/main.rs:1954
 msgid "could not run soffice: {error}"
 msgstr "ekki tókst að keyra soffice: {error}"
 
-#: crates/bigiris/src/main.rs:1934
+#: crates/bigiris/src/main.rs:1978
 msgid "soffice exceeded the {seconds} s limit"
 msgstr "soffice fór yfir tímamörkin {seconds} s"
 
-#: crates/bigiris/src/main.rs:1947
+#: crates/bigiris/src/main.rs:1991
 msgid "soffice did not produce the PDF ({status})"
 msgstr "soffice bjó ekki til PDF-skrána ({status})"
 
-#: crates/bigiris/src/main.rs:1994
+#: crates/bigiris/src/main.rs:2038
 msgid "installation failed: {error}"
 msgstr "uppsetning mistókst: {error}"
 
-#: crates/bigiris/src/main.rs:2000
+#: crates/bigiris/src/main.rs:2044
 msgid "installed"
 msgstr "uppsett"
 
-#: crates/bigiris/src/main.rs:2001
+#: crates/bigiris/src/main.rs:2045
 msgid "installed in total: {files} file(s) in {managers} file manager(s)"
 msgstr "uppsett alls: skrár: {files}, skráastjórar: {managers}"
 
-#: crates/bigiris/src/main.rs:2013
+#: crates/bigiris/src/main.rs:2057
 msgid "removal failed: {error}"
 msgstr "fjarlæging mistókst: {error}"
 
-#: crates/bigiris/src/main.rs:2016
+#: crates/bigiris/src/main.rs:2060
 msgid "removed"
 msgstr "fjarlægt"
 
-#: crates/bigiris/src/main.rs:2017
+#: crates/bigiris/src/main.rs:2061
 msgid "removed in total: {files} file(s) in {managers} file manager(s)"
 msgstr "fjarlægt alls: skrár: {files}, skráastjórar: {managers}"
 
-#: crates/bigiris/src/main.rs:2027
+#: crates/bigiris/src/main.rs:2071
 msgid "FAILED"
 msgstr "MISTÓKST"
 
-#: crates/bigiris/src/main.rs:2032
+#: crates/bigiris/src/main.rs:2076
 msgid "provided by the package"
 msgstr "kemur frá pakkanum"
 
-#: crates/bigiris/src/main.rs:2034
+#: crates/bigiris/src/main.rs:2078
 msgid "unchanged"
 msgstr "óbreytt"
 
-#: crates/bigiris/src/main.rs:2034
+#: crates/bigiris/src/main.rs:2078
 msgid "skipped"
 msgstr "sleppt"
 
-#: crates/bigiris/src/main.rs:2038
+#: crates/bigiris/src/main.rs:2082
 msgid "detected"
 msgstr "fannst"
 
-#: crates/bigiris/src/main.rs:2038
+#: crates/bigiris/src/main.rs:2082
 msgid "not in PATH"
 msgstr "ekki í PATH"
 
-#: crates/bigiris/src/main.rs:2040
+#: crates/bigiris/src/main.rs:2084
 msgid "{count} file(s)"
 msgstr "skrár: {count}"
 
-#: crates/bigiris/src/main.rs:2051
+#: crates/bigiris/src/main.rs:2095
 msgid "kept, not written by BigIris: {path}"
 msgstr "geymd, ekki skrifuð af BigIris: {path}"
 
-#: crates/bigiris/src/main.rs:2058
+#: crates/bigiris/src/main.rs:2102
 msgid "removed, the package provides it: {path}"
 msgstr "fjarlægð, pakkinn útvegar hana: {path}"
 
-#: crates/bigiris/src/main.rs:2062
+#: crates/bigiris/src/main.rs:2106
 msgid "FAILED: {error}"
 msgstr "MISTÓKST: {error}"
 
-#: crates/bigiris/src/main.rs:2084
+#: crates/bigiris/src/main.rs:2128
 msgid ""
 "warning: this build lacks the `gui` feature. Dialog '{dialog}' ignored "
 "(rebuild with --features gui)."
@@ -2784,7 +2808,7 @@ msgstr ""
 "aðvörun: þessa útgáfu vantar eiginleikann `gui`. Glugginn '{dialog}' var "
 "hunsaður (endurþýddu með --features gui)."
 
-#: crates/bigiris/src/main.rs:2093
+#: crates/bigiris/src/main.rs:2137
 msgid ""
 "warning: this build lacks the `gui` feature. Viewer unavailable (rebuild "
 "with --features gui)."
@@ -2792,7 +2816,7 @@ msgstr ""
 "aðvörun: þessa útgáfu vantar eiginleikann `gui`. Myndaskoðari ekki tiltækur "
 "(endurþýddu með --features gui)."
 
-#: crates/bigiris/src/main.rs:2100
+#: crates/bigiris/src/main.rs:2144
 msgid ""
 "warning: this build lacks the `gui` feature. Viewer unavailable; files "
 "received:"

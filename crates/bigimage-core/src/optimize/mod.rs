@@ -47,6 +47,15 @@ pub(crate) fn encode_error(
     image::ImageError::Encoding(image::error::EncodingError::new(format.into(), message.into()))
 }
 
+/// Refusal to write a format this build only reads.
+pub(crate) fn read_only_error(format: Format) -> image::ImageError {
+    let hint = image::error::ImageFormatHint::Name(format.extension().to_ascii_uppercase());
+    image::ImageError::Unsupported(image::error::UnsupportedError::from_format_and_kind(
+        hint.clone(),
+        image::error::UnsupportedErrorKind::Format(hint),
+    ))
+}
+
 /// The colour channels of RGBA pixels.
 pub(crate) fn rgb_of(image: &RgbaImage) -> Vec<u8> {
     image.as_raw().as_chunks::<4>().0.iter().flat_map(|px| [px[0], px[1], px[2]]).collect()

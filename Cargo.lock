@@ -262,6 +262,7 @@ dependencies = [
 name = "bigimage-core"
 version = "0.1.0"
 dependencies = [
+ "bigimage-heif",
  "exr",
  "fast-ssim2",
  "fast_image_resize",
@@ -282,6 +283,14 @@ dependencies = [
  "tiff",
  "tracing",
  "webp",
+]
+
+[[package]]
+name = "bigimage-heif"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

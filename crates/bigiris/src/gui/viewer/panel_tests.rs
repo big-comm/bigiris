@@ -81,7 +81,9 @@ pub(super) fn landscape(path: &Path) {
 
 /// Motion controllers on the window (edge reveal, plain `borrow_mut`)
 /// and on the picture (zoom pointer).
-fn motion_controllers(state: &Rc<RefCell<ViewerState>>) -> Vec<gtk::EventControllerMotion> {
+pub(super) fn motion_controllers(
+    state: &Rc<RefCell<ViewerState>>,
+) -> Vec<gtk::EventControllerMotion> {
     let (window, scroller) = {
         let s = state.borrow();
         (s.window(), s.scroller.clone())
@@ -110,7 +112,8 @@ fn replay_motion_on_reveal(state: &Rc<RefCell<ViewerState>>) {
             controller.emit_by_name::<()>("motion", &[&20.0f64, &20.0f64]);
         });
         revealer.connect_child_revealed_notify(move |_| {
-            again.emit_by_name::<()>("motion", &[&20.0f64, &20.0f64]);
+            // Another position: a repeated one is ignored.
+            again.emit_by_name::<()>("motion", &[&21.0f64, &20.0f64]);
         });
     }
 }

@@ -27,8 +27,14 @@ The standalone library stays local by default; encoders and AI inference are
 not isolated. Details and limits in [QUALITY.md](QUALITY.md).
 
 The formats actually supported are only those exposed by
-`bigimage_core::Format`. HEIC, JPEG XL, SVG and RAW have no empty feature flags
-and do not appear in the desktop metadata.
+`bigimage_core::Format`. JPEG XL, SVG and RAW have no empty feature flags and do
+not appear in the desktop metadata.
+
+HEIC is input only (`Format::is_writable` is false) and comes from the system's
+libheif, since no pure-Rust HEVC decoder is mature enough. `bigimage-heif` opens
+it with `dlopen` on the first HEIC file, so neither the viewer's start nor the
+decoding of other formats pays for it, and a system without libheif loses only
+HEIC. It runs in the same Bubblewrap worker, with the same limits.
 
 ## Evolution considered
 

@@ -174,6 +174,8 @@ pub(crate) fn prepared_bytes_per_pixel(color: image::ColorType, target: Format) 
         | Format::Tga
         | Format::Qoi => 4,
         Format::Jpeg => 3,
+        // Never written: the encoder refuses it.
+        Format::Heic => color.bytes_per_pixel(),
         Format::Png => match color {
             C::Rgb32F => 6,
             C::Rgba32F => 8,
@@ -246,6 +248,8 @@ pub(crate) fn prepare_for_target(img: DynamicImage, target: Format) -> DynamicIm
         // PGM/PPM carry 8 or 16-bit gray or RGB, but no alpha: flatten only
         // the alpha channel and keep depth and gray-ness.
         Format::Pnm => flatten_alpha_keep_depth(img),
+        // Never written: the encoder refuses it.
+        Format::Heic => img,
     }
 }
 

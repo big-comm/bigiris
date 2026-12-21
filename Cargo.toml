@@ -2,6 +2,7 @@
 resolver = "3"
 members = [
     "crates/bigimage-core",
+    "crates/bigimage-heif",
     "crates/bigimage-ai",
     "crates/bigimage-integrations",
     "crates/bigiris",

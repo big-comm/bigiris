@@ -84,7 +84,7 @@ jobs:
       - name: install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libdav1d-dev pkg-config bubblewrap util-linux gettext locales
+          sudo apt-get install -y --no-install-recommends libdav1d-dev pkg-config bubblewrap util-linux gettext locales libheif1 libheif-plugin-libde265
           sudo localedef -i pt_BR -f UTF-8 pt_BR.UTF-8
       - name: prepare distro Bubblewrap policy and verify isolation
         run: bash .github/scripts/prepare-sandbox.sh
@@ -95,6 +95,8 @@ jobs:
       # Sandbox tests exercise the distro bubblewrap policy and fail closed.
       # Do not disable AppArmor or add broad container capabilities to pass.
       - run: cargo test --workspace --all-targets --locked
+        env:
+          BIGIRIS_REQUIRE_HEIC: '1'
 
   test-gui:
     name: test (gui + ai)
@@ -107,7 +109,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            libgtk-4-dev libadwaita-1-dev libdav1d-dev pkg-config bubblewrap util-linux xvfb dbus-x11 gettext locales glslc
+            libgtk-4-dev libadwaita-1-dev libdav1d-dev pkg-config bubblewrap util-linux xvfb dbus-x11 gettext locales glslc \
+            libheif1 libheif-plugin-libde265
       - name: prepare distro Bubblewrap policy and verify isolation
         run: bash .github/scripts/prepare-sandbox.sh
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (2026-10-16)
@@ -119,6 +122,8 @@ jobs:
       # Sandbox tests exercise the distro bubblewrap policy and fail closed.
       # Do not disable AppArmor or add broad container capabilities to pass.
       - run: cargo test --workspace --all-features --all-targets --locked
+        env:
+          BIGIRIS_REQUIRE_HEIC: '1'
 
       - name: viewer lifecycle and painted zoom frames (isolated display)
         env:
@@ -203,10 +208,10 @@ jobs:
             echo "$sum  $file" | sha256sum --check --strict
             tar --zstd -xf "$file" usr/share
           done <<'EOF'
-          3e17d7ead6e645dc111e5219c2918b22cecc4679618b41e85b221d05d16a6c58 birefnet-native-26.11.08-1835-x86_64.pkg.tar.zst
-          b170477088808a4209d7a2946ad7fbaddf93264bf1073240b13e7a20897e6aec realesrgan-native-26.11.08-1835-x86_64.pkg.tar.zst
-          8b62c49503c21b1e0b860964962698462076fce602c97c34c06ae2e587a58ed6 scunet-native-26.11.08-1835-x86_64.pkg.tar.zst
-          c6175d8da64569e7400b45b5fea5d13ce0d0b14bbd924be1a2fabafc265f16ea lama-native-26.11.08-1835-x86_64.pkg.tar.zst
+          5b85fa08daf1b47c3e7d2a57cb5cbad2262a4867e6eeeef78197109cbe3fae59 birefnet-native-26.12.19-1234-x86_64.pkg.tar.zst
+          6b8b1f09665441b9df026514c22453bbc07f5eafbf3d31ee16b588307ed8da47 realesrgan-native-26.12.19-1234-x86_64.pkg.tar.zst
+          f792076f3f2866b46a15d5d67b4575ccc4b81ee9fd4638909c2b144a83930617 scunet-native-26.12.19-1234-x86_64.pkg.tar.zst
+          2d3a17eb0140934a7b2929ee5a69c524dd8d7177eeaf3ad714cafa267dc8d9f3 lama-native-26.12.19-1234-x86_64.pkg.tar.zst
           EOF
           share="$RUNNER_TEMP/weights/usr/share"
           {

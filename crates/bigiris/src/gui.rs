@@ -253,9 +253,7 @@ fn expand_to_folder_cancellable(files: Vec<PathBuf>, cancel: &AtomicBool) -> (Ve
 /// list; a file with a misleading extension still opens when it is the one
 /// requested, since [`bigimage_core::open_image`] sniffs the content.
 fn is_viewable(path: &Path) -> bool {
-    path.extension()
-        .and_then(|ext| ext.to_str())
-        .is_some_and(|ext| bigimage_core::Format::parse(ext).is_ok())
+    path.extension().and_then(bigimage_core::Format::from_extension).is_some()
 }
 
 /// Compares runs of digits as numbers, so `2.png` sorts before `10.png` as
@@ -374,6 +372,10 @@ struct ViewerState {
     /// destroyed and recreated on every motion event.
     last_motion: std::time::Instant,
     cursor_hidden: bool,
+    /// Edge zone the pointer rests in. Its controls stay while it is there.
+    pointer_zone: Option<EdgeZone>,
+    /// A menu of the header bar is open.
+    header_menu_open: bool,
     /// Slideshow auto-advance tick (Space toggles). `None` = stopped.
     slideshow_source: Option<glib::SourceId>,
     /// Histogram overlay, hidden until `G` toggles it.
@@ -988,6 +990,8 @@ fn build_window_preloaded(
         cursor_hide_source: None,
         last_motion: std::time::Instant::now(),
         cursor_hidden: false,
+        pointer_zone: None,
+        header_menu_open: false,
         slideshow_source: None,
         histogram_area: histogram_area.clone(),
         zoom_level: {
@@ -1207,6 +1211,7 @@ fn build_window_preloaded(
         .menu_model(&zoom_menu)
         .tooltip_text(gettext("Zoom"))
         .build();
+    keep_header_while_open(&state, &zoom_btn);
     zoom_group.append(&zoom_btn);
     let zoom_in_btn = gtk::Button::from_icon_name("zoom-in-symbolic");
     zoom_in_btn.set_tooltip_text(Some(&gettext("Zoom in")));
@@ -1402,11 +1407,32 @@ fn build_window_preloaded(
     // cursor. Each zone has its own hide timer.
     let motion = gtk::EventControllerMotion::new();
     motion.set_name(Some("bigiris-edge-reveal"));
+    // GTK repeats the last position when the layout under a still pointer
+    // changes. That is not the user moving: it must not bring back controls
+    // that were just hidden.
+    let last_position = Rc::new(Cell::new(None::<(f64, f64)>));
     {
         let state = Rc::downgrade(&state);
-        motion.connect_motion(move |_, _x, y| {
+        let last_position = last_position.clone();
+        motion.connect_motion(move |_, x, y| {
+            if last_position.replace(Some((x, y))) == Some((x, y)) {
+                return;
+            }
             if let Some(state) = state.upgrade() {
                 on_pointer_motion(&state, y);
+            }
+        });
+    }
+    {
+        let state = Rc::downgrade(&state);
+        motion.connect_leave(move |_| {
+            last_position.set(None);
+            // Also emitted when the window goes, from code that may still
+            // hold the state.
+            if let Some(state) = state.upgrade()
+                && state.try_borrow_mut().is_ok()
+            {
+                set_pointer_zone(&state, None);
             }
         });
     }
@@ -1794,6 +1820,29 @@ fn refresh_osd(state: &Rc<RefCell<ViewerState>>) {
     revealer.set_visible(!text.is_empty());
 }
 
+/// Parts of the window that show controls while the pointer is in them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum EdgeZone {
+    /// Header bar.
+    Top,
+    /// Film strip.
+    Bottom,
+}
+
+/// Record the zone the pointer is in. The controls of the one it left are
+/// due to hide from now on, unless they already did.
+fn set_pointer_zone(state: &Rc<RefCell<ViewerState>>, zone: Option<EdgeZone>) {
+    let left = std::mem::replace(&mut state.borrow_mut().pointer_zone, zone);
+    if left == zone {
+        return;
+    }
+    match left {
+        Some(EdgeZone::Top) => arm_top_hide(state),
+        Some(EdgeZone::Bottom) => arm_bottom_hide(state),
+        None => {}
+    }
+}
+
 /// Pointer moved — route to the appropriate zone. Called on every motion
 /// event, so keep the work cheap: it's mostly math + timer juggling.
 fn on_pointer_motion(state: &Rc<RefCell<ViewerState>>, y: f64) {
@@ -1816,15 +1865,23 @@ fn on_pointer_motion(state: &Rc<RefCell<ViewerState>>, y: f64) {
         let s = state.borrow();
         (f64::from(s.window().height()), s.ui_pinned)
     };
+    let zone = if y <= TOP_EDGE_PX {
+        Some(EdgeZone::Top)
+    } else if y >= window_h - BOTTOM_EDGE_PX {
+        Some(EdgeZone::Bottom)
+    } else {
+        None
+    };
+    set_pointer_zone(state, zone);
     if pinned {
         reveal_top(state);
         reveal_bottom(state);
         return;
     }
-    if y <= TOP_EDGE_PX {
-        reveal_top(state);
-    } else if y >= window_h - BOTTOM_EDGE_PX {
-        reveal_bottom(state);
+    match zone {
+        Some(EdgeZone::Top) => reveal_top(state),
+        Some(EdgeZone::Bottom) => reveal_bottom(state),
+        None => {}
     }
 }
 
@@ -1832,6 +1889,12 @@ fn on_pointer_motion(state: &Rc<RefCell<ViewerState>>, y: f64) {
 fn reveal_top(state: &Rc<RefCell<ViewerState>>) {
     let toolbar_view = state.borrow().toolbar_view.clone();
     toolbar_view.set_reveal_top_bars(true);
+    arm_top_hide(state);
+}
+
+/// Hide the header bar after the delay, unless the pointer is on it by then:
+/// leaving the zone arms the timer again.
+fn arm_top_hide(state: &Rc<RefCell<ViewerState>>) {
     cancel_top_hide(state);
     if state.borrow().ui_pinned || !state.borrow().autohide_ui {
         return;
@@ -1841,8 +1904,14 @@ fn reveal_top(state: &Rc<RefCell<ViewerState>>) {
     let id = glib::timeout_add_local_once(std::time::Duration::from_millis(delay), move || {
         if let Some(state) = weak.upgrade() {
             // This source is the one firing: forget it instead of removing it.
-            state.borrow_mut().top_hide_source = None;
-            hide_top(&state);
+            let in_use = {
+                let mut s = state.borrow_mut();
+                s.top_hide_source = None;
+                s.pointer_zone == Some(EdgeZone::Top) || s.header_menu_open
+            };
+            if !in_use {
+                hide_top(&state);
+            }
         }
     });
     state.borrow_mut().top_hide_source = Some(id);
@@ -1886,6 +1955,11 @@ fn reveal_bottom(state: &Rc<RefCell<ViewerState>>) {
     if first_reveal {
         schedule_center_film_strip(state);
     }
+    arm_bottom_hide(state);
+}
+
+/// Hide the film strip after the delay, like [`arm_top_hide`].
+fn arm_bottom_hide(state: &Rc<RefCell<ViewerState>>) {
     cancel_bottom_hide(state);
     if state.borrow().ui_pinned || !state.borrow().autohide_ui {
         return;
@@ -1895,8 +1969,14 @@ fn reveal_bottom(state: &Rc<RefCell<ViewerState>>) {
     let id = glib::timeout_add_local_once(std::time::Duration::from_millis(delay), move || {
         if let Some(state) = weak.upgrade() {
             // This source is the one firing: forget it instead of removing it.
-            state.borrow_mut().bottom_hide_source = None;
-            hide_bottom(&state);
+            let in_use = {
+                let mut s = state.borrow_mut();
+                s.bottom_hide_source = None;
+                s.pointer_zone == Some(EdgeZone::Bottom)
+            };
+            if !in_use {
+                hide_bottom(&state);
+            }
         }
     });
     state.borrow_mut().bottom_hide_source = Some(id);
@@ -2002,7 +2082,8 @@ fn arm_cursor_hide(state: &Rc<RefCell<ViewerState>>, delay: std::time::Duration)
         }
         // A dialog may have opened since the timer was armed.
         let window = s.window();
-        if window.visible_dialog().is_some() || s.crop.is_some() {
+        // Over controls that stay, so does the cursor.
+        if window.visible_dialog().is_some() || s.crop.is_some() || s.pointer_zone.is_some() {
             return;
         }
         let cursor = gdk::Cursor::from_name("none", None);
@@ -3460,24 +3541,20 @@ fn build_header_menu_button(state: &Rc<RefCell<ViewerState>>) -> gtk::MenuButton
     btn.set_icon_name("open-menu-symbolic");
     btn.set_tooltip_text(Some(&gettext("Main menu")));
     btn.set_menu_model(Some(&menu));
-    // Pin the header bar while the popover is open: the auto-hide timer
-    // would otherwise fire with the pointer inside it and close the menu.
-    {
-        let state = Rc::downgrade(state);
-        btn.connect_active_notify(move |b| {
-            let Some(state) = state.upgrade() else {
-                return;
-            };
-            if b.is_active() {
-                cancel_top_hide(&state);
-                let toolbar_view = state.borrow().toolbar_view.clone();
-                toolbar_view.set_reveal_top_bars(true);
-            } else {
-                reveal_top(&state);
-            }
-        });
-    }
+    keep_header_while_open(state, &btn);
     btn
+}
+
+/// Pin the header bar while the menu of `button` is open: the auto-hide
+/// timer would otherwise fire with the pointer inside it and close the menu.
+fn keep_header_while_open(state: &Rc<RefCell<ViewerState>>, button: &gtk::MenuButton) {
+    let state = Rc::downgrade(state);
+    button.connect_active_notify(move |button| {
+        if let Some(state) = state.upgrade() {
+            state.borrow_mut().header_menu_open = button.is_active();
+            reveal_top(&state);
+        }
+    });
 }
 
 /// Register the actions behind the main menu and the header buttons, with
@@ -4385,7 +4462,7 @@ pub(in crate::gui) fn image_file_dialog(title: &str) -> gtk::FileDialog {
     let dialog = gtk::FileDialog::builder().title(title).modal(true).build();
     let filter = gtk::FileFilter::new();
     filter.set_name(Some(&gettext("Images")));
-    for format in Format::all() {
+    for format in Format::readable() {
         for spelling in format.spellings() {
             filter.add_suffix(spelling);
         }
@@ -4501,6 +4578,7 @@ use std::time::Duration;
 
 mod batch_runner;
 mod dialogs;
+pub(crate) mod quick_run;
 pub use dialogs::*;
 
 #[cfg(test)]
@@ -4956,6 +5034,7 @@ mod folder_nav_tests {
         assert!(is_viewable(Path::new("a.png")));
         assert!(is_viewable(Path::new("a.JPEG")));
         assert!(is_viewable(Path::new("a.avif")));
+        assert!(is_viewable(Path::new("IMG_0001.HEIC")));
         assert!(!is_viewable(Path::new("a.txt")));
         assert!(!is_viewable(Path::new("no-extension")));
     }

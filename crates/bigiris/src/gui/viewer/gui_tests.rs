@@ -147,6 +147,43 @@ fn viewer_review_fixes() {
         assert_eq!(adjustment.value(), manual, "motion recentered the film strip");
     }
 
+    // Controls stay under a resting pointer and hide once it leaves. They
+    // used to hide under it, which made GTK repeat the motion and show them
+    // again, in a loop.
+    {
+        let delay = std::mem::replace(&mut state.borrow_mut().autohide_delay_ms, 100);
+        let header = || state.borrow().toolbar_view.reveals_top_bars();
+        let strip = || state.borrow().strip_revealer.reveals_child();
+        gtk::prelude::GtkWindowExt::set_focus(&window, None::<&gtk::Widget>);
+        let height = f64::from(window.height());
+        on_pointer_motion(&state, 20.0);
+        settle(&context, 400);
+        assert!(header(), "header hid under the pointer");
+        assert!(!strip(), "strip stayed after the pointer left");
+        on_pointer_motion(&state, height - 5.0);
+        settle(&context, 400);
+        assert!(strip(), "strip hid under the pointer");
+        assert!(!header(), "header stayed after the pointer left");
+        on_pointer_motion(&state, 300.0);
+        settle(&context, 400);
+        assert!(!header() && !strip(), "controls stayed over the image");
+
+        // A repeated position is GTK reacting to the layout, not a motion.
+        let motion = super::panel_tests::motion_controllers(&state)
+            .into_iter()
+            .find(|c| c.name().as_deref() == Some("bigiris-edge-reveal"))
+            .unwrap();
+        let at_bottom = || motion.emit_by_name::<()>("motion", &[&300.0f64, &(height - 5.0)]);
+        at_bottom();
+        assert!(strip());
+        hide_bottom(&state);
+        at_bottom();
+        assert!(!strip(), "repeated position showed the strip again");
+        motion.emit_by_name::<()>("leave", &[]);
+        assert_eq!(state.borrow().pointer_zone, None);
+        state.borrow_mut().autohide_delay_ms = delay;
+    }
+
     // Finding 11: motion re-arms the cursor deadline without new sources.
     {
         let first = state.borrow().cursor_hide_source.as_ref().map(|id| id.as_raw());

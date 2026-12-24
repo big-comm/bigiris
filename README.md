@@ -39,7 +39,12 @@ selection of local files, or paste files copied in the file manager with
 - Non-destructive rotate, flip and crop, with undo/redo. Cropping happens
   directly on the open image (`Ctrl+R`): drag the corners or edges, pick an
   aspect ratio and confirm with `Enter`. `Ctrl+S` confirms and writes by atomic
-  replacement, keeping the original if the encoder fails.
+  replacement, keeping the original if the encoder fails. A JPEG that was only
+  rotated or flipped keeps its compressed pixels: just the EXIF orientation is
+  written, at once and without quality loss.
+- **Set as wallpaper** in the main menu and in the picture's context menu
+  (right click, two-finger tap, long press or the `Menu` key), through the
+  desktop's wallpaper portal.
 - Translucent side edit panel (**Edit** button or `E`): rotate, flip,
   straighten (−45° to +45°, with a grid and automatic cropping of the empty
   edges) and crop; brightness, contrast, saturation and gamma with a live
@@ -372,6 +377,7 @@ The same codes appear in `bigiris --help`.
 | mouse wheel, `+` / `-` | Zoom |
 | `0` / `1` | Fit / actual size |
 | drag | Pan |
+| right click, `Menu` / `Shift+F10` | Actions for this image (wallpaper, copy, edit, properties, trash) |
 | `R` / `Shift+R` | Rotate right / left |
 | `Ctrl+R` | Crop on the image itself (`Enter` confirms, `Esc` cancels) |
 | `E` | Open / close the edit panel (`Esc` closes) |

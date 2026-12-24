@@ -36,13 +36,15 @@ fn encode_rgb(
     chroma: Chroma,
     extras: &Extras,
 ) -> ImageResult<Vec<u8>> {
-    encode_rgb_with(rgb, width, height, quality, chroma, extras, false)
+    encode_rgb_with(rgb, width, height, quality, chroma, extras, false, false)
 }
 
 /// `annex_k`: the JPEG standard's example tables scaled like libjpeg's
 /// `quality`, so a fixed quality means what it meant with the previous
 /// encoder (and what [`crate::metadata::estimate_jpeg_quality`] reads back).
-/// Otherwise mozjpeg's own tables, which are better per byte.
+/// Otherwise mozjpeg's own tables, which are better per byte. `fast` is
+/// [`EncodeOptions::fast`].
+#[expect(clippy::too_many_arguments, reason = "one private encoder entry point")]
 fn encode_rgb_with(
     rgb: &[u8],
     width: u32,
@@ -51,10 +53,15 @@ fn encode_rgb_with(
     chroma: Chroma,
     extras: &Extras,
     annex_k: bool,
+    fast: bool,
 ) -> ImageResult<Vec<u8>> {
     let run = || -> std::io::Result<Vec<u8>> {
         let mut compress = mozjpeg::Compress::new(mozjpeg::ColorSpace::JCS_RGB);
         compress.set_size(width as usize, height as usize);
+        if fast {
+            // No trellis quantization: about four times faster and 2 % larger.
+            compress.set_fastest_defaults();
+        }
         let q = f32::from(quality.clamp(1, 100));
         compress.set_quality(q);
         if annex_k {
@@ -64,7 +71,7 @@ fn encode_rgb_with(
         }
         compress.set_progressive_mode();
         compress.set_optimize_coding(true);
-        compress.set_optimize_scans(true);
+        compress.set_optimize_scans(!fast);
         if chroma == Chroma::Full444 {
             compress.set_chroma_sampling_pixel_sizes((1, 1), (1, 1));
         } else {
@@ -118,7 +125,16 @@ pub(crate) fn encode(
 ) -> ImageResult<Vec<u8>> {
     let (w, h) = image.dimensions();
     if let Some(quality) = opts.quality {
-        return encode_rgb_with(image.as_raw(), w, h, quality, Chroma::Sub420, extras, true);
+        return encode_rgb_with(
+            image.as_raw(),
+            w,
+            h,
+            quality,
+            Chroma::Sub420,
+            extras,
+            true,
+            opts.fast,
+        );
     }
     let threshold = opts.target.ssimulacra2();
     let rgba = image::DynamicImage::ImageRgb8(image.clone()).into_rgba8();

@@ -22,7 +22,12 @@ fn png_error(error: oxipng::PngError) -> image::ImageError {
 }
 
 fn options(opts: &EncodeOptions) -> Options {
-    let mut options = Options::from_preset(if opts.optimize { 4 } else { 2 });
+    let preset = match (opts.fast, opts.optimize) {
+        (true, _) => 0,
+        (false, true) => 4,
+        (false, false) => 2,
+    };
+    let mut options = Options::from_preset(preset);
     options.strip = StripChunks::None;
     // Clearing colour under fully transparent pixels is invisible but not
     // bit-exact; only the "smallest file" target accepts it.

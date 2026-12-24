@@ -7,6 +7,23 @@
 
 use super::super::EditOp;
 
+/// The one orientation `ops` add up to, or `None` when any of them does more
+/// than turn or mirror the picture.
+pub(in crate::gui) fn turn_of(ops: &[EditOp]) -> Option<image::metadata::Orientation> {
+    use image::metadata::Orientation;
+    ops.iter().try_fold(Orientation::NoTransforms, |so_far, op| {
+        let next = match op {
+            EditOp::RotateCw => Orientation::Rotate90,
+            EditOp::Rotate180 => Orientation::Rotate180,
+            EditOp::RotateCcw => Orientation::Rotate270,
+            EditOp::FlipH => Orientation::FlipHorizontal,
+            EditOp::FlipV => Orientation::FlipVertical,
+            _ => return None,
+        };
+        Some(bigimage_core::turn::compose(so_far, next))
+    })
+}
+
 /// Tone values as the panel sliders hold them. Gamma is kept in
 /// hundredths so operations stay `Eq` and compare exactly.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

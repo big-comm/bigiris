@@ -31,6 +31,7 @@ mod package_install;
 mod previews;
 mod transfers;
 mod viewer;
+mod wallpaper;
 mod zoom;
 use package_install::{
     connect_install, install_button, installer_available, missing_packages, show_install_button,
@@ -61,6 +62,8 @@ const OSD_NOTICE_MS: u64 = 6000;
 /// Idle time before the cursor itself blinks out (mouse still, no key).
 const CURSOR_HIDE_MS: u64 = 2000;
 /// Slideshow step between auto-advances (Space toggles).
+/// Pixels a secondary click may move and still open the context menu.
+const CONTEXT_CLICK_SLOP: f64 = 8.0;
 const DEFAULT_SLIDESHOW_INTERVAL_S: u32 = 5;
 
 /// CSS applied app-wide. Theater is on by default for images (see
@@ -144,6 +147,7 @@ pub fn run_viewer(files: Vec<PathBuf>) -> i32 {
             path: first.clone(),
             ops: Vec::new(),
             max_pixels: None,
+            clean: None,
         });
         loader
     });
@@ -376,6 +380,8 @@ struct ViewerState {
     pointer_zone: Option<EdgeZone>,
     /// A menu of the header bar is open.
     header_menu_open: bool,
+    /// Menu of a secondary click on the picture.
+    context_menu: gtk::PopoverMenu,
     /// Slideshow auto-advance tick (Space toggles). `None` = stopped.
     slideshow_source: Option<glib::SourceId>,
     /// Histogram overlay, hidden until `G` toggles it.
@@ -400,6 +406,9 @@ struct ViewerState {
     prefetching: Option<PathBuf>,
     /// The current file and its neighbors, ready to show.
     frame_cache: Vec<CachedFrame>,
+    /// The current file as it is on disk, kept while edits are on screen:
+    /// turning these pixels is much faster than decoding the file again.
+    clean_frame: Option<CachedFrame>,
     /// Files too large to keep in memory ahead of time.
     prefetch_skip: Vec<PathBuf>,
     /// False while the current file is still being decoded; prefetching
@@ -501,6 +510,8 @@ struct LoadRequest {
     ops: Vec<EditOp>,
     /// Skip files whose header reports more pixels than this.
     max_pixels: Option<u64>,
+    /// The unedited pixels of `path`, when the viewer still holds them.
+    clean: Option<CachedFrame>,
 }
 
 /// A request handed to the decode thread with its own cancel flag.
@@ -523,7 +534,7 @@ struct DecodedFrame {
 }
 
 /// A decoded file kept ready on the GTK side.
-#[derive(Clone)]
+#[derive(Debug, Clone)]
 struct CachedFrame {
     path: PathBuf,
     modified: Option<std::time::SystemTime>,
@@ -600,8 +611,15 @@ impl ViewerLoader {
                             header_pixels(&request.path).is_some_and(|pixels| pixels > max)
                         })
                     });
+                    let turned = request
+                        .clean
+                        .as_ref()
+                        .filter(|clean| modified.is_some() && clean.modified == modified)
+                        .and_then(|clean| turn_clean_frame(clean, &request.ops));
                     let pixels = if oversized {
                         Err("image too large to prefetch".to_string())
+                    } else if let Some(turned) = turned {
+                        Ok(turned)
                     } else {
                         crate::codec::with_cancel(cancel, || {
                             decode_frame_cached(&request.path, &request.ops, Some(&worker_cache))
@@ -992,6 +1010,7 @@ fn build_window_preloaded(
         cursor_hidden: false,
         pointer_zone: None,
         header_menu_open: false,
+        context_menu: build_context_menu(&scroller),
         slideshow_source: None,
         histogram_area: histogram_area.clone(),
         zoom_level: {
@@ -1009,6 +1028,7 @@ fn build_window_preloaded(
         prefetcher: ViewerLoader::new(),
         prefetching: None,
         frame_cache: Vec::new(),
+        clean_frame: None,
         prefetch_skip: Vec::new(),
         current_ready: false,
         shown_path: None,
@@ -1112,6 +1132,8 @@ fn build_window_preloaded(
                 s.loader.stop();
                 s.prefetcher.stop();
                 s.frame_cache.clear();
+                s.clean_frame = None;
+                s.context_menu.unparent();
                 for source in [
                     s.top_hide_source.take(),
                     s.bottom_hide_source.take(),
@@ -1393,6 +1415,7 @@ fn build_window_preloaded(
         });
     }
     scroller.add_controller(drag);
+    connect_context_menu(&state);
 
     let weak_state = Rc::downgrade(&state);
     window.connect_unrealize(move |_| {
@@ -2083,7 +2106,11 @@ fn arm_cursor_hide(state: &Rc<RefCell<ViewerState>>, delay: std::time::Duration)
         // A dialog may have opened since the timer was armed.
         let window = s.window();
         // Over controls that stay, so does the cursor.
-        if window.visible_dialog().is_some() || s.crop.is_some() || s.pointer_zone.is_some() {
+        if window.visible_dialog().is_some()
+            || s.crop.is_some()
+            || s.pointer_zone.is_some()
+            || s.context_menu.is_visible()
+        {
             return;
         }
         let cursor = gdk::Cursor::from_name("none", None);
@@ -2243,6 +2270,14 @@ fn handle_key(
         Key::F11 => {
             let win = state.borrow().window();
             win.set_fullscreened(!win.is_fullscreen());
+            return glib::Propagation::Stop;
+        }
+        Key::Menu => {
+            show_context_menu(state, None);
+            return glib::Propagation::Stop;
+        }
+        Key::F10 if _modifier.contains(gdk::ModifierType::SHIFT_MASK) => {
+            show_context_menu(state, None);
             return glib::Propagation::Stop;
         }
         Key::h | Key::H => {
@@ -2807,7 +2842,9 @@ fn save_edits_then(state: &Rc<RefCell<ViewerState>>, after_save: impl FnOnce() +
         .and_then(|e| e.to_str())
         .map(|s| matches!(s.to_ascii_lowercase().as_str(), "jpg" | "jpeg"))
         .unwrap_or(false);
-    let mut body = if is_jpeg {
+    // A JPEG that is only turned keeps its compressed pixels.
+    let reencoded = viewer::edits::turn_of(&state.borrow().pending_ops).is_none();
+    let mut body = if is_jpeg && reencoded {
         format!(
             "\"{name}\"\n\n{}",
             gettext(
@@ -2892,6 +2929,7 @@ fn finish_save(
             s.pending_ops.clear();
             s.redo_ops.clear();
             s.loader.clear_cache();
+            s.clean_frame = None;
             // The file on disk now holds the edits: working copies
             // and the original view (hold `\`) made from the old
             // bytes are stale.
@@ -2945,6 +2983,7 @@ fn adopt_saved_frame(state: &Rc<RefCell<ViewerState>>, path: &Path) {
                 histogram: s.histogram,
                 icc_ignored: false,
             };
+            s.clean_frame = Some(frame.clone());
             remember_frame(&mut s, frame);
         }
     }
@@ -3069,6 +3108,15 @@ fn write_edits_to_disk(
             tracing::warn!(%error, "save: file is not a static image");
             SaveFailure::NotStatic
         })?;
+    if let Some(turn) = viewer::edits::turn_of(ops) {
+        // Turns that cancel each other out leave the file as it is.
+        if turn == image::metadata::Orientation::NoTransforms {
+            return Ok(Vec::new());
+        }
+        if format == Format::Jpeg && turn_jpeg_in_place(&target, turn)? {
+            return Ok(Vec::new());
+        }
+    }
     let (img, extras) = crate::codec::open_for_resave(&target).map_err(SaveFailure::from_image)?;
     let edited = render_edits(img, ops).map_err(SaveFailure::Other)?;
     let report = bigimage_core::save_image_preserving_metadata_report(
@@ -3083,13 +3131,35 @@ fn write_edits_to_disk(
     Ok([extras.losses(), report.dropped].concat())
 }
 
+/// Turn a JPEG by rewriting its EXIF orientation: no quality is lost and
+/// nothing is encoded. False when the file has to be re-encoded instead.
+fn turn_jpeg_in_place(
+    path: &Path,
+    turn: image::metadata::Orientation,
+) -> Result<bool, SaveFailure> {
+    match crate::codec::plan_turn(path, turn) {
+        Ok(Some(splice)) => bigimage_core::turn::apply_splice(path, &splice)
+            .map(|()| true)
+            .map_err(SaveFailure::from_core),
+        Ok(None) => Ok(false),
+        Err(error) => {
+            tracing::warn!(%error, "save: orientation not editable, re-encoding");
+            Ok(false)
+        }
+    }
+}
+
 /// Encoder options for an in-place save, which may be repeated on the
 /// same file: a JPEG keeps the quality its source was estimated at, WebP
 /// stays lossless as before, and everything else aims for the highest
 /// visual target (PNG stays lossless) to avoid generation loss.
 fn resave_options(format: Format, source_quality: Option<u8>) -> EncodeOptions {
-    let default =
-        EncodeOptions { target: bigimage_core::QualityTarget::Maximum, ..EncodeOptions::default() };
+    let default = EncodeOptions {
+        target: bigimage_core::QualityTarget::Maximum,
+        // The window waits for this save.
+        fast: true,
+        ..EncodeOptions::default()
+    };
     match format {
         Format::Jpeg => EncodeOptions { quality: source_quality.or(default.quality), ..default },
         Format::WebP => EncodeOptions { quality: Some(100), ..default },
@@ -3166,6 +3236,7 @@ fn update_display(state: &Rc<RefCell<ViewerState>>) {
         let s = state.borrow();
         s.files[s.idx].clone()
     };
+    state.borrow_mut().clean_frame = None;
     // Reaching another file starts a new edit history. `pending_ops` is
     // guaranteed empty by the navigation guard, while a redo-only branch
     // (after undoing back to the original) must not leak into the next image.
@@ -3210,6 +3281,7 @@ fn show_cached_frame(state: &Rc<RefCell<ViewerState>>, path: &Path) -> bool {
         s.load_generation = s.load_generation.wrapping_add(1);
         s.awaiting_prefetch = false;
         s.current_ready = true;
+        s.clean_frame = Some(frame.clone());
         show_frame(&mut s, frame.texture, frame.natural, frame.histogram, Some(path));
         frame.icc_ignored
     };
@@ -3315,6 +3387,7 @@ fn schedule_prefetch(state: &Rc<RefCell<ViewerState>>) {
             path,
             ops: Vec::new(),
             max_pixels: Some(PREFETCH_MAX_PIXELS),
+            clean: None,
         });
     }
 }
@@ -3335,17 +3408,18 @@ fn apply_prefetched_frame(state: &Rc<RefCell<ViewerState>>, frame: DecodedFrame)
                 }
                 if is_current || (!too_large && neighbor_paths(&s).contains(&frame.path)) {
                     let texture = texture_from_rgba(raw, w, h);
-                    remember_frame(
-                        &mut s,
-                        CachedFrame {
-                            path: frame.path.clone(),
-                            modified: frame.modified,
-                            texture: texture.clone(),
-                            natural: (w, h),
-                            histogram,
-                            icc_ignored: frame.icc_ignored,
-                        },
-                    );
+                    let cached = CachedFrame {
+                        path: frame.path.clone(),
+                        modified: frame.modified,
+                        texture: texture.clone(),
+                        natural: (w, h),
+                        histogram,
+                        icc_ignored: frame.icc_ignored,
+                    };
+                    if is_current {
+                        s.clean_frame = Some(cached.clone());
+                    }
+                    remember_frame(&mut s, cached);
                     if is_current {
                         zoom::cancel_pending(&mut s);
                         s.awaiting_prefetch = false;
@@ -3431,7 +3505,9 @@ fn request_frame(state: &Rc<RefCell<ViewerState>>, path: PathBuf, ops: Vec<EditO
     s.load_generation = s.load_generation.wrapping_add(1);
     s.current_ready = false;
     s.awaiting_prefetch = false;
-    s.loader.request(LoadRequest { generation: s.load_generation, path, ops, max_pixels: None });
+    let clean = s.clean_frame.clone().filter(|frame| frame.path == path);
+    let generation = s.load_generation;
+    s.loader.request(LoadRequest { generation, path, ops, max_pixels: None, clean });
 }
 
 fn apply_decoded_frame(state: &Rc<RefCell<ViewerState>>, frame: DecodedFrame) {
@@ -3465,17 +3541,16 @@ fn apply_decoded_frame(state: &Rc<RefCell<ViewerState>>, frame: DecodedFrame) {
         Ok((raw, w, h, histogram)) => {
             let texture = texture_from_rgba(raw, w, h);
             if !frame.edited {
-                remember_frame(
-                    &mut s,
-                    CachedFrame {
-                        path: frame.path.clone(),
-                        modified: frame.modified,
-                        texture: texture.clone(),
-                        natural: (w, h),
-                        histogram,
-                        icc_ignored: frame.icc_ignored,
-                    },
-                );
+                let cached = CachedFrame {
+                    path: frame.path.clone(),
+                    modified: frame.modified,
+                    texture: texture.clone(),
+                    natural: (w, h),
+                    histogram,
+                    icc_ignored: frame.icc_ignored,
+                };
+                s.clean_frame = Some(cached.clone());
+                remember_frame(&mut s, cached);
             }
             let clean = (!frame.edited).then_some(frame.path.as_path());
             show_frame(&mut s, texture, (w, h), histogram, clean);
@@ -3515,6 +3590,7 @@ fn build_header_menu_button(state: &Rc<RefCell<ViewerState>>) -> gtk::MenuButton
     files.append(Some(&gettext("Paste image files")), Some("win.paste"));
     if has_images {
         files.append(Some(&gettext("Copy image")), Some("win.copy"));
+        files.append(Some(&gettext("Set as wallpaper")), Some("win.set-wallpaper"));
         files.append(Some(&gettext("Print…")), Some("win.print"));
     } else {
         files.append(Some(&gettext("Process a folder…")), Some("win.batch-folder"));
@@ -3543,6 +3619,81 @@ fn build_header_menu_button(state: &Rc<RefCell<ViewerState>>) -> gtk::MenuButton
     btn.set_menu_model(Some(&menu));
     keep_header_while_open(state, &btn);
     btn
+}
+
+/// What a right click, a two-finger tap or a long press on the picture
+/// offers: the main menu's items about the picture itself.
+fn build_context_menu(parent: &gtk::ScrolledWindow) -> gtk::PopoverMenu {
+    let menu = gio::Menu::new();
+    for section in [
+        [(gettext("Set as wallpaper"), "win.set-wallpaper"), (gettext("Copy image"), "win.copy")],
+        [(gettext("Edit image"), "win.edit-panel"), (gettext("Properties"), "win.info")],
+    ] {
+        let items = gio::Menu::new();
+        for (label, action) in section {
+            items.append(Some(&label), Some(action));
+        }
+        menu.append_section(None, &items);
+    }
+    let trash = gio::Menu::new();
+    trash.append(Some(&gettext("Move to trash")), Some("win.trash"));
+    menu.append_section(None, &trash);
+    let popover = gtk::PopoverMenu::from_model(Some(&menu));
+    popover.set_has_arrow(false);
+    popover.set_halign(gtk::Align::Start);
+    popover.set_parent(parent);
+    popover
+}
+
+/// Open the context menu at `(x, y)` of the canvas, or at its center.
+fn show_context_menu(state: &Rc<RefCell<ViewerState>>, at: Option<(f64, f64)>) {
+    let (popover, scroller, window) = {
+        let s = state.borrow();
+        if s.files.is_empty() || s.crop.is_some() || s.window().visible_dialog().is_some() {
+            return;
+        }
+        (s.context_menu.clone(), s.scroller.clone(), s.window())
+    };
+    let (x, y) =
+        at.unwrap_or((f64::from(scroller.width()) / 2.0, f64::from(scroller.height()) / 2.0));
+    popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
+    // The menu inherits the canvas cursor, which hides while idle.
+    window.set_cursor(None);
+    state.borrow_mut().cursor_hidden = false;
+    popover.popup();
+}
+
+fn connect_context_menu(state: &Rc<RefCell<ViewerState>>) {
+    let scroller = state.borrow().scroller.clone();
+    // On release, because dragging with this button pans the picture. A
+    // touchpad's two-finger tap arrives as the same button.
+    let click = gtk::GestureClick::builder().button(gdk::BUTTON_SECONDARY).build();
+    let pressed = Rc::new(Cell::new((0.0, 0.0)));
+    {
+        let pressed = pressed.clone();
+        click.connect_pressed(move |_, _, x, y| pressed.set((x, y)));
+    }
+    {
+        let weak = Rc::downgrade(state);
+        click.connect_released(move |_, _, x, y| {
+            let (from_x, from_y) = pressed.get();
+            let dragged = (x - from_x).hypot(y - from_y) > CONTEXT_CLICK_SLOP;
+            if let (false, Some(state)) = (dragged, weak.upgrade()) {
+                show_context_menu(&state, Some((x, y)));
+            }
+        });
+    }
+    scroller.add_controller(click);
+    let press = gtk::GestureLongPress::builder().touch_only(true).build();
+    {
+        let weak = Rc::downgrade(state);
+        press.connect_pressed(move |_, x, y| {
+            if let Some(state) = weak.upgrade() {
+                show_context_menu(&state, Some((x, y)));
+            }
+        });
+    }
+    scroller.add_controller(press);
 }
 
 /// Pin the header bar while the menu of `button` is open: the auto-hide
@@ -3685,6 +3836,18 @@ fn install_viewer_actions(
         });
     }
     window.add_action(&copy);
+
+    let wallpaper = gio::SimpleAction::new("set-wallpaper", None);
+    wallpaper.set_enabled(has_files);
+    {
+        let state = Rc::downgrade(state);
+        wallpaper.connect_activate(move |_, _| {
+            if let Some(state) = state.upgrade() {
+                wallpaper::set_current(&state);
+            }
+        });
+    }
+    window.add_action(&wallpaper);
 
     let undo = gio::SimpleAction::new("undo", None);
     undo.set_enabled(false);
@@ -4539,6 +4702,31 @@ fn decode_frame_cached(
     let raw = rgba.into_raw();
     let histogram = sampled_histogram(&raw);
     Ok((raw, w, h, histogram))
+}
+
+/// `frame` with `ops` applied, when they only turn or mirror it: the result
+/// is the one a decode would give, without starting a sandboxed codec.
+fn turn_clean_frame(frame: &CachedFrame, ops: &[EditOp]) -> Option<RawFrame> {
+    let turn = viewer::edits::turn_of(ops)?;
+    let pixels = texture_bytes(&frame.texture)?;
+    let (raw, (w, h)) = bigimage_core::turn::turn_rgba8(&pixels, frame.natural, turn)?;
+    // The histogram counts colours, which stay the same.
+    Some((raw, w, h, frame.histogram))
+}
+
+/// Tightly packed RGBA8 pixels of a viewer texture. Without a copy: that is
+/// how [`texture_from_rgba`] stores them.
+fn texture_bytes(texture: &gdk::Texture) -> Option<glib::Bytes> {
+    let mut downloader = gdk::TextureDownloader::new(texture);
+    downloader.set_format(gdk::MemoryFormat::R8g8b8a8);
+    let (pixels, stride) = downloader.download_bytes();
+    (stride == usize::try_from(texture.width()).ok()? * 4).then_some(pixels)
+}
+
+/// The pixels of a viewer texture as an image of their own.
+fn texture_pixels(texture: &gdk::Texture) -> Option<image::RgbaImage> {
+    let (w, h) = (texture.width().try_into().ok()?, texture.height().try_into().ok()?);
+    image::RgbaImage::from_raw(w, h, texture_bytes(texture)?.to_vec())
 }
 
 fn texture_from_rgba(raw: Vec<u8>, w: u32, h: u32) -> gdk::Texture {

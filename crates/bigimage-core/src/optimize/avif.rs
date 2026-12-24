@@ -58,6 +58,34 @@ fn encode_raw(
         .map_err(|error| encode_error(image::ImageFormat::Avif, error.to_string()))
 }
 
+/// [`EncodeOptions::fast`]: a few encodes from a quality most photos pass at,
+/// instead of a search for the lowest one and a slow final encode.
+fn encode_fast(
+    image: &RgbaImage,
+    target: QualityTarget,
+    exif: Option<&[u8]>,
+) -> ImageResult<Vec<u8>> {
+    let steps: [u8; 3] = match target {
+        QualityTarget::Maximum => [92, 97, 100],
+        QualityTarget::Balanced => [85, 94, 100],
+        QualityTarget::Smallest => [72, 86, 98],
+    };
+    let probe = Probe::new(image)?;
+    if !probe.is_whole() {
+        // Too large to score: take the step that leaves a margin.
+        return encode_raw(image, steps[1], SEARCH_SPEED, exif);
+    }
+    let mut bytes = Vec::new();
+    for quality in steps {
+        bytes = encode_raw(image, quality, SEARCH_SPEED, exif)?;
+        let score = probe.score_whole(&decode(&bytes, image::ImageFormat::Avif)?)?;
+        if score.is_none_or(|score| score >= target.ssimulacra2()) {
+            break;
+        }
+    }
+    Ok(bytes)
+}
+
 /// Encode an `Rgba8` image.
 pub(crate) fn encode(
     image: &RgbaImage,
@@ -67,6 +95,9 @@ pub(crate) fn encode(
     let exif = extras.exif.as_deref().filter(|exif| !exif.is_empty());
     if let Some(quality) = opts.quality {
         return encode_raw(image, quality, opts.effective_avif_speed(), exif);
+    }
+    if opts.fast {
+        return encode_fast(image, opts.target, exif);
     }
     let threshold = opts.target.ssimulacra2();
     let final_speed = opts.effective_avif_speed().min(FINAL_SPEED);

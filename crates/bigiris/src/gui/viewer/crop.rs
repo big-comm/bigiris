@@ -355,7 +355,7 @@ pub(in crate::gui) struct CropSession {
 }
 
 /// Actions that would change, leave or zoom the image under the selection.
-const SUSPENDED_ACTIONS: [&str; 22] = [
+const SUSPENDED_ACTIONS: [&str; 23] = [
     "rotate-cw",
     "rotate-ccw",
     "rotate-180",
@@ -375,6 +375,7 @@ const SUSPENDED_ACTIONS: [&str; 22] = [
     "zoom-fit",
     "zoom-to",
     "print",
+    "set-wallpaper",
     "open",
     "batch-folder",
     "edit-panel",

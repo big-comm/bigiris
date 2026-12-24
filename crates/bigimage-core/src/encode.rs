@@ -87,6 +87,11 @@ pub struct EncodeOptions {
     /// Visual quality the encoders aim for when `quality` is `None`.
     /// Default [`QualityTarget::Balanced`].
     pub target: QualityTarget,
+    /// Someone is waiting for this file: spend less effort on its size, at
+    /// the same visual quality. JPEG skips trellis quantization, PNG and
+    /// lossless WebP use their quick presets and AVIF tries a few qualities
+    /// in place of the search. Default `false`.
+    pub fast: bool,
 }
 
 impl Default for EncodeOptions {
@@ -98,6 +103,7 @@ impl Default for EncodeOptions {
             strip_metadata: true,
             avif_speed: 8,
             target: QualityTarget::Balanced,
+            fast: false,
         }
     }
 }

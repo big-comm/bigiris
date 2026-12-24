@@ -926,3 +926,80 @@ fn viewer_opens_heic() {
     window.destroy();
     settle(&context, 100);
 }
+
+/// Turning uses the pixels on screen, a JPEG save rewrites only the
+/// orientation, and a secondary click offers the picture's own actions.
+#[test]
+#[ignore = "requires a graphical display; run alone with GSETTINGS_BACKEND=memory"]
+fn viewer_turns_without_reencoding() {
+    assert_eq!(std::env::var("GSETTINGS_BACKEND").as_deref(), Ok("memory"));
+    crate::codec::configure_for_tests(None);
+    adw::init().expect("GTK display required");
+    let app = adw::Application::builder()
+        .application_id("com.biglinux.Iris.TurnProbe")
+        .flags(gio::ApplicationFlags::NON_UNIQUE)
+        .build();
+    app.register(None::<&gio::Cancellable>).unwrap();
+    let context = glib::MainContext::default();
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("photo.jpg");
+    // Left half red, right half blue.
+    image::RgbImage::from_fn(320, 200, |x, _| {
+        if x < 160 { image::Rgb([220, 0, 0]) } else { image::Rgb([0, 0, 220]) }
+    })
+    .save(&path)
+    .unwrap();
+    let original = std::fs::read(&path).unwrap();
+    let (window, state) = build_window_tracked(&app, Rc::new(vec![path.clone()]), 0);
+    window.present();
+    let state = state.upgrade().unwrap();
+    wait(&context, "decode", &|| state.borrow().natural == (320, 200));
+
+    let activate = |name: &str| gio::prelude::ActionGroupExt::activate_action(&window, name, None);
+    let ready = || state.borrow().current_ready;
+    activate("rotate-cw");
+    wait(&context, "turn", &|| ready() && state.borrow().natural == (200, 320));
+    assert!(texture_pixel(&state, 100, 20)[0] > 200, "the left side is not on top");
+    assert!(texture_pixel(&state, 100, 300)[2] > 200);
+    // The file was not decoded again to show it.
+    assert!(state.borrow().loader.cache.lock().unwrap().cached_ops().is_empty());
+
+    activate("save-edits");
+    settle(&context, 300);
+    answer(&window, "save");
+    wait(&context, "save", &|| !state.borrow().saving && state.borrow().pending_ops.is_empty());
+    let saved = std::fs::read(&path).unwrap();
+    assert!(saved.len() < original.len() + 64, "{} -> {}", original.len(), saved.len());
+    assert!(saved.ends_with(&original[original.len() / 2..]), "the pixels were encoded again");
+    let shown = decode_frame(&path, &[]).unwrap();
+    assert_eq!((shown.1, shown.2), (200, 320));
+
+    // A second round starts from the saved file; Undo returns to it.
+    activate("flip-v");
+    wait(&context, "flip", &|| ready() && texture_pixel(&state, 100, 20)[2] > 200);
+    activate("undo");
+    wait(&context, "undo", &|| ready() && texture_pixel(&state, 100, 20)[0] > 200);
+
+    // The menu pops up on the canvas, names live actions and goes away.
+    show_context_menu(&state, Some((50.0, 50.0)));
+    let menu = state.borrow().context_menu.clone();
+    wait(&context, "context menu", &|| menu.is_mapped());
+    for name in ["set-wallpaper", "copy", "edit-panel", "info", "trash"] {
+        assert!(action_enabled(&window, name), "{name}");
+    }
+    menu.popdown();
+    wait(&context, "menu closed", &|| !menu.is_mapped());
+    viewer::crop::enter(&state);
+    show_context_menu(&state, None);
+    settle(&context, 100);
+    assert!(!menu.is_mapped(), "context menu over a crop");
+    assert!(!action_enabled(&window, "set-wallpaper"));
+    viewer::crop::cancel(&state);
+
+    drop(menu);
+    let weak = Rc::downgrade(&state);
+    drop(state);
+    window.destroy();
+    drop(window);
+    wait(&context, "state released", &|| weak.upgrade().is_none());
+}

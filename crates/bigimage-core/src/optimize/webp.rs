@@ -25,6 +25,9 @@ const TRY_LOSSLESS_FROM: u8 = 90;
 const GRAPHIC_COLOURS: usize = 4096;
 /// Images up to this many pixels get the slowest lossless effort (`-z 9`).
 const MAX_EFFORT_PIXELS: u64 = 1_000_000;
+/// Lossless level of [`EncodeOptions::fast`]: a few percent larger than
+/// level 6, in a quarter of the time.
+const FAST_LOSSLESS: u8 = 1;
 
 #[derive(Debug, Clone, Copy)]
 enum Mode {
@@ -188,7 +191,7 @@ pub(crate) fn encode(
     let opaque = image.pixels().all(|px| px[3] == 255);
     if let Some(quality) = opts.quality {
         let mode = if quality >= 100 {
-            Mode::Lossless(lossless_level(image))
+            Mode::Lossless(if opts.fast { FAST_LOSSLESS } else { lossless_level(image) })
         } else {
             Mode::Lossy(quality)
         };

@@ -1019,6 +1019,48 @@ pub(crate) fn open_for_resave(path: &Path) -> ImageResult<(DynamicImage, ResaveE
     let (image, source) = bigimage_core::open_image_for_resave(path)?;
     Ok((image, ResaveExtras { source, ..ResaveExtras::default() }))
 }
+/// Worker modes of [`plan_turn`]: this prefix and the EXIF code of the turn.
+const TURN_MODE: &str = "turn-";
+/// Fixed part of a `turn-N` answer: offset and removed bytes (u64 LE each).
+/// The replacement bytes follow; an empty answer means "re-encode instead".
+#[cfg(any(feature = "gui", test))]
+const TURN_HEADER: usize = 16;
+
+/// The edit that turns the JPEG at `path` without re-encoding it, planned by
+/// the sandboxed worker; see [`bigimage_core::turn::jpeg_turn_in_process`].
+#[cfg(feature = "gui")]
+pub(crate) fn plan_turn(
+    path: &Path,
+    turn: image::metadata::Orientation,
+) -> ImageResult<Option<bigimage_core::turn::Splice>> {
+    if !SANDBOXED.load(Ordering::Acquire) {
+        return bigimage_core::turn::jpeg_turn_in_process(path, turn);
+    }
+    run(path, &format!("{TURN_MODE}{}", turn.to_exif()), read_turn)
+}
+#[cfg(any(feature = "gui", test))]
+fn read_turn(output: std::fs::File) -> ImageResult<Option<bigimage_core::turn::Splice>> {
+    let limit = TURN_HEADER + bigimage_core::turn::Splice::MAX_BYTES;
+    let mut answer = Vec::new();
+    output.take(limit as u64 + 1).read_to_end(&mut answer)?;
+    if answer.is_empty() {
+        return Ok(None);
+    }
+    if answer.len() <= TURN_HEADER || answer.len() > limit {
+        return Err(protocol_error("invalid orientation edit"));
+    }
+    Ok(Some(bigimage_core::turn::Splice {
+        offset: u64::from_le_bytes(field(&answer, 0)),
+        removed: u64::from_le_bytes(field(&answer, 8)),
+        bytes: answer.split_off(TURN_HEADER),
+    }))
+}
+fn send_turn(output: &mut impl Write, splice: &bigimage_core::turn::Splice) -> ImageResult<()> {
+    output.write_all(&splice.offset.to_le_bytes())?;
+    output.write_all(&splice.removed.to_le_bytes())?;
+    output.write_all(&splice.bytes)?;
+    Ok(())
+}
 fn dimensions(path: &Path) -> ImageResult<(u32, u32)> {
     run(path, "dimensions", read_dimensions)
 }
@@ -1340,7 +1382,16 @@ pub fn worker() -> color_eyre::Result<ExitCode> {
         "information" => {
             serde_json::to_writer(std::io::stdout().lock(), &information_local(&path))?;
         }
-        _ => return Err(color_eyre::eyre::eyre!("invalid worker mode")),
+        _ => {
+            let turn = mode
+                .strip_prefix(TURN_MODE)
+                .and_then(|code| code.parse().ok())
+                .and_then(image::metadata::Orientation::from_exif)
+                .ok_or_else(|| color_eyre::eyre::eyre!("invalid worker mode"))?;
+            if let Some(splice) = bigimage_core::turn::jpeg_turn_in_process(&path, turn)? {
+                send_turn(&mut std::io::stdout().lock(), &splice)?;
+            }
+        }
     }
     Ok(ExitCode::SUCCESS)
 }
@@ -1371,6 +1422,23 @@ mod tests {
         file.write_all(&header).unwrap();
         file.rewind().unwrap();
         assert!(receive(file).is_err());
+    }
+
+    #[test]
+    fn turn_answers_are_bounded_and_round_trip() {
+        let answer = |bytes: &[u8]| {
+            let mut file = tempfile::tempfile().unwrap();
+            file.write_all(bytes).unwrap();
+            file.rewind().unwrap();
+            read_turn(file)
+        };
+        let splice = bigimage_core::turn::Splice { offset: 7, removed: 2, bytes: vec![0, 6] };
+        let mut sent = Vec::new();
+        send_turn(&mut sent, &splice).unwrap();
+        assert_eq!(answer(&sent).unwrap(), Some(splice));
+        assert_eq!(answer(&[]).unwrap(), None);
+        assert!(answer(&sent[..TURN_HEADER]).is_err());
+        assert!(answer(&vec![0; TURN_HEADER + 70_000]).is_err());
     }
 
     /// A raw-protocol header claiming `size`, `natural` and `length`.

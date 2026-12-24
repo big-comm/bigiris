@@ -303,3 +303,30 @@ fn same_format_conversion_never_grows_the_file() {
     let written = std::fs::metadata(report.outcome.path()).unwrap().len();
     assert!(written < std::fs::metadata(&heavy).unwrap().len());
 }
+
+/// [`EncodeOptions::fast`] gives up file size, not quality: AVIF replaces the
+/// search with a fixed quality, the lossless encoders stay lossless.
+#[test]
+fn fast_outputs_keep_the_quality() {
+    let dir = tempfile::tempdir().unwrap();
+    let target = QualityTarget::Maximum;
+    let fast = EncodeOptions { target, fast: true, ..EncodeOptions::default() };
+    for (name, image) in [("photo", photo()), ("graphic", graphic())] {
+        let decoded = |format, opts: &EncodeOptions| {
+            let bytes = save(&image, format, opts, dir.path());
+            image::load_from_memory(&bytes).unwrap().into_rgba8()
+        };
+        let got = score(&image.to_rgba8(), &decoded(Format::Avif, &fast));
+        assert!(got >= target.ssimulacra2(), "{name} AVIF: SSIMULACRA2 {got:.2}");
+        assert_eq!(decoded(Format::Png, &fast), image.to_rgba8(), "{name} PNG");
+        let lossless = EncodeOptions { quality: Some(100), ..fast };
+        let webp = decoded(Format::WebP, &lossless);
+        assert!(score(&image.to_rgba8(), &webp) > 99.9, "{name} WebP");
+        let fixed = EncodeOptions { quality: Some(92), ..fast };
+        let slow = EncodeOptions { fast: false, ..fixed };
+        let reference = displayed(&image, Format::Jpeg);
+        let (fast, slow) = (decoded(Format::Jpeg, &fixed), decoded(Format::Jpeg, &slow));
+        let (fast, slow) = (score(&reference, &fast), score(&reference, &slow));
+        assert!(fast >= slow - 0.5, "{name} JPEG: {fast:.2} against {slow:.2}");
+    }
+}

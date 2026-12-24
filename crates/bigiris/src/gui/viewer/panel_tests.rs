@@ -308,7 +308,7 @@ fn viewer_edit_panel() {
     assert!(reset.grab_focus(), "reset button not focusable");
     reset.emit_clicked();
     assert!(!reset.is_sensitive());
-    assert!(brightness.has_focus(), "focus lost after the reset");
+    assert!(brightness.is_focus(), "focus lost after the reset");
     wait(&context, "reset committed", &|| state.borrow().pending_ops.len() == 2);
     undo_edit(&state);
     undo_edit(&state);

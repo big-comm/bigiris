@@ -47,6 +47,7 @@ pub mod preview;
 pub mod resize;
 pub mod resources;
 pub mod rotate;
+pub mod turn;
 
 pub use adjust::{AdjustOps, adjust_file, adjust_file_with_options};
 pub use animate::{AnimateOptions, LoopMode, make_gif, make_gif_with_policy};

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigiris 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigiris/issues\n"
-"POT-Creation-Date: 2026-12-21 16:29-0300\n"
+"POT-Creation-Date: 2026-12-23 21:39-0300\n"
 "PO-Revision-Date: 2026-10-14 01:35-0300\n"
 "Last-Translator: BigCommunity Team\n"
 "Language-Team: BigCommunity Team\n"
@@ -124,7 +124,7 @@ msgstr "pilt on suurem, kui BigIris suudab töödelda"
 msgid "unsupported image: {error}"
 msgstr "toetamata pilt: {error}"
 
-#: crates/bigiris/src/error_text.rs:97 crates/bigiris/src/gui.rs:2536
+#: crates/bigiris/src/error_text.rs:97 crates/bigiris/src/gui.rs:2571
 #: crates/bigiris/src/gui/dialogs/batch.rs:285
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:1794
 msgid "Canceled"
@@ -168,20 +168,20 @@ msgstr "pole kaalufail"
 msgid "could not read the {model} weights at {path}: {error}"
 msgstr "mudeli {model} kaale ei õnnestunud lugeda asukohast {path}: {error}"
 
-#: crates/bigiris/src/gui.rs:746 crates/bigiris/src/gui.rs:754
+#: crates/bigiris/src/gui.rs:764 crates/bigiris/src/gui.rs:772
 msgid "BigIris"
 msgstr "BigIris"
 
-#: crates/bigiris/src/gui.rs:801 crates/bigiris/src/gui/previews.rs:318
+#: crates/bigiris/src/gui.rs:819 crates/bigiris/src/gui/previews.rs:318
 msgid "Could not open the image"
 msgstr "Pilti ei saa avada"
 
-#: crates/bigiris/src/gui.rs:895 crates/bigiris/src/gui.rs:2827
-#: crates/bigiris/src/gui.rs:4142 crates/bigiris/src/gui/dialogs/animate.rs:151
+#: crates/bigiris/src/gui.rs:913 crates/bigiris/src/gui.rs:2864
+#: crates/bigiris/src/gui.rs:4305 crates/bigiris/src/gui/dialogs/animate.rs:151
 #: crates/bigiris/src/gui/dialogs/batch.rs:88
 #: crates/bigiris/src/gui/dialogs/batch.rs:213
 #: crates/bigiris/src/gui/dialogs/batch.rs:291
-#: crates/bigiris/src/gui/viewer/crop.rs:408
+#: crates/bigiris/src/gui/viewer/crop.rs:409
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:419
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:420
 #: crates/bigiris/src/gui/dialogs/mod.rs:251
@@ -193,103 +193,103 @@ msgstr "Pilti ei saa avada"
 msgid "Cancel"
 msgstr "Loobu"
 
-#: crates/bigiris/src/gui.rs:907
+#: crates/bigiris/src/gui.rs:925
 msgid "Recomputing the edit…"
 msgstr "Muudatust arvutatakse uuesti…"
 
-#: crates/bigiris/src/gui.rs:1057 crates/bigiris/src/gui.rs:3891
-#: crates/bigiris/src/gui/viewer/crop.rs:640
+#: crates/bigiris/src/gui.rs:1077 crates/bigiris/src/gui.rs:4054
+#: crates/bigiris/src/gui/viewer/crop.rs:641
 msgid "Wait for saving to finish"
 msgstr "Oota, kuni salvestamine lõpeb"
 
-#: crates/bigiris/src/gui.rs:1071 crates/bigiris/src/gui.rs:2826
+#: crates/bigiris/src/gui.rs:1091 crates/bigiris/src/gui.rs:2863
 msgid "Save changes?"
 msgstr "Kas salvestada muudatused?"
 
-#: crates/bigiris/src/gui.rs:1072
+#: crates/bigiris/src/gui.rs:1092
 msgid "The image has unsaved changes."
 msgstr "Pildil on salvestamata muudatusi."
 
-#: crates/bigiris/src/gui.rs:1074
+#: crates/bigiris/src/gui.rs:1094
 msgid "Continue editing"
 msgstr "Jätka redigeerimist"
 
-#: crates/bigiris/src/gui.rs:1075
+#: crates/bigiris/src/gui.rs:1095
 msgid "Discard"
 msgstr "Hülga"
 
-#: crates/bigiris/src/gui.rs:1076 crates/bigiris/src/gui.rs:2828
+#: crates/bigiris/src/gui.rs:1096 crates/bigiris/src/gui.rs:2865
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:431
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:433
 msgid "Save"
 msgstr "Salvesta"
 
-#: crates/bigiris/src/gui.rs:1156
+#: crates/bigiris/src/gui.rs:1178
 msgid "Previous image"
 msgstr "Eelmine pilt"
 
-#: crates/bigiris/src/gui.rs:1157
+#: crates/bigiris/src/gui.rs:1179
 msgid "Next image"
 msgstr "Järgmine pilt"
 
-#: crates/bigiris/src/gui.rs:1173
+#: crates/bigiris/src/gui.rs:1195
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:303
 msgid "Edit"
 msgstr "Muuda"
 
-#: crates/bigiris/src/gui.rs:1176
+#: crates/bigiris/src/gui.rs:1198
 msgid "Edit (E)"
 msgstr "Muuda (E)"
 
-#: crates/bigiris/src/gui.rs:1183
+#: crates/bigiris/src/gui.rs:1205
 msgid "Image properties (Ctrl+I)"
 msgstr "Pildi omadused (Ctrl+I)"
 
-#: crates/bigiris/src/gui.rs:1189
+#: crates/bigiris/src/gui.rs:1211
 msgid "Fullscreen (F11)"
 msgstr "Täisekraan (F11)"
 
-#: crates/bigiris/src/gui.rs:1198
+#: crates/bigiris/src/gui.rs:1220
 msgid "Zoom out"
 msgstr "Vähenda"
 
-#: crates/bigiris/src/gui.rs:1202 crates/bigiris/src/gui.rs:4238
+#: crates/bigiris/src/gui.rs:1224 crates/bigiris/src/gui.rs:4401
 msgid "Fit to window"
 msgstr "Sobita aknasse"
 
-#: crates/bigiris/src/gui.rs:1203 crates/bigiris/src/gui.rs:4239
+#: crates/bigiris/src/gui.rs:1225 crates/bigiris/src/gui.rs:4402
 msgid "Actual size (100%)"
 msgstr "Tegelik suurus (100%)"
 
-#: crates/bigiris/src/gui.rs:1212 crates/bigiris/src/gui.rs:4235
+#: crates/bigiris/src/gui.rs:1234 crates/bigiris/src/gui.rs:4398
 msgid "Zoom"
 msgstr "Suurendus"
 
-#: crates/bigiris/src/gui.rs:1217
+#: crates/bigiris/src/gui.rs:1239
 msgid "Zoom in"
 msgstr "Suurenda"
 
-#: crates/bigiris/src/gui.rs:2376
+#: crates/bigiris/src/gui.rs:2411
 msgid "Slideshow: paused"
 msgstr "Slaidiseanss: peatatud"
 
-#: crates/bigiris/src/gui.rs:2403
+#: crates/bigiris/src/gui.rs:2438
 msgid "Slideshow: every {interval} s"
 msgstr "Slaidiseanss: iga {interval} s järel"
 
-#: crates/bigiris/src/gui.rs:2421
+#: crates/bigiris/src/gui.rs:2456
 msgid "Histogram on"
 msgstr "Histogramm sees"
 
-#: crates/bigiris/src/gui.rs:2423
+#: crates/bigiris/src/gui.rs:2458
 msgid "Histogram off"
 msgstr "Histogramm väljas"
 
-#: crates/bigiris/src/gui.rs:2645
+#: crates/bigiris/src/gui.rs:2680
 msgid "{model} is not installed."
 msgstr "{model} pole paigaldatud."
 
-#: crates/bigiris/src/gui.rs:2814
+#: crates/bigiris/src/gui.rs:2851
 msgid ""
 "The file will be overwritten. JPEG is re-encoded every time it is saved; "
 "this may reduce quality."
@@ -297,11 +297,11 @@ msgstr ""
 "Fail kirjutatakse üle. JPEG-i kodeerimine toimub iga kord uuesti, kui fail "
 "salvestatakse; see võib vähendada kvaliteeti."
 
-#: crates/bigiris/src/gui.rs:2818
+#: crates/bigiris/src/gui.rs:2855
 msgid "The file will be overwritten."
 msgstr "Fail kirjutatakse üle."
 
-#: crates/bigiris/src/gui.rs:2824
+#: crates/bigiris/src/gui.rs:2861
 msgid ""
 "This format does not keep all of the photo's metadata (date, camera, color "
 "profile); anything it does not support will be removed or converted."
@@ -309,11 +309,11 @@ msgstr ""
 "See vorming ei säilita kõiki foto metaandmeid (kuupäev, kaamera, "
 "värviprofiil); mida see ei toeta, eemaldatakse või teisendatakse."
 
-#: crates/bigiris/src/gui.rs:2915
+#: crates/bigiris/src/gui.rs:2953
 msgid "Saved"
 msgstr "Salvestatud"
 
-#: crates/bigiris/src/gui.rs:2996
+#: crates/bigiris/src/gui.rs:3035
 msgid ""
 "This file is animated, has multiple pages or could not be checked. Rotating "
 "or flipping and saving would discard the other frames, so it was not changed."
@@ -322,7 +322,7 @@ msgstr ""
 "kontrollida. Pööramine või peegeldamine ja salvestamine kaotaks ülejäänud "
 "kaadrid, seega seda ei muudetud."
 
-#: crates/bigiris/src/gui.rs:2999
+#: crates/bigiris/src/gui.rs:3038
 msgid ""
 "BigIris cannot write this format. The changes cannot be saved to the file "
 "itself."
@@ -330,145 +330,158 @@ msgstr ""
 "BigIris ei oska seda vormingut kirjutada. Muudatusi ei saa faili enda sisse "
 "salvestada."
 
-#: crates/bigiris/src/gui.rs:3001
+#: crates/bigiris/src/gui.rs:3040
 msgid "No permission to modify this file or its folder."
 msgstr "Puudub õigus seda faili või selle kausta muuta."
 
-#: crates/bigiris/src/gui.rs:3003
+#: crates/bigiris/src/gui.rs:3042
 msgid "The file was not changed. Details: {detail}"
 msgstr "Faili ei muudetud. Üksikasjad: {detail}"
 
-#: crates/bigiris/src/gui.rs:3014
+#: crates/bigiris/src/gui.rs:3053
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:1923
 msgid "Could not save"
 msgstr "Salvestamine ei õnnestunud"
 
-#: crates/bigiris/src/gui.rs:3017
+#: crates/bigiris/src/gui.rs:3056
 msgid "Keep changes"
 msgstr "Säilita muudatused"
 
-#: crates/bigiris/src/gui.rs:3018
+#: crates/bigiris/src/gui.rs:3057
 msgid "Discard changes"
 msgstr "Hülga muudatused"
 
-#: crates/bigiris/src/gui.rs:3107
+#: crates/bigiris/src/gui.rs:3177
 msgid "the format does not store EXIF"
 msgstr "vorming ei säilita EXIF-i"
 
-#: crates/bigiris/src/gui.rs:3108
+#: crates/bigiris/src/gui.rs:3178
 msgid "EXIF too large for this format"
 msgstr "EXIF on selle vormingu jaoks liiga suur"
 
-#: crates/bigiris/src/gui.rs:3109
+#: crates/bigiris/src/gui.rs:3179
 msgid "invalid EXIF"
 msgstr "vigane EXIF"
 
-#: crates/bigiris/src/gui.rs:3111
+#: crates/bigiris/src/gui.rs:3181
 msgid "color profile converted to sRGB"
 msgstr "värviprofiil teisendati sRGB-ks"
 
-#: crates/bigiris/src/gui.rs:3113
+#: crates/bigiris/src/gui.rs:3183
 msgid "invalid color profile ignored"
 msgstr "vigane värviprofiil jäeti vahele"
 
-#: crates/bigiris/src/gui.rs:3114
+#: crates/bigiris/src/gui.rs:3184
 msgid "unsupported metadata"
 msgstr "toetamata metaandmed"
 
-#: crates/bigiris/src/gui.rs:3124
+#: crates/bigiris/src/gui.rs:3194
 msgid "Saved. Some metadata could not be kept: {list}"
 msgstr "Salvestatud. Mõnda metaandmet ei õnnestunud säilitada: {list}"
 
-#: crates/bigiris/src/gui.rs:3227
+#: crates/bigiris/src/gui.rs:3299
 msgid "This image's color profile is corrupted; colors may be inaccurate"
 msgstr "Selle pildi värviprofiil on rikutud; värvid võivad olla ebatäpsed"
 
-#: crates/bigiris/src/gui.rs:3423
+#: crates/bigiris/src/gui.rs:3497
 msgid "Save or undo changes before navigating"
 msgstr "Salvesta või võta muudatused tagasi enne liikumist"
 
-#: crates/bigiris/src/gui.rs:3514 crates/bigiris/src/gui.rs:4410
-#: crates/bigiris/src/gui.rs:5506 crates/bigiris/src/gui.rs:5640
+#: crates/bigiris/src/gui.rs:3589 crates/bigiris/src/gui.rs:4573
+#: crates/bigiris/src/gui.rs:5694 crates/bigiris/src/gui.rs:5828
 msgid "Open images…"
 msgstr "Ava pildid…"
 
-#: crates/bigiris/src/gui.rs:3515 crates/bigiris/src/gui.rs:4279
+#: crates/bigiris/src/gui.rs:3590 crates/bigiris/src/gui.rs:4442
 msgid "Paste image files"
 msgstr "Kleebi pildifailid"
 
-#: crates/bigiris/src/gui.rs:3517 crates/bigiris/src/gui.rs:4278
+#: crates/bigiris/src/gui.rs:3592 crates/bigiris/src/gui.rs:3629
+#: crates/bigiris/src/gui.rs:4441
 msgid "Copy image"
 msgstr "Kopeeri pilt"
 
-#: crates/bigiris/src/gui.rs:3518
+#: crates/bigiris/src/gui.rs:3593 crates/bigiris/src/gui.rs:3629
+msgid "Set as wallpaper"
+msgstr "Määra taustapildiks"
+
+#: crates/bigiris/src/gui.rs:3594
 msgid "Print…"
 msgstr "Prindi…"
 
-#: crates/bigiris/src/gui.rs:3520 crates/bigiris/src/gui.rs:4422
-#: crates/bigiris/src/gui.rs:5506
+#: crates/bigiris/src/gui.rs:3596 crates/bigiris/src/gui.rs:4585
+#: crates/bigiris/src/gui.rs:5694
 msgid "Process a folder…"
 msgstr "Töötle kausta…"
 
-#: crates/bigiris/src/gui.rs:3526
+#: crates/bigiris/src/gui.rs:3602 crates/bigiris/src/gui.rs:3630
 msgid "Edit image"
 msgstr "Redigeeri pilti"
 
-#: crates/bigiris/src/gui.rs:3527 crates/bigiris/src/gui.rs:4257
+#: crates/bigiris/src/gui.rs:3603 crates/bigiris/src/gui.rs:4420
 msgid "Undo"
 msgstr "Võta tagasi"
 
-#: crates/bigiris/src/gui.rs:3528 crates/bigiris/src/gui.rs:4258
+#: crates/bigiris/src/gui.rs:3604 crates/bigiris/src/gui.rs:4421
 msgid "Redo"
 msgstr "Tee uuesti"
 
-#: crates/bigiris/src/gui.rs:3531 crates/bigiris/src/gui.rs:4269
+#: crates/bigiris/src/gui.rs:3607 crates/bigiris/src/gui.rs:4432
 msgid "Save changes"
 msgstr "Salvesta muudatused"
 
-#: crates/bigiris/src/gui.rs:3532 crates/bigiris/src/gui.rs:4282
+#: crates/bigiris/src/gui.rs:3608 crates/bigiris/src/gui.rs:3639
+#: crates/bigiris/src/gui.rs:4445
 msgid "Move to trash"
 msgstr "Teisalda prügikasti"
 
-#: crates/bigiris/src/gui.rs:3536 crates/bigiris/src/gui.rs:4325
+#: crates/bigiris/src/gui.rs:3612 crates/bigiris/src/gui.rs:4488
 msgid "Keyboard shortcuts"
 msgstr "Klaviatuuri otseteed"
 
-#: crates/bigiris/src/gui.rs:3537
+#: crates/bigiris/src/gui.rs:3613
 msgid "About BigIris"
 msgstr "Teave BigIrise kohta"
 
-#: crates/bigiris/src/gui.rs:3542
+#: crates/bigiris/src/gui.rs:3618
 msgid "Main menu"
 msgstr "Peamenüü"
 
-#: crates/bigiris/src/gui.rs:3893
+#: crates/bigiris/src/gui.rs:3630 crates/bigiris/src/gui.rs:4444
+#: crates/bigiris/src/gui/dialogs/properties.rs:34
+#: crates/bigiris/src/gui/dialogs/properties.rs:79
+msgid "Properties"
+msgstr "Omadused"
+
+#: crates/bigiris/src/gui.rs:4056
 msgid "Save or undo your changes before using this tool"
 msgstr "Salvesta või võta muudatused tagasi enne selle tööriista kasutamist"
 
-#: crates/bigiris/src/gui.rs:3906 crates/bigiris/src/gui.rs:4277
+#: crates/bigiris/src/gui.rs:4069 crates/bigiris/src/gui.rs:4440
 msgid "Open images"
 msgstr "Ava pildid"
 
-#: crates/bigiris/src/gui.rs:3940 crates/bigiris/src/gui/viewer/crop.rs:644
+#: crates/bigiris/src/gui.rs:4103 crates/bigiris/src/gui/viewer/crop.rs:645
 msgid "Wait for the image to finish loading"
 msgstr "Oota, kuni pilt on laaditud"
 
-#: crates/bigiris/src/gui.rs:3963 crates/bigiris/src/gui.rs:4005
+#: crates/bigiris/src/gui.rs:4126 crates/bigiris/src/gui.rs:4168
 msgid "Could not prepare the page"
 msgstr "Lehekülge ei õnnestunud ette valmistada"
 
-#: crates/bigiris/src/gui.rs:3985
+#: crates/bigiris/src/gui.rs:4148
 msgid "Print preparation failed"
 msgstr "Printimise ettevalmistamine ebaõnnestus"
 
-#: crates/bigiris/src/gui.rs:4045
+#: crates/bigiris/src/gui.rs:4208
 msgid "Could not print"
 msgstr "Printimine nurjus"
 
-#: crates/bigiris/src/gui.rs:4046 crates/bigiris/src/gui.rs:4168
+#: crates/bigiris/src/gui.rs:4209 crates/bigiris/src/gui.rs:4331
 #: crates/bigiris/src/gui/dialogs/batch.rs:274
 #: crates/bigiris/src/gui/dialogs/batch.rs:291
 #: crates/bigiris/src/gui/dialogs/batch.rs:565
+#: crates/bigiris/src/gui/wallpaper.rs:224
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:309
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:1924
 #: crates/bigiris/src/gui/dialogs/mod.rs:362
@@ -481,149 +494,143 @@ msgstr "Printimine nurjus"
 msgid "Close"
 msgstr "Sulge"
 
-#: crates/bigiris/src/gui.rs:4136
+#: crates/bigiris/src/gui.rs:4299
 msgid "Move to trash?"
 msgstr "Kas teisaldada prügikasti?"
 
-#: crates/bigiris/src/gui.rs:4139
+#: crates/bigiris/src/gui.rs:4302
 msgid "The file will be moved to the trash. You can restore it later."
 msgstr "Fail teisaldatakse prügikasti. Saad selle hiljem taastada."
 
-#: crates/bigiris/src/gui.rs:4143
+#: crates/bigiris/src/gui.rs:4306
 msgid "Move"
 msgstr "Teisalda"
 
-#: crates/bigiris/src/gui.rs:4165
+#: crates/bigiris/src/gui.rs:4328
 msgid "Could not move to trash"
 msgstr "Prügikasti teisaldamine ebaõnnestus"
 
-#: crates/bigiris/src/gui.rs:4227
+#: crates/bigiris/src/gui.rs:4390
 msgid "Navigation"
 msgstr "Navigeerimine"
 
-#: crates/bigiris/src/gui.rs:4229
+#: crates/bigiris/src/gui.rs:4392
 msgid "Previous / next"
 msgstr "Eelmine / järgmine"
 
-#: crates/bigiris/src/gui.rs:4230
+#: crates/bigiris/src/gui.rs:4393
 msgid "First / last"
 msgstr "Esimene / viimane"
 
-#: crates/bigiris/src/gui.rs:4231
+#: crates/bigiris/src/gui.rs:4394
 msgid "Slideshow (auto-advance)"
 msgstr "Slaidiseanss (automaatne edasiliikumine)"
 
-#: crates/bigiris/src/gui.rs:4237
+#: crates/bigiris/src/gui.rs:4400
 msgid "Zoom in / out"
 msgstr "Suurenda / vähenda"
 
-#: crates/bigiris/src/gui.rs:4240
+#: crates/bigiris/src/gui.rs:4403
 msgid "Continuous zoom"
 msgstr "Pidev suurendus"
 
-#: crates/bigiris/src/gui.rs:4244
+#: crates/bigiris/src/gui.rs:4407
 msgid "Window"
 msgstr "Aken"
 
-#: crates/bigiris/src/gui.rs:4246
+#: crates/bigiris/src/gui.rs:4409
 msgid "Fullscreen"
 msgstr "Täisekraan"
 
-#: crates/bigiris/src/gui.rs:4247
+#: crates/bigiris/src/gui.rs:4410
 msgid "Theater mode"
 msgstr "Teatrirežiim"
 
-#: crates/bigiris/src/gui.rs:4248
+#: crates/bigiris/src/gui.rs:4411
 msgid "Thumbnail strip"
 msgstr "Pisipiltide riba"
 
-#: crates/bigiris/src/gui.rs:4249
+#: crates/bigiris/src/gui.rs:4412
 msgid "RGB histogram"
 msgstr "RGB-histogramm"
 
-#: crates/bigiris/src/gui.rs:4250
+#: crates/bigiris/src/gui.rs:4413
 msgid "Keep controls visible"
 msgstr "Hoia ribad nähtaval"
 
-#: crates/bigiris/src/gui.rs:4251
+#: crates/bigiris/src/gui.rs:4414
 msgid "Leave fullscreen or close"
 msgstr "Välju täisekraanist või sulge"
 
-#: crates/bigiris/src/gui.rs:4255
+#: crates/bigiris/src/gui.rs:4418
 msgid "Editing"
 msgstr "Redigeerimine"
 
-#: crates/bigiris/src/gui.rs:4259
+#: crates/bigiris/src/gui.rs:4422
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:323
 msgid "Rotate right"
 msgstr "Pööra paremale"
 
-#: crates/bigiris/src/gui.rs:4260
+#: crates/bigiris/src/gui.rs:4423
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:322
 msgid "Rotate left"
 msgstr "Pööra vasakule"
 
-#: crates/bigiris/src/gui.rs:4261
+#: crates/bigiris/src/gui.rs:4424
 msgid "Crop…"
 msgstr "Kärbi…"
 
-#: crates/bigiris/src/gui.rs:4262
+#: crates/bigiris/src/gui.rs:4425
 msgid "Crop: move the selection"
 msgstr "Kärpimine: liiguta valikut"
 
-#: crates/bigiris/src/gui.rs:4265
+#: crates/bigiris/src/gui.rs:4428
 msgid "Crop: resize the selection"
 msgstr "Kärpimine: muuda valiku suurust"
 
-#: crates/bigiris/src/gui.rs:4267
+#: crates/bigiris/src/gui.rs:4430
 msgid "Remove background (AI)…"
 msgstr "Eemalda taust (TI)…"
 
-#: crates/bigiris/src/gui.rs:4268
+#: crates/bigiris/src/gui.rs:4431
 #: crates/bigimage-integrations/src/action.rs:515
 msgid "Upscale…"
 msgstr "Suurenda eraldusvõimet…"
 
-#: crates/bigiris/src/gui.rs:4270
+#: crates/bigiris/src/gui.rs:4433
 msgid "Editing panel"
 msgstr "Redigeerimispaneel"
 
-#: crates/bigiris/src/gui.rs:4271
+#: crates/bigiris/src/gui.rs:4434
 msgid "View original (hold)"
 msgstr "Vaata originaali (hoia all)"
 
-#: crates/bigiris/src/gui.rs:4275
+#: crates/bigiris/src/gui.rs:4438
 #: crates/bigiris/src/gui/dialogs/properties.rs:115
 msgid "File"
 msgstr "Fail"
 
-#: crates/bigiris/src/gui.rs:4280
+#: crates/bigiris/src/gui.rs:4443
 msgid "Print"
 msgstr "Prindi"
 
-#: crates/bigiris/src/gui.rs:4281
-#: crates/bigiris/src/gui/dialogs/properties.rs:34
-#: crates/bigiris/src/gui/dialogs/properties.rs:79
-msgid "Properties"
-msgstr "Omadused"
-
-#: crates/bigiris/src/gui.rs:4286
+#: crates/bigiris/src/gui.rs:4449
 msgid "Help"
 msgstr "Abi"
 
-#: crates/bigiris/src/gui.rs:4287
+#: crates/bigiris/src/gui.rs:4450
 msgid "This dialog"
 msgstr "See dialoog"
 
-#: crates/bigiris/src/gui.rs:4287
+#: crates/bigiris/src/gui.rs:4450
 msgid "About"
 msgstr "Teave"
 
-#: crates/bigiris/src/gui.rs:4297
+#: crates/bigiris/src/gui.rs:4460
 msgid "Mouse wheel"
 msgstr "Hiireratas"
 
-#: crates/bigiris/src/gui.rs:4364
+#: crates/bigiris/src/gui.rs:4527
 msgid ""
 "Image viewer and converter for Linux. Fast, keyboard accessible and "
 "integrated with your file manager."
@@ -631,28 +638,28 @@ msgstr ""
 "Pildivaatur ja -muundur Linuxile. Kiire, klaviatuuri abil ligipääsetav ja "
 "integreeritud failihalduriga."
 
-#: crates/bigiris/src/gui.rs:4397
+#: crates/bigiris/src/gui.rs:4560
 msgid "Open your images"
 msgstr "Ava oma pildid"
 
-#: crates/bigiris/src/gui.rs:4401
+#: crates/bigiris/src/gui.rs:4564
 msgid "Drop images here or paste files with Ctrl+V."
 msgstr "Lohista pildid siia või kleebi failid Ctrl+V abil."
 
-#: crates/bigiris/src/gui.rs:4444
+#: crates/bigiris/src/gui.rs:4607
 msgid "Select a folder with images"
 msgstr "Vali piltidega kaust"
 
-#: crates/bigiris/src/gui.rs:4464
+#: crates/bigiris/src/gui.rs:4627
 #: crates/bigiris/src/gui/dialogs/remove_bg.rs:102
 msgid "Images"
 msgstr "Pildid"
 
-#: crates/bigiris/src/gui.rs:4486
+#: crates/bigiris/src/gui.rs:4649
 msgid "Select images"
 msgstr "Vali pildid"
 
-#: crates/bigiris/src/gui.rs:4508
+#: crates/bigiris/src/gui.rs:4671
 msgid "{current} of {total}"
 msgstr "{current} / {total}"
 
@@ -1064,7 +1071,7 @@ msgid "Converting"
 msgstr "Teisendamine"
 
 #: crates/bigiris/src/gui/dialogs/crop.rs:290
-#: crates/bigiris/src/gui/viewer/crop.rs:704
+#: crates/bigiris/src/gui/viewer/crop.rs:705
 msgid ""
 "Drag the corners to resize · inside the crop to move · outside it for a new "
 "selection."
@@ -1078,7 +1085,7 @@ msgstr "Kärbi — Prisma"
 
 #: crates/bigiris/src/gui/dialogs/crop.rs:355
 #: crates/bigiris/src/gui/dialogs/crop.rs:415
-#: crates/bigiris/src/gui/viewer/crop.rs:409
+#: crates/bigiris/src/gui/viewer/crop.rs:410
 #: crates/bigiris/src/gui/viewer/edit_panel.rs:337
 msgid "Crop"
 msgstr "Kärbi"
@@ -1126,29 +1133,45 @@ msgstr "Kärpimine…"
 msgid "Cropping"
 msgstr "Kärpimine"
 
-#: crates/bigiris/src/gui/viewer/crop.rs:392
+#: crates/bigiris/src/gui/wallpaper.rs:85
+msgid "Wallpaper changed"
+msgstr "Taustapilt on muudetud"
+
+#: crates/bigiris/src/gui/wallpaper.rs:215
+msgid "This desktop does not let applications change the wallpaper."
+msgstr "See töölauakeskkond ei luba rakendustel taustapilti muuta."
+
+#: crates/bigiris/src/gui/wallpaper.rs:217
+msgid "The desktop did not accept this image."
+msgstr "Töölauakeskkond ei võtnud seda pilti vastu."
+
+#: crates/bigiris/src/gui/wallpaper.rs:221
+msgid "Could not set the wallpaper"
+msgstr "Taustapilti ei saanud määrata"
+
+#: crates/bigiris/src/gui/viewer/crop.rs:393
 msgid "Crop selection"
 msgstr "Kärpeala"
 
-#: crates/bigiris/src/gui/viewer/crop.rs:396
+#: crates/bigiris/src/gui/viewer/crop.rs:397
 msgid "Free"
 msgstr "Vaba"
 
-#: crates/bigiris/src/gui/viewer/crop.rs:397
+#: crates/bigiris/src/gui/viewer/crop.rs:398
 msgid "Original"
 msgstr "Algne"
 
-#: crates/bigiris/src/gui/viewer/crop.rs:403
-#: crates/bigiris/src/gui/viewer/crop.rs:420
+#: crates/bigiris/src/gui/viewer/crop.rs:404
+#: crates/bigiris/src/gui/viewer/crop.rs:421
 #: crates/bigiris/src/gui/dialogs/properties.rs:245
 msgid "Aspect ratio"
 msgstr "Kuvasuhe"
 
-#: crates/bigiris/src/gui/viewer/crop.rs:476
+#: crates/bigiris/src/gui/viewer/crop.rs:477
 msgid "{width} × {height} px"
 msgstr "{width} × {height} px"
 
-#: crates/bigiris/src/gui/viewer/crop.rs:642
+#: crates/bigiris/src/gui/viewer/crop.rs:643
 msgid "Wait for the running tool to finish"
 msgstr "Oota, kuni töötav tööriist lõpetab"
 

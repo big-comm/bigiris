@@ -740,7 +740,7 @@ pub(in crate::gui) fn connect(state: &Rc<RefCell<ViewerState>>, window: &adw::Ap
         let weak = Rc::downgrade(state);
         button.connect_clicked(move |button| {
             let Some(state) = weak.upgrade() else { return };
-            let had_focus = button.has_focus();
+            let had_focus = button.is_focus();
             reset_adjust(&state, index);
             if had_focus && !button.is_sensitive() {
                 scale.grab_focus();
@@ -755,7 +755,7 @@ pub(in crate::gui) fn connect(state: &Rc<RefCell<ViewerState>>, window: &adw::Ap
         };
         reset.connect_clicked(move |button| {
             let Some(state) = weak.upgrade() else { return };
-            let had_focus = button.has_focus();
+            let had_focus = button.is_focus();
             reset_straighten(&state);
             if had_focus && !button.is_sensitive() {
                 scale.grab_focus();
